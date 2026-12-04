@@ -32,6 +32,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -165,9 +167,9 @@ private fun UnlockScreenContent(
             .background(MaterialTheme.colorScheme.background)
     ) {
         PhotoMosaicBackground(
-            bottomScrimMaxHeight = 440.dp,
-            bottomScrimFadeStop = 0.55f,
-            bottomScrimSolidStop = 1f,
+            bottomScrimMaxHeight = 540.dp,
+            bottomScrimFadeStop = 0.45f,
+            bottomScrimSolidStop = 0.8f,
         )
 
         Box(
@@ -178,12 +180,10 @@ private fun UnlockScreenContent(
                 .navigationBarsPadding(),
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(Dimens.spacingXLarge),
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = Dimens.spacingLarge)
-                    .padding(bottom = Dimens.spacingSmall),
             ) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(Dimens.spacingXSmall),
@@ -192,19 +192,22 @@ private fun UnlockScreenContent(
                     UnlockSubtitle(uiState = uiState)
                 }
 
+                Spacer(Modifier.height(Dimens.spacingMedium))
+
                 ShakingPasswordField(
                     uiState = uiState,
                     handleUiEvent = handleUiEvent,
                     onDone = { unlockWithPassword() },
                 )
 
+                Spacer(Modifier.height(Dimens.spacingMedium))
+
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Dimens.spacingXSmall),
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.spacingXSmall),
                     ) {
                         Button(
                             onClick = { unlockWithPassword() },
@@ -245,17 +248,17 @@ private fun UnlockScreenContent(
                         }
                     }
 
-                    AnimatedVisibility(
-                        visible = uiState.recoveryPhraseAvailable,
-                        enter = fadeIn(),
-                        exit = fadeOut(),
-                    ) {
-                        TextButton(
-                            onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
-                        ) {
-                            Text(stringResource(R.string.recovery_phrase_forgot_password))
-                        }
-                    }
+//                    AnimatedVisibility(
+//                        visible = uiState.recoveryPhraseAvailable,
+//                        enter = fadeIn(),
+//                        exit = fadeOut(),
+//                    ) {
+//                        TextButton(
+//                            onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
+//                        ) {
+//                            Text(stringResource(R.string.recovery_phrase_forgot_password))
+//                        }
+//                    }
                 }
             }
         }
@@ -319,11 +322,6 @@ private fun ShakingPasswordField(
         value = uiState.password,
         onValueChange = { handleUiEvent(UnlockUiEvent.PasswordChanged(it)) },
         label = stringResource(R.string.common_password),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            errorContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        ),
         isError = uiState.wrongPassword,
         onDone = onDone,
         modifier = Modifier.offset {

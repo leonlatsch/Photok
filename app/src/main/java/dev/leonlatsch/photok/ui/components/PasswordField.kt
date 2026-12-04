@@ -55,7 +55,6 @@ fun PasswordField(
     modifier: Modifier = Modifier,
     error: String? = null,
     isError: Boolean = error != null,
-    colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
     imeAction: ImeAction = ImeAction.Done,
     onDone: (() -> Unit)? = null,
 ) {
@@ -79,7 +78,6 @@ fun PasswordField(
                 onDone = { onDone?.invoke() },
             ),
             isError = isError,
-            colors = colors,
             supportingText = if (error != null) {
                 { Text(error) }
             } else null,
