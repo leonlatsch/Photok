@@ -167,9 +167,9 @@ private fun UnlockScreenContent(
             .background(MaterialTheme.colorScheme.background)
     ) {
         PhotoMosaicBackground(
-            bottomScrimMaxHeight = 540.dp,
-            bottomScrimFadeStop = 0.45f,
-            bottomScrimSolidStop = 0.8f,
+            bottomScrimMaxHeight = 350.dp,
+            bottomScrimFadeStop = 0.35f,
+            bottomScrimSolidStop = 0.6f,
         )
 
         Box(
