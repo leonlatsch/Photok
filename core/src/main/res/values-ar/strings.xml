@@ -74,7 +74,7 @@
     <string name="unlock_title">افتح خزنتك </string>
     <string name="unlock_enter_password">أدخل كلمة المرور </string>
     <string name="unlock_button">الغاء القفل </string>
-    <string name="unlock_wrong_password">\u26A0 كلمة مرور خاطئة </string>
+    <string name="unlock_wrong_password">كلمة مرور خاطئة </string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">لا توجد ملفات في خزنتك </string>

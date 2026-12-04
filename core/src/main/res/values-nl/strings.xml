@@ -74,7 +74,7 @@
     <string name="unlock_title">Ontgrendel je kluis</string>
     <string name="unlock_enter_password">Voer wachtwoord in</string>
     <string name="unlock_button">Ontgrendelen</string>
-    <string name="unlock_wrong_password">\u26A0 Verkeerd wachtwoord</string>
+    <string name="unlock_wrong_password">Verkeerd wachtwoord</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Er zijn geen bestanden in je kluis</string>

@@ -16,13 +16,11 @@
 
 package dev.leonlatsch.photok.unlock.ui
 
-import android.content.res.Resources
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.BuildConfig
-import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.encryption.domain.EraseVaultDataUseCase
 import dev.leonlatsch.photok.encryption.domain.LegacyEncryption
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
@@ -39,7 +37,6 @@ import dev.leonlatsch.photok.pro.domain.PasswordAttemptsResult
 import dev.leonlatsch.photok.pro.domain.PasswordAttemptsUseCase
 import dev.leonlatsch.photok.pro.intruderwarnings.domain.IntruderWarningCaptureService
 import dev.leonlatsch.photok.settings.data.Config
-import dev.leonlatsch.photok.uicomponnets.Dialogs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -65,7 +62,6 @@ import kotlin.time.Duration.Companion.seconds
 @HiltViewModel
 class UnlockViewModel @Inject constructor(
     private val config: Config,
-    private val resources: Resources,
     private val vaultService: VaultService,
     private val sessionRepository: SessionRepository,
     private val legacyEncryptionMigrator: LegacyEncryptionMigrator,
@@ -108,7 +104,7 @@ class UnlockViewModel @Inject constructor(
     fun handleUiEvent(event: UnlockUiEvent) {
         when (event) {
             is UnlockUiEvent.PasswordChanged -> _uiState.update {
-                it.copy(password = event.password, wrongPassword = false)
+                it.copy(password = event.password, wrongPassword = false, biometricUnlockFailed = false)
             }
 
             UnlockUiEvent.UnlockWithPassword -> unlockWithPassword()
@@ -147,7 +143,7 @@ class UnlockViewModel @Inject constructor(
      */
     private fun unlockWithPassword() {
         val password = _uiState.value.password
-        _uiState.update { it.copy(loading = true, wrongPassword = false) }
+        _uiState.update { it.copy(loading = true, wrongPassword = false, biometricUnlockFailed = false) }
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -181,14 +177,24 @@ class UnlockViewModel @Inject constructor(
                         when (val result = passwordAttemptsUseCase.onFailedAttempt()) {
                             is PasswordAttemptsResult.Locked -> lockUntil(result.lockedUntil)
                             PasswordAttemptsResult.None -> _uiState.update {
-                                it.copy(loading = false, wrongPassword = true)
+                                it.copy(
+                                    loading = false,
+                                    wrongPassword = true,
+                                    failedPasswordAttempts = it.failedPasswordAttempts + 1,
+                                )
                             }
 
                             PasswordAttemptsResult.Erased -> {
                                 viewModelScope.launch {
                                     eraseVaultDataUseCase()
                                 }
-                                _uiState.update { it.copy(loading = false, wrongPassword = true) }
+                                _uiState.update {
+                                    it.copy(
+                                        loading = false,
+                                        wrongPassword = true,
+                                        failedPasswordAttempts = it.failedPasswordAttempts + 1,
+                                    )
+                                }
                             }
                         }
                     }
@@ -223,10 +229,9 @@ class UnlockViewModel @Inject constructor(
                                 }
                         }
 
-                        Dialogs.showLongToast(
-                            context = activity,
-                            message = resources.getString(R.string.biometric_unlock_error),
-                        )
+                        _uiState.update { state ->
+                            state.copy(wrongPassword = false, biometricUnlockFailed = true)
+                        }
                     }
                 }
         }

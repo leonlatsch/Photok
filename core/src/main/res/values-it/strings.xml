@@ -74,7 +74,7 @@
     <string name="unlock_title">Sblocca la tua Safe</string>
     <string name="unlock_enter_password">Inserire password</string>
     <string name="unlock_button">Sblocca</string>
-    <string name="unlock_wrong_password">\u26A0 Password errata</string>
+    <string name="unlock_wrong_password">Password errata</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Non ci sono file nella tua Safe</string>

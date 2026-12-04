@@ -74,7 +74,7 @@
     <string name="unlock_title">Déverrouillez votre coffre-fort</string>
     <string name="unlock_enter_password">Entrer le mot de passe</string>
     <string name="unlock_button">Déverrouiller</string>
-    <string name="unlock_wrong_password">\u26A0 Mot de passe incorrect</string>
+    <string name="unlock_wrong_password">Mot de passe incorrect</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Il n\'y a aucun fichier dans votre coffre-fort</string>

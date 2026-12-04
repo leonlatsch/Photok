@@ -74,7 +74,7 @@
     <string name="unlock_title">Разблокируйте свой сейф</string>
     <string name="unlock_enter_password">Введите пароль</string>
     <string name="unlock_button">Разблокировать</string>
-    <string name="unlock_wrong_password">\u26A0 Неправильный пароль</string>
+    <string name="unlock_wrong_password">Неправильный пароль</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">В вашем сейфе нет файлов</string>
