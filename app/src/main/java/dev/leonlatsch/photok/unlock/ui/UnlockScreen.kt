@@ -23,19 +23,21 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -248,17 +250,17 @@ private fun UnlockScreenContent(
                         }
                     }
 
-//                    AnimatedVisibility(
-//                        visible = uiState.recoveryPhraseAvailable,
-//                        enter = fadeIn(),
-//                        exit = fadeOut(),
-//                    ) {
-//                        TextButton(
-//                            onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
-//                        ) {
-//                            Text(stringResource(R.string.recovery_phrase_forgot_password))
-//                        }
-//                    }
+                    AnimatedVisibility(
+                        visible = uiState.recoveryPhraseAvailable && uiState.failedPasswordAttempts > 0,
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically(),
+                    ) {
+                        TextButton(
+                            onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
+                        ) {
+                            Text(stringResource(R.string.recovery_phrase_forgot_password))
+                        }
+                    }
                 }
             }
         }
