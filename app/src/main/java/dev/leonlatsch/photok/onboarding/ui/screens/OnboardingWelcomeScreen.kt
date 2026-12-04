@@ -125,7 +125,10 @@ fun OnboardingWelcomeScreen(
                 Spacer(Modifier.height(Dimens.spacingXSmall))
                 Text(
                     text = stringResource(R.string.onboarding_welcome_tagline),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontSize = 20.sp,
+                        lineHeight = 25.sp,
+                    ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -435,7 +438,11 @@ private fun FeatureRow(
 
         Text(
             text = text,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontSize = 17.sp,
+                lineHeight = 22.sp,
+                letterSpacing = 0.sp,
+            ),
             fontWeight = FontWeight.Medium,
         )
     }
