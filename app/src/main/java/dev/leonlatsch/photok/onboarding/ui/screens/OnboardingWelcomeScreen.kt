@@ -20,34 +20,30 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.animateDecay
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,11 +61,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -81,6 +74,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import dev.leonlatsch.photok.BuildConfig
 import dev.leonlatsch.photok.R
@@ -98,45 +92,40 @@ fun OnboardingWelcomeScreen(
 ) {
     val navigator = LocalNavigator.current
 
-    Scaffold(
-        contentWindowInsets = WindowInsets.navigationBars,
-        bottomBar = {
-            OnboardingNexButtonBar(text = stringResource(R.string.onboarding_welcome_get_started)) {
-                handleUiEvent(OnboardingUiEvent.GetStartedClicked)
-                navigator.navigate(OnboardingRoute.SetupPassword)
-            }
-        }
-    ) { contentPadding ->
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        WelcomeMosaicBackground()
+
         Column(
-            modifier = Modifier.padding(contentPadding)
+            verticalArrangement = Arrangement.spacedBy(Dimens.spacingXLarge),
+            modifier = Modifier.fillMaxSize(),
         ) {
+            Spacer(Modifier.weight(1f))
+
+            Column(
+                modifier = Modifier.padding(horizontal = Dimens.spacingLarge),
+            ) {
+                AppName(
+                    fontSize = 64.sp,
+                    modifier = Modifier.clickable(BuildConfig.DEBUG) {
+                        handleUiEvent(OnboardingUiEvent.SetupTestVault)
+                    }
+                )
+                Spacer(Modifier.height(Dimens.spacingXSmall))
+                Text(
+                    text = stringResource(R.string.onboarding_welcome_tagline),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedium),
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Dimens.spacingLarge),
+                modifier = Modifier.padding(horizontal = Dimens.spacingLarge),
             ) {
-                WelcomeMosaic()
-
-                Spacer(Modifier.height(Dimens.spacingMedium))
-
-                Column {
-                    AppName(
-                        fontSize = 48.sp,
-                        modifier = Modifier.clickable(BuildConfig.DEBUG) {
-                            handleUiEvent(OnboardingUiEvent.SetupTestVault)
-                        }
-                    )
-                    Text(
-                        text = stringResource(R.string.onboarding_welcome_tagline),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                }
-
-                Spacer(Modifier.height(Dimens.spacingXSmall))
-
                 FeatureRow(
                     icon = R.drawable.ic_lock,
                     text = stringResource(R.string.onboarding_welcome_feature_encrypted),
@@ -151,15 +140,19 @@ fun OnboardingWelcomeScreen(
                 )
             }
 
+            OnboardingNexButtonBar(text = stringResource(R.string.onboarding_welcome_get_started)) {
+                handleUiEvent(OnboardingUiEvent.GetStartedClicked)
+                navigator.navigate(OnboardingRoute.SetupPassword)
+            }
         }
     }
-
 }
 
 private const val MOSAIC_EPSILON = 0.01f
 private const val MOSAIC_SCROLL_SPEED = 16f
 private val MOSAIC_GAP = 10.dp
-private val MOSAIC_HEIGHT = 290.dp
+private val MOSAIC_TOP_SCRIM_HEIGHT = 140.dp
+private val MOSAIC_BOTTOM_SCRIM_MAX_HEIGHT = 620.dp
 private val MOSAIC_TILE_SHAPE = RoundedCornerShape(20.dp)
 
 private val MOSAIC_PHOTOS = listOf(
@@ -242,38 +235,58 @@ private class MosaicColumnState(private val viewportHeight: Float) {
 }
 
 @Composable
-private fun WelcomeMosaic() {
-    val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val topFadeEnd = (statusBarHeight + 24.dp) / MOSAIC_HEIGHT
+private fun WelcomeMosaicBackground() {
+    val background = MaterialTheme.colorScheme.background
 
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(MOSAIC_GAP),
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(MOSAIC_HEIGHT)
-            .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
-            .drawWithContent {
-                drawContent()
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        topFadeEnd to Color.Black,
-                        0.85f to Color.Black,
-                        1f to Color.Transparent,
-                    ),
-                    blendMode = BlendMode.DstIn,
-                )
-            },
-    ) {
-        MosaicColumnAutoScrolling(speed = MOSAIC_SCROLL_SPEED)
-        MosaicColumnAutoScrolling(speed = -MOSAIC_SCROLL_SPEED)
-        MosaicColumnAutoScrolling(speed = MOSAIC_SCROLL_SPEED)
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val viewportHeight = maxHeight
+        val columnCount = if (maxWidth >= 600.dp) 5 else 3
+        val bottomScrimHeight = min(MOSAIC_BOTTOM_SCRIM_MAX_HEIGHT, maxHeight - MOSAIC_TOP_SCRIM_HEIGHT)
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(MOSAIC_GAP),
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithContent {
+                    drawContent()
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            0f to background.copy(alpha = 0.6f),
+                            1f to background.copy(alpha = 0f),
+                            endY = MOSAIC_TOP_SCRIM_HEIGHT.toPx(),
+                        ),
+                        size = size.copy(height = MOSAIC_TOP_SCRIM_HEIGHT.toPx()),
+                    )
+                    val bottomScrimTop = size.height - bottomScrimHeight.toPx()
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            0f to background.copy(alpha = 0f),
+                            0.4f to background.copy(alpha = 0.85f),
+                            0.7f to background,
+                            startY = bottomScrimTop,
+                            endY = size.height,
+                        ),
+                        topLeft = Offset(0f, bottomScrimTop),
+                        size = size.copy(height = bottomScrimHeight.toPx()),
+                    )
+                }
+                .padding(horizontal = Dimens.spacingSmall),
+        ) {
+            repeat(columnCount) { index ->
+                key(viewportHeight) {
+                    MosaicColumnAutoScrolling(
+                        viewportHeight = viewportHeight,
+                        speed = if (index % 2 == 0) MOSAIC_SCROLL_SPEED else -MOSAIC_SCROLL_SPEED,
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun RowScope.MosaicColumnAutoScrolling(speed: Float) {
-    val state = remember { MosaicColumnState(viewportHeight = MOSAIC_HEIGHT.value) }
+private fun RowScope.MosaicColumnAutoScrolling(viewportHeight: Dp, speed: Float) {
+    val state = remember { MosaicColumnState(viewportHeight = viewportHeight.value) }
     var dragging by remember { mutableStateOf(false) }
     var releaseVelocity by remember { mutableFloatStateOf(0f) }
     val haptics = LocalHapticFeedback.current
@@ -368,7 +381,8 @@ private fun FeatureRow(
         horizontalArrangement = Arrangement.spacedBy(Dimens.spacingMedium),
     ) {
         Surface(
-            tonalElevation = 20.dp,
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             shape = CircleShape,
         ) {
             Icon(
