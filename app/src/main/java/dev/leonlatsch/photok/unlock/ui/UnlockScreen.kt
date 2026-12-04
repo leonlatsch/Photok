@@ -58,6 +58,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -313,8 +314,11 @@ private fun ShakingPasswordField(
     val shakeProgress = remember { Animatable(0f) }
     val haptics = LocalHapticFeedback.current
 
+    var shakenAttempts by rememberSaveable { mutableIntStateOf(uiState.failedPasswordAttempts) }
+
     LaunchedEffect(uiState.failedPasswordAttempts) {
-        if (uiState.failedPasswordAttempts == 0) return@LaunchedEffect
+        if (uiState.failedPasswordAttempts <= shakenAttempts) return@LaunchedEffect
+        shakenAttempts = uiState.failedPasswordAttempts
         haptics.performHapticFeedback(HapticFeedbackType.Reject)
         shakeProgress.snapTo(0f)
         shakeProgress.animateTo(1f, tween(durationMillis = 400))
