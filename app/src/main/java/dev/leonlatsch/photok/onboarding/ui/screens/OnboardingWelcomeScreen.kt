@@ -16,6 +16,7 @@
 
 package dev.leonlatsch.photok.onboarding.ui.screens
 
+import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.FloatExponentialDecaySpec
 import androidx.compose.animation.core.animateDecay
@@ -62,7 +63,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.layer.CompositingStrategy
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -153,6 +161,7 @@ private const val MOSAIC_SCROLL_SPEED = 16f
 private val MOSAIC_GAP = 10.dp
 private val MOSAIC_TOP_SCRIM_HEIGHT = 140.dp
 private val MOSAIC_BOTTOM_SCRIM_MAX_HEIGHT = 620.dp
+private val MOSAIC_BLUR_RADIUS = 24.dp
 private val MOSAIC_TILE_SHAPE = RoundedCornerShape(20.dp)
 
 private val MOSAIC_PHOTOS = listOf(
@@ -237,6 +246,11 @@ private class MosaicColumnState(private val viewportHeight: Float) {
 @Composable
 private fun WelcomeMosaicBackground() {
     val background = MaterialTheme.colorScheme.background
+    val mosaicLayer = rememberGraphicsLayer()
+    val blurLayer = rememberGraphicsLayer()
+    val blurMaskLayer = rememberGraphicsLayer().apply {
+        compositingStrategy = CompositingStrategy.Offscreen
+    }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val viewportHeight = maxHeight
@@ -248,7 +262,32 @@ private fun WelcomeMosaicBackground() {
             modifier = Modifier
                 .fillMaxSize()
                 .drawWithContent {
-                    drawContent()
+                    mosaicLayer.record { this@drawWithContent.drawContent() }
+                    drawLayer(mosaicLayer)
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val blurRadius = MOSAIC_BLUR_RADIUS.toPx()
+                        val topScrimEnd = MOSAIC_TOP_SCRIM_HEIGHT.toPx() / size.height
+                        val bottomScrimStart = 1f - bottomScrimHeight.toPx() / size.height
+                        val bottomBlurFull = bottomScrimStart + 0.4f * (1f - bottomScrimStart)
+
+                        blurLayer.renderEffect = BlurEffect(blurRadius, blurRadius, TileMode.Clamp)
+                        blurLayer.record { drawLayer(mosaicLayer) }
+                        blurMaskLayer.record {
+                            drawLayer(blurLayer)
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    0f to Color.Black,
+                                    topScrimEnd to Color.Transparent,
+                                    bottomScrimStart to Color.Transparent,
+                                    bottomBlurFull to Color.Black,
+                                ),
+                                blendMode = BlendMode.DstIn,
+                            )
+                        }
+                        drawLayer(blurMaskLayer)
+                    }
+
                     drawRect(
                         brush = Brush.verticalGradient(
                             0f to background.copy(alpha = 0.6f),
