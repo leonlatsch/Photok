@@ -74,7 +74,7 @@
     <string name="unlock_title">Desbloquear seu cofre</string>
     <string name="unlock_enter_password">Digitar a senha</string>
     <string name="unlock_button">Desbloquear</string>
-    <string name="unlock_wrong_password">\u26A0 Senha incorreta</string>
+    <string name="unlock_wrong_password">Senha incorreta</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Não há arquivos em seu cofre</string>

@@ -26,6 +26,8 @@ data class UnlockUiState(
     val password: String = "",
     val loading: Boolean = false,
     val wrongPassword: Boolean = false,
+    val failedPasswordAttempts: Int = 0,
+    val biometricUnlockFailed: Boolean = false,
     val biometricAvailable: Boolean = false,
     val recoveryPhraseAvailable: Boolean = false,
     val lockedUntil: Long? = null,

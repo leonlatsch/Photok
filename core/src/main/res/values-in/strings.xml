@@ -74,7 +74,7 @@
     <string name="unlock_title">Buka kunci brankasmu</string>
     <string name="unlock_enter_password">Masukkan kata sandi</string>
     <string name="unlock_button">Buka kunci</string>
-    <string name="unlock_wrong_password">\u26A0 Kata sandi salah</string>
+    <string name="unlock_wrong_password">Kata sandi salah</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Tidak ada file di brankasmu</string>

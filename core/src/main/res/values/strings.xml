@@ -74,7 +74,7 @@
     <string name="unlock_title">Unlock your safe</string>
     <string name="unlock_enter_password">Enter password</string>
     <string name="unlock_button">Unlock</string>
-    <string name="unlock_wrong_password">\u26A0 Wrong password</string>
+    <string name="unlock_wrong_password">Wrong password</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">There are no files in your safe</string>

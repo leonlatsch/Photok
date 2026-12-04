@@ -74,7 +74,7 @@
     <string name="unlock_title">Desbloquea tu baúl</string>
     <string name="unlock_enter_password">Introduce una contraseña</string>
     <string name="unlock_button">Desbloquear</string>
-    <string name="unlock_wrong_password">\u26A0 Contraseña incorrecta</string>
+    <string name="unlock_wrong_password">Contraseña incorrecta</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">No hay archivos en tu baúl</string>

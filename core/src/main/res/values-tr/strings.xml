@@ -74,7 +74,7 @@
     <string name="unlock_title">Kasayı Aç</string>
     <string name="unlock_enter_password">Şifreyi girin</string>
     <string name="unlock_button">Kilidi Aç</string>
-    <string name="unlock_wrong_password">\u26A0 Yanlış şifre</string>
+    <string name="unlock_wrong_password">Yanlış şifre</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Kasada dosya yok</string>

@@ -74,7 +74,7 @@
     <string name="unlock_title">اپنا سیف کھولیں</string>
     <string name="unlock_enter_password">پاس ورڈ ڈالیں</string>
     <string name="unlock_button">کھولیں</string>
-    <string name="unlock_wrong_password">\u26A0۰ غلط پاس ورڈ</string>
+    <string name="unlock_wrong_password">غلط پاس ورڈ</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">آپ کے سیف میں کچھ نہیں ہے</string>

@@ -17,45 +17,59 @@
 package dev.leonlatsch.photok.unlock.ui
 
 import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
@@ -67,12 +81,15 @@ import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.other.extensions.hideKeyboard
 import dev.leonlatsch.photok.ui.ObserveAsEvents
 import dev.leonlatsch.photok.ui.components.PasswordField
+import dev.leonlatsch.photok.ui.components.PhotoMosaicBackground
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
 import dev.leonlatsch.photok.ui.uicomponents.AppName
 import dev.leonlatsch.photok.uicomponnets.Dialogs
-import kotlinx.coroutines.delay
+import kotlin.math.PI
+import kotlin.math.sin
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 
 @Composable
 fun UnlockScreen(viewModel: UnlockViewModel = hiltViewModel()) {
@@ -142,115 +159,182 @@ private fun UnlockScreenContent(
         handleUiEvent(UnlockUiEvent.UnlockWithBiometric(fragmentActivity))
     }
 
-    Scaffold(
-        modifier = Modifier.imePadding(),
-        bottomBar = {
-            Box(
-                contentAlignment = Alignment.Center,
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        PhotoMosaicBackground(
+            bottomScrimMaxHeight = 440.dp,
+            bottomScrimFadeStop = 0.55f,
+            bottomScrimSolidStop = 1f,
+        )
+
+        Box(
+            contentAlignment = Alignment.BottomStart,
+            modifier = Modifier
+                .fillMaxSize()
+                .imePadding()
+                .navigationBarsPadding(),
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(Dimens.spacingXLarge),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = Dimens.spacingLarge)
+                    .padding(bottom = Dimens.spacingSmall),
             ) {
-                AnimatedVisibility(uiState.biometricAvailable && uiState.lockedUntil == null) {
-                    TextButton(
-                        onClick = {
-                            fragmentActivity ?: return@TextButton
-                            handleUiEvent(UnlockUiEvent.UnlockWithBiometric(fragmentActivity))
-                        },
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(Dimens.spacingXSmall),
+                ) {
+                    AppName(fontSize = 64.sp)
+                    UnlockSubtitle(uiState = uiState)
+                }
+
+                ShakingPasswordField(
+                    uiState = uiState,
+                    handleUiEvent = handleUiEvent,
+                    onDone = { unlockWithPassword() },
+                )
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Dimens.spacingXSmall),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall),
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        Button(
+                            onClick = { unlockWithPassword() },
+                            enabled = !uiState.loading && uiState.password.isNotEmpty(),
+                            modifier = Modifier.weight(1f),
                         ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_fingerprint),
-                                contentDescription = null,
-                            )
-                            Text(stringResource(R.string.biometric_unlock_hint_button))
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = stringResource(R.string.unlock_button),
+                                    modifier = Modifier.alpha(if (uiState.loading) 0f else 1f),
+                                )
+                                if (uiState.loading) {
+                                    CircularProgressIndicator(
+                                        strokeWidth = 2.dp,
+                                        color = LocalContentColor.current,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
+                            }
+                        }
+
+                        AnimatedVisibility(
+                            visible = uiState.biometricAvailable && uiState.lockedUntil == null,
+                            enter = fadeIn() + expandHorizontally(),
+                            exit = fadeOut() + shrinkHorizontally(),
+                        ) {
+                            FilledTonalIconButton(
+                                onClick = {
+                                    fragmentActivity ?: return@FilledTonalIconButton
+                                    handleUiEvent(UnlockUiEvent.UnlockWithBiometric(fragmentActivity))
+                                },
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_fingerprint),
+                                    contentDescription = stringResource(R.string.biometric_unlock_hint_button),
+                                )
+                            }
+                        }
+                    }
+
+                    AnimatedVisibility(
+                        visible = uiState.recoveryPhraseAvailable,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                    ) {
+                        TextButton(
+                            onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
+                        ) {
+                            Text(stringResource(R.string.recovery_phrase_forgot_password))
                         }
                     }
                 }
             }
         }
-    ) { contentPadding ->
-        Box(modifier = Modifier.fillMaxSize()) {
-            // The app name scrolls along so the form still fits on small screens with the keyboard open.
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(contentPadding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Dimens.spacingLarge)
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    AppName(
-                        fontSize = 62.sp,
-                        modifier = Modifier
-                            .padding(top = Dimens.spacingLarge, bottom = 40.dp)
-                    )
-                }
 
-                Text(
-                    text = stringResource(R.string.unlock_title),
-                    style = MaterialTheme.typography.displayMedium,
-                    modifier = Modifier.width(280.dp)
-                )
-
-                Spacer(Modifier.height(Dimens.spacingLarge))
-
-                PasswordField(
-                    value = uiState.password,
-                    onValueChange = { handleUiEvent(UnlockUiEvent.PasswordChanged(it)) },
-                    label = stringResource(R.string.unlock_enter_password),
-                    error = stringResource(R.string.unlock_wrong_password).takeIf { uiState.wrongPassword },
-                    onDone = { unlockWithPassword() },
-                )
-
-                Spacer(Modifier.height(Dimens.spacingLarge))
-
-                Button(
-                    onClick = { unlockWithPassword() },
-                    enabled = !uiState.loading && uiState.password.isNotEmpty(),
-                    modifier = Modifier
-                        .width(200.dp)
-                        .align(Alignment.CenterHorizontally)
-                ) {
-                    if (uiState.loading) {
-                        CircularProgressIndicator(
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    } else {
-                        Text(stringResource(R.string.unlock_button))
-                    }
-                }
-
-                AnimatedVisibility(
-                    visible = uiState.recoveryPhraseAvailable,
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                ) {
-                    TextButton(
-                        onClick = { handleUiEvent(UnlockUiEvent.ForgotPassword) },
-                    ) {
-                        Text(stringResource(R.string.recovery_phrase_forgot_password))
-                    }
-                }
-
-                Spacer(Modifier.height(Dimens.spacingLarge))
-            }
-
-            if (uiState.lockedUntil != null) {
-                LockoutContent(lockedUntil = uiState.lockedUntil)
-            }
+        if (uiState.lockedUntil != null) {
+            LockoutContent(lockedUntil = uiState.lockedUntil)
         }
     }
 }
+
+@Composable
+private fun UnlockSubtitle(uiState: UnlockUiState) {
+    val showsError = uiState.wrongPassword || uiState.biometricUnlockFailed
+    val text = when {
+        uiState.wrongPassword -> stringResource(R.string.unlock_wrong_password)
+        uiState.biometricUnlockFailed -> stringResource(R.string.biometric_unlock_error)
+        else -> stringResource(R.string.unlock_title)
+    }
+    val color by animateColorAsState(
+        targetValue = if (showsError) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+    )
+
+    AnimatedContent(
+        targetState = text,
+        transitionSpec = { fadeIn() togetherWith fadeOut() },
+    ) { subtitle ->
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontSize = 20.sp,
+                lineHeight = 25.sp,
+            ),
+            color = color,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 20.sp),
+        )
+    }
+}
+
+@Composable
+private fun ShakingPasswordField(
+    uiState: UnlockUiState,
+    handleUiEvent: (UnlockUiEvent) -> Unit,
+    onDone: () -> Unit,
+) {
+    val shakeProgress = remember { Animatable(0f) }
+    val haptics = LocalHapticFeedback.current
+
+    LaunchedEffect(uiState.failedPasswordAttempts) {
+        if (uiState.failedPasswordAttempts == 0) return@LaunchedEffect
+        haptics.performHapticFeedback(HapticFeedbackType.Reject)
+        shakeProgress.snapTo(0f)
+        shakeProgress.animateTo(1f, tween(durationMillis = 400))
+    }
+
+    PasswordField(
+        value = uiState.password,
+        onValueChange = { handleUiEvent(UnlockUiEvent.PasswordChanged(it)) },
+        label = stringResource(R.string.common_password),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            errorContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ),
+        isError = uiState.wrongPassword,
+        onDone = onDone,
+        modifier = Modifier.offset {
+            val translation = SHAKE_AMOUNT * sin(shakeProgress.value * PI.toFloat() * SHAKES)
+            IntOffset(translation.dp.roundToPx(), 0)
+        },
+    )
+}
+
+private const val SHAKE_AMOUNT = 10f
+private const val SHAKES = 4
 
 @Preview(showSystemUi = true)
 @Composable

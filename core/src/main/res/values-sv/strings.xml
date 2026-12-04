@@ -74,7 +74,7 @@
     <string name="unlock_title">Lås upp ditt valv</string>
     <string name="unlock_enter_password">Ange lösenord</string>
     <string name="unlock_button">Lås upp</string>
-    <string name="unlock_wrong_password">\u26A0 Fel lösenord</string>
+    <string name="unlock_wrong_password">Fel lösenord</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Det finns inga filer i ditt valv</string>
