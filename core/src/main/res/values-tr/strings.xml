@@ -265,6 +265,7 @@
     <string name="backup_restore_archive">Arşiv</string> 
     <string name="backup_restore_archive_created">Oluşturulma</string>
     <string name="backup_restore_archive_encryption">Şifreleme</string> 
+    <string name="backup_restore_archive_platform">Platform</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Uyumluluk</string>
     <string name="backup_restore_compatibility_up_to_date">Güncel (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Geriye dönük uyumlu (V%1$d)</string> 

@@ -266,6 +266,7 @@
     <string name="backup_restore_archive">آرکائیو</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">بنایا گیا</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">خفیہ کاری</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">پلیٹ فارم</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">مطابقت</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">تازہ ترین (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">پرانے ورژن سے مطابقت (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

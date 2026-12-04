@@ -57,6 +57,43 @@ class ReadBackupMetadataUseCaseTest {
     }
 
     @Test
+    fun `reads the platform of an iOS backup`() = runTest {
+        val metaData = read(
+            """
+            {
+              "backupVersion": 6,
+              "createdAt": 1700000000000,
+              "wrappedVMK": "dmtr",
+              "photos": [],
+              "albums": [],
+              "albumPhotoRefs": [],
+              "platform": "ios"
+            }
+            """
+        )
+
+        assertEquals(BackupPlatform.Ios, metaData.getPlatform())
+    }
+
+    @Test
+    fun `treats a current backup without a platform as android`() = runTest {
+        val metaData = read(
+            """
+            {
+              "backupVersion": 6,
+              "createdAt": 1700000000000,
+              "wrappedVMK": "dmtr",
+              "photos": [],
+              "albums": [],
+              "albumPhotoRefs": []
+            }
+            """
+        )
+
+        assertEquals(BackupPlatform.Android, metaData.getPlatform())
+    }
+
+    @Test
     fun `reads a V5 backup`() = runTest {
         val metaData = read(
             """

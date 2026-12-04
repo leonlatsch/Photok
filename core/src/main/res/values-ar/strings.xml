@@ -265,6 +265,7 @@
     <string name="backup_restore_archive">الأرشيف</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">تاريخ الإنشاء</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">التشفير</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">النظام الأساسي</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">التوافق</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">محدّثة (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">متوافقة مع الإصدارات السابقة (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
