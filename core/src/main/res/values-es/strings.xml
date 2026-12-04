@@ -267,6 +267,7 @@
     <string name="backup_restore_archive">Archivo</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">Creado</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">Cifrado</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">Plataforma</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Compatibilidad</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">Actualizado (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">Compatible con versiones anteriores (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

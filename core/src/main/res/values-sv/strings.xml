@@ -266,6 +266,7 @@
     <string name="backup_restore_archive">Arkiv</string>
     <string name="backup_restore_archive_created">Skapad</string>
     <string name="backup_restore_archive_encryption">Kryptering</string>
+    <string name="backup_restore_archive_platform">Plattform</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Kompatibilitet</string>
     <string name="backup_restore_compatibility_up_to_date">Aktuell (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Bakåtkompatibel (V%1$d)</string>

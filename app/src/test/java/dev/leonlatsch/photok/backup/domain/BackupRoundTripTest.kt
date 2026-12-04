@@ -369,6 +369,7 @@ class BackupRoundTripTest {
             algorithm = Algorithm.AesCbcPkcs7Padding,
             keySize = 256,
         ),
+        platform = "android",
     )
 
     private fun metaDataV5() = BackupMetaData.V5(

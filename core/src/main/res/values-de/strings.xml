@@ -267,6 +267,7 @@
     <string name="backup_restore_archive">Archiv</string>
     <string name="backup_restore_archive_created">Erstellt</string>
     <string name="backup_restore_archive_encryption">Verschlüsselung</string>
+    <string name="backup_restore_archive_platform">Plattform</string>
     <string name="backup_restore_archive_compatibility">Kompatibilität</string>
     <string name="backup_restore_compatibility_up_to_date">Aktuell (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Abwärtskompatibel (V%1$d)</string>

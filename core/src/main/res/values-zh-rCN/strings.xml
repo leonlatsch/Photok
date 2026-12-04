@@ -266,6 +266,7 @@
     <string name="backup_restore_archive">归档文件</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">创建时间</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">加密方式</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">平台</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">兼容性</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">最新版本 (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">向后兼容 (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->

@@ -86,6 +86,7 @@ sealed interface BackupMetaData {
         override val backupVersion: Int,
         val wrappedVMK: String,
         val params: VaultProtectionParams,
+        val platform: String?,
     ) : BackupMetaData
 
     companion object {
@@ -97,6 +98,25 @@ sealed interface BackupMetaData {
         const val LEGACY_BACKUP_VERSION = 3
         const val CURRENT_BACKUP_VERSION = 6
     }
+}
+
+enum class BackupPlatform(val backupName: String) {
+    Android("android"),
+    Ios("ios");
+
+    companion object {
+        fun fromBackupName(backupName: String?): BackupPlatform =
+            entries.find { it.backupName == backupName } ?: Android
+    }
+}
+
+fun BackupMetaData.getPlatform(): BackupPlatform = when (this) {
+    is BackupMetaData.V1 -> BackupPlatform.Android
+    is BackupMetaData.V2 -> BackupPlatform.Android
+    is BackupMetaData.V3 -> BackupPlatform.Android
+    is BackupMetaData.V4 -> BackupPlatform.Android
+    is BackupMetaData.V5 -> BackupPlatform.Android
+    is BackupMetaData.V6 -> BackupPlatform.fromBackupName(platform)
 }
 
 fun BackupMetaData.getPhotosInOriginalOrder(): List<PhotoBackup> {

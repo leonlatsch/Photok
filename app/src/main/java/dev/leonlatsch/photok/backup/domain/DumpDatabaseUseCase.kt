@@ -19,6 +19,7 @@ package dev.leonlatsch.photok.backup.domain
 import dev.leonlatsch.photok.backup.data.BackupMetaData
 import dev.leonlatsch.photok.backup.data.BackupMetaData.Companion.CURRENT_BACKUP_VERSION
 import dev.leonlatsch.photok.backup.data.BackupMetaData.Companion.LEGACY_BACKUP_VERSION
+import dev.leonlatsch.photok.backup.data.BackupPlatform
 import dev.leonlatsch.photok.backup.data.toBackup
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
@@ -61,6 +62,7 @@ class DumpDatabaseUseCase @Inject constructor(
                 BackupMetaData.V6(
                     wrappedVMK = Base64.encode(protection.wrappedVMK),
                     params = protection.params,
+                    platform = BackupPlatform.Android.backupName,
                     photos = photos,
                     albums = albums,
                     albumPhotoRefs = albumPhotoLinks,
