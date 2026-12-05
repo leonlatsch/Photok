@@ -41,7 +41,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-private val EdgeZone = 60.dp
+private val TopEdgeZone = 60.dp
+private val BottomEdgeZone = 100.dp
 private val MaxAutoScrollSpeed = 14.dp
 
 @Composable
@@ -77,14 +78,15 @@ fun Modifier.dragToSelect(
 
             fun autoScrollDelta(y: Float): Float {
                 val layoutInfo = gridState.layoutInfo
-                val edgeZone = EdgeZone.toPx()
+                val topEdgeZone = TopEdgeZone.toPx()
+                val bottomEdgeZone = BottomEdgeZone.toPx()
                 val maxSpeed = MaxAutoScrollSpeed.toPx()
                 val top = layoutInfo.beforeContentPadding.toFloat()
                 val bottom = (size.height - layoutInfo.afterContentPadding).toFloat()
 
                 return when {
-                    y < top + edgeZone -> -maxSpeed * min(1f, (top + edgeZone - y) / edgeZone)
-                    y > bottom - edgeZone -> maxSpeed * min(1f, (y - (bottom - edgeZone)) / edgeZone)
+                    y < top + topEdgeZone -> -maxSpeed * min(1f, (top + topEdgeZone - y) / topEdgeZone)
+                    y > bottom - bottomEdgeZone -> maxSpeed * min(1f, (y - (bottom - bottomEdgeZone)) / bottomEdgeZone)
                     else -> 0f
                 }
             }
