@@ -154,6 +154,7 @@
     <string name="about_acknowledgements_summary">Görseller, kütüphaneler ve yazı tipleri</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">Kütüphaneler</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">Yazı Tipleri ve Varlıklar</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Telefon simgesi ile ilk kurulumda ve kilit açma ekranında gösterilen örnek görseller yapay zekâ ile oluşturulmuştur.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">Geliştirici</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Hamburg’da ❤️ ile yapıldı</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

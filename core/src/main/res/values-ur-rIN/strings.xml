@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">تصاویر، لائبریریاں اور فونٹس</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">لائبریریاں</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">فونٹس اور اثاثے</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">فون آئیکن اور آن بورڈنگ کے دوران اور ان لاک اسکرین پر دکھائی جانے والی مثالی تصاویر AI سے تیار کردہ ہیں۔</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">ڈیولپر</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Hamburg میں ❤️ سے بنایا گیا</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

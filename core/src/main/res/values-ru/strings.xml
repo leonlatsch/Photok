@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">Изображения, библиотеки и шрифты</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">Библиотеки</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">Шрифты и ресурсы</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Значок телефона и примеры изображений, показываемые при первоначальной настройке и на экране разблокировки, созданы ИИ.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">Разработчик</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Сделано с ❤️ в Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

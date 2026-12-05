@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">Bilder, Bibliotheken und Schriften</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">Bibliotheken</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">Schriften &amp; Assets</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Das Telefon-Icon und die Beispielbilder beim Onboarding und auf dem Entsperrbildschirm sind KI-generiert.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">Entwickler</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Mit ❤️ in Hamburg entwickelt</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

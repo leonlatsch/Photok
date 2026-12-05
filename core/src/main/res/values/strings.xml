@@ -157,6 +157,7 @@
     <string name="about_acknowledgements_summary">Images, Libraries and Fonts</string>
     <string name="about_acknowledgements_libraries">Libraries</string>
     <string name="about_acknowledgements_fonts_and_assets">Fonts &amp; Assets</string>
+    <string name="about_acknowledgements_ai_generated">The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated.</string>
     <string name="about_developer">Developer</string>
     <string name="about_made_with_love">Made with ❤️ in Hamburg</string>
 

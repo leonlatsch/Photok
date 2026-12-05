@@ -48,10 +48,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -67,6 +63,7 @@ import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
 
 private const val LOBSTER_URL = "https://fonts.google.com/specimen/Lobster"
+private const val MATERIAL_SYMBOLS_URL = "https://fonts.google.com/icons"
 
 @Composable
 fun AcknowledgementsScreen(
@@ -126,10 +123,7 @@ private fun AcknowledgementsContent(
 
             LibrariesSection()
 
-            FontsAndAssetsSection(
-                iconCreditsHtml = uiState.iconCreditsHtml,
-                handleUiEvent = handleUiEvent,
-            )
+            FontsAndAssetsSection(handleUiEvent = handleUiEvent)
         }
     }
 }
@@ -180,7 +174,6 @@ private fun LibrariesSection() {
 
 @Composable
 private fun FontsAndAssetsSection(
-    iconCreditsHtml: String,
     handleUiEvent: (AcknowledgementsUiEvent) -> Unit,
 ) {
     PreferenceSectionView(
@@ -199,18 +192,23 @@ private fun FontsAndAssetsSection(
             )
         }
         PreferenceItemSurface(index = 1, count = 2) {
-            Text(
-                text = AnnotatedString.fromHtml(
-                    htmlString = iconCreditsHtml,
-                    linkStyles = TextLinkStyles(
-                        style = SpanStyle(color = MaterialTheme.colorScheme.primary)
-                    ),
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = Dimens.spacingMedium, vertical = 12.dp)
+            PreferenceView(
+                icon = painterResource(R.drawable.ic_grid_view),
+                title = "Material Symbols",
+                summary = "Apache 2.0",
+                paywallSource = null,
+                showProBadge = false,
+                proFeaturesActive = true,
+                onClick = { handleUiEvent(AcknowledgementsUiEvent.OpenWebsite(MATERIAL_SYMBOLS_URL)) },
             )
         }
+
+        Text(
+            text = stringResource(R.string.about_acknowledgements_ai_generated),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.padding(horizontal = Dimens.spacingMedium, vertical = Dimens.spacingXSmall)
+        )
     }
 }
 
@@ -325,7 +323,6 @@ private fun AcknowledgementsScreenPreview() {
                         websiteUrl = "https://github.com/translator",
                     ),
                 ),
-                iconCreditsHtml = "<div>Icons made by <a href=\"https://www.flaticon.com\">Flaticon</a></div>",
             ),
             handleUiEvent = {},
         )

@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">Images, bibliothèques et polices</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">Bibliothèques</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">Polices et ressources</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">L\'icône du téléphone et les images d\'exemple affichées pendant la configuration initiale et sur l\'écran de déverrouillage sont générées par IA.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">Développeur</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Fait avec ❤️ à Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

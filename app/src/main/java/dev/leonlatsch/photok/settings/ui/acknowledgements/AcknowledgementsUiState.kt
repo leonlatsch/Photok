@@ -24,7 +24,6 @@ package dev.leonlatsch.photok.settings.ui.acknowledgements
  */
 data class AcknowledgementsUiState(
     val contributors: List<Contributor> = emptyList(),
-    val iconCreditsHtml: String = "",
 )
 
 /**

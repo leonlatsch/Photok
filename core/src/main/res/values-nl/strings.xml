@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">Afbeeldingen, bibliotheken en lettertypen</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">Bibliotheken</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">Lettertypen en assets</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Het telefoonpictogram en de voorbeeldafbeeldingen tijdens de onboarding en op het ontgrendelscherm zijn door AI gegenereerd.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">Ontwikkelaar</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">Gemaakt met ❤️ in Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 

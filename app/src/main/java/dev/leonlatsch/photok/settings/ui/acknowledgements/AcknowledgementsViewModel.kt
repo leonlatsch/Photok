@@ -31,10 +31,9 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 private const val CONTRIBUTORS_FILE = "contributors.json"
-private const val ICON_CREDITS_FILE = "icon_credits.html"
 
 /**
- * ViewModel for the acknowledgements screen. Loads contributors and icon credits from the assets.
+ * ViewModel for the acknowledgements screen. Loads contributors from the assets.
  *
  * @since 1.2.0
  * @author Leon Latsch
@@ -53,7 +52,6 @@ class AcknowledgementsViewModel @Inject constructor(
             val state = withContext(Dispatchers.IO) {
                 AcknowledgementsUiState(
                     contributors = loadContributors(),
-                    iconCreditsHtml = loadIconCreditsHtml(),
                 )
             }
 
@@ -78,9 +76,6 @@ class AcknowledgementsViewModel @Inject constructor(
             )
         }
     }
-
-    private fun loadIconCreditsHtml() =
-        context.assets.open(ICON_CREDITS_FILE).use { String(it.readBytes()) }
 
     private fun normalizeSensitive(str: String) = str
         .replace("[.]", ".")

@@ -155,6 +155,7 @@
     <string name="about_acknowledgements_summary">图片、库和字体</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
     <string name="about_acknowledgements_libraries">库</string> <!-- TODO: machine translated | EN: Libraries -->
     <string name="about_acknowledgements_fonts_and_assets">字体和素材</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">电话图标以及引导流程和解锁界面中显示的示例图片均由 AI 生成。</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
     <string name="about_developer">开发者</string> <!-- TODO: machine translated | EN: Developer -->
     <string name="about_made_with_love">在 Hamburg 用 ❤️ 制作</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
