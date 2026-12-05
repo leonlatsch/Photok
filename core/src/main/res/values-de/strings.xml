@@ -146,19 +146,24 @@
     <string name="export_exporting">Exportiere Dateien…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version:</string>
-    <string name="about_developed_by">Entwickelt von:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Drittanbietersoftware</string>
     <string name="about_privacy_policy">Datenschutzerklärung</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy/de</string>
+    <string name="about_website">Website</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Danksagungen</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Bilder, Bibliotheken und Schriften</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotheken</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Schriften &amp; Assets</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Das Telefon-Icon und die Beispielbilder beim Onboarding und auf dem Entsperrbildschirm sind KI-generiert.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Entwickler</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Mit ❤️ in Hamburg entwickelt</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
 
     <!-- SETTINGS -->
     <string name="settings_title">Einstellungen</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Allgemein</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Erscheinungsbild</string>
     <string name="settings_app_design_system_default">System Standard</string>
     <string name="settings_app_design_system_light">Hell</string>
@@ -203,7 +208,7 @@
     <string name="settings_advanced_delete_exported_title">Lösche exportierte Dateien</string>
     <string name="settings_advanced_delete_exported_summary">Lösche Dateien nach dem Exportieren</string>
 
-    <string name="settings_other_title">Andere</string>
+    <string name="settings_category_support">Support</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Sende ein Feedback über Photok</string>
     <string name="settings_other_feedback_mail_subject">Feedback zu Photok</string>
@@ -215,17 +220,22 @@
     <string name="settings_other_sourcecode_title">Quellcode</string>
     <string name="settings_other_sourcecode_summary">Beteilige dich an Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Credits</string>
-    <string name="settings_other_credits_summary">Mitwirkende und Credits</string>
-    <string name="settings_other_telemetry_title">Nutzungsstatistiken</string>
-    <string name="settings_other_telemetry_summary">Verwaltung der Erfassung von Nutzungsstatistiken</string>
+    <string name="settings_analytics_title">Analyse</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonyme Nutzungsstatistiken</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Über</string>
-    <string name="settings_other_about_summary">Informationen über Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Mitwirkende</string>
     <string name="credits_contributors_hint">Besuche Photok auf GitHub um alle Mitwirkenden zu sehen</string>
-    <string name="credits_icons_title">Icons</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Impressum</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Kontakt</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-Mail</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">USt-IdNr.</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Passwort ändern</string>
@@ -412,7 +422,7 @@
     <string name="telemetry_learn_more">Mehr erfahren</string>
     <string name="telemetry_choice_no">Nein danke</string>
     <string name="telemetry_choice_yes">Anonyme Nutzungsdaten teilen</string>
-    <string name="telemetry_toggle">Teilen von Nutzungsdaten erlauben</string>
+    <string name="telemetry_toggle">Anonyme Nutzungsdaten teilen</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Los geht\'s</string>

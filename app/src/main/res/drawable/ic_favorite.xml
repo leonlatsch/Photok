@@ -1,5 +1,5 @@
 <!--
-  ~   Copyright 2020-2026 Leon Latsch
+  ~   Copyright 2020–2026 Leon Latsch
   ~
   ~   Licensed under the Apache License, Version 2.0 (the "License");
   ~   you may not use this file except in compliance with the License.
@@ -13,13 +13,13 @@
   ~   See the License for the specific language governing permissions and
   ~   limitations under the License.
   -->
-
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="960"
-    android:viewportHeight="960">
+    android:tint="?attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
   <path
-      android:pathData="M560,800v-80h120q17,0 28.5,-11.5T720,680v-80q0,-38 22,-69t58,-44v-14q-36,-13 -58,-44t-22,-69v-80q0,-17 -11.5,-28.5T680,240L560,240v-80h120q50,0 85,35t35,85v80q0,17 11.5,28.5T840,400h40v160h-40q-17,0 -28.5,11.5T800,600v80q0,50 -35,85t-85,35L560,800ZM280,800q-50,0 -85,-35t-35,-85v-80q0,-17 -11.5,-28.5T120,560L80,560v-160h40q17,0 28.5,-11.5T160,360v-80q0,-50 35,-85t85,-35h120v80L280,240q-17,0 -28.5,11.5T240,280v80q0,38 -22,69t-58,44v14q36,13 58,44t22,69v80q0,17 11.5,28.5T280,720h120v80L280,800Z"
-      android:fillColor="#e3e3e3"/>
+      android:fillColor="@android:color/white"
+      android:pathData="M12,21.35l-1.45,-1.32C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z" />
 </vector>

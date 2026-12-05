@@ -14,7 +14,7 @@
  *   limitations under the License.
  */
 
-package dev.leonlatsch.photok.settings.ui.credits
+package dev.leonlatsch.photok.settings.ui.acknowledgements
 
 /**
  * Raw entry as it is stored in the contributors asset file.

@@ -44,7 +44,7 @@ fun OssLicensesScreen() {
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.about_third_party)
+                        text = stringResource(R.string.about_acknowledgements_libraries)
                     )
                 },
                 navigationIcon = {

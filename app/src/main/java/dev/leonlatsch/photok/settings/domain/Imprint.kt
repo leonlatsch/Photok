@@ -13,16 +13,18 @@
  *   See the License for the specific language governing permissions and
  *   limitations under the License.
  */
+package dev.leonlatsch.photok.settings.domain
 
-package dev.leonlatsch.photok.settings.ui.credits
-
-/**
- * Events emitted by the credits screen.
- *
- * @since 1.2.0
- * @author Leon Latsch
- */
-sealed interface CreditsUiEvent {
-    data object Close : CreditsUiEvent
-    data class OpenWebsite(val url: String) : CreditsUiEvent
+object Imprint {
+    const val NAME = "Leon Latsch"
+    val addressLines = listOf(
+        "c/o Werneburg Internet Marketing und Publikations-Service",
+        "Philipp-Kühner-Straße 2",
+        "99817 Eisenach",
+    )
+    const val PHONE = "+49 (0) 179 1567327"
+    const val PHONE_URL = "tel:+491791567327"
+    const val EMAIL = "hello@photok.app"
+    const val EMAIL_URL = "mailto:hello@photok.app"
+    const val VAT_ID = "DE465591806"
 }

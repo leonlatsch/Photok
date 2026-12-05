@@ -38,10 +38,13 @@ sealed interface AppRoute : NavKey {
     data object Settings : AppRoute
 
     @Serializable
-    data object About : AppRoute
+    data object Acknowledgements : AppRoute
 
     @Serializable
-    data object Credits : AppRoute
+    data object Imprint : AppRoute
+
+    @Serializable
+    data object HideApp : AppRoute
 
     @Serializable
     data object OssLicenses : AppRoute

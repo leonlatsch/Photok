@@ -14,17 +14,16 @@
  *   limitations under the License.
  */
 
-package dev.leonlatsch.photok.settings.ui.credits
+package dev.leonlatsch.photok.settings.ui.acknowledgements
 
 /**
- * State of the credits screen.
+ * State of the acknowledgements screen.
  *
  * @since 1.2.0
  * @author Leon Latsch
  */
-data class CreditsUiState(
+data class AcknowledgementsUiState(
     val contributors: List<Contributor> = emptyList(),
-    val iconCreditsHtml: String = "",
 )
 
 /**

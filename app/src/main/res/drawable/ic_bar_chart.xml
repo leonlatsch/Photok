@@ -1,5 +1,5 @@
 <!--
-  ~   Copyright 2020–2026 Leon Latsch
+  ~   Copyright 2020-2026 Leon Latsch
   ~
   ~   Licensed under the Apache License, Version 2.0 (the "License");
   ~   you may not use this file except in compliance with the License.
@@ -13,15 +13,12 @@
   ~   See the License for the specific language governing permissions and
   ~   limitations under the License.
   -->
-<div>
-    Icons from
-    <a href="https://fonts.google.com/icons" title="Material Symbols"><b>Material Symbols</b></a>
-    by Google, licensed under
-    <a href="https://www.apache.org/licenses/LICENSE-2.0" title="Apache License 2.0"><b>Apache 2.0</b></a>
-</div>
-<br>
-<div>
-    The following graphics are AI-generated:<br>
-    &#8226; Phone icon<br>
-    &#8226; Example images shown during onboarding
-</div>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M16,20V13h4v7H16Zm-6,0V4h4V20H10ZM4,20V9H8V20H4Z"
+      android:fillColor="#e3e3e3"/>
+</vector>

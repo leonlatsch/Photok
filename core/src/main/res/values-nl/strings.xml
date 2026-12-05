@@ -146,18 +146,23 @@
     <string name="export_exporting">Bestand(en) exporteren…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Versie:</string>
-    <string name="about_developed_by">Ontwikkeld door:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Versie</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Derde partij software</string>
     <string name="about_privacy_policy">Privacybeleid</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Website</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Dankbetuigingen</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Afbeeldingen, bibliotheken en lettertypen</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotheken</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Lettertypen en assets</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Het telefoonpictogram en de voorbeeldafbeeldingen tijdens de onboarding en op het ontgrendelscherm zijn door AI gegenereerd.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Ontwikkelaar</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Gemaakt met ❤️ in Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Instellingen</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Algemeen</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Ontwerp</string>
     <string name="settings_app_design_system_default">Systeem Standaard</string>
     <string name="settings_app_design_system_light">Licht</string>
@@ -202,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">Verwijder geëxporteerde bestanden</string> <!-- TODO: machine translated | EN: Delete exported files -->
     <string name="settings_advanced_delete_exported_summary">Verwijder bestanden na het exporteren</string> <!-- TODO: machine translated | EN: Delete files after exporting them -->
 
-    <string name="settings_other_title">Andere</string>
+    <string name="settings_category_support">Ondersteuning</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Stuur me een e-mail met feedback</string>
     <string name="settings_other_feedback_mail_subject">Feedback naar Photok</string>
@@ -212,17 +217,22 @@
     <string name="settings_other_sourcecode_title">Broncode</string>
     <string name="settings_other_sourcecode_summary">Bijdragen aan Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Credits</string>
-    <string name="settings_other_credits_summary">Bijdragers en credits</string>
-    <string name="settings_other_telemetry_title">Gegevensverzameling</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">Beheer verzameling van gebruiksgegevens</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">Analyse</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonieme gebruiksstatistieken</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Over</string>
-    <string name="settings_other_about_summary">Informatie over Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Bijdragers</string>
     <string name="credits_contributors_hint">Bezoek Photok op GitHub om alle bijdragers te zien</string>
-    <string name="credits_icons_title">Icons</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Colofon</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Gegevens volgens § 5 van de Duitse Digitale-dienstenwet (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Contact</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefoon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-mail</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Btw-nummer</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Btw-identificatienummer volgens § 27 a van de Duitse btw-wet (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Wijzig je wachtwoord</string>
@@ -406,7 +416,7 @@
     <string name="telemetry_learn_more">Meer informatie</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">Nee, bedankt</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">Anonieme gebruiksgegevens delen</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">Sta verzameling van gebruiksgegevens toe</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">Anonieme gebruiksgegevens delen</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Aan de slag</string> <!-- TODO: machine translated | EN: Get started -->

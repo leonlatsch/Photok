@@ -43,7 +43,7 @@ sealed interface Preference {
         override val key: String,
         override val icon: Int,
         override val title: Int,
-        val summary: Int,
+        val summary: Int?,
         override val paywallSource: PaywallSource? = null,
         override val showProBadge: Boolean = false,
     ) : Preference

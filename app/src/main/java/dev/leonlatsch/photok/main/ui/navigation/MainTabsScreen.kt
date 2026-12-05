@@ -56,9 +56,10 @@ import dev.leonlatsch.photok.gallery.ui.compose.GalleryScreen
 import dev.leonlatsch.photok.imageviewer.ui.compose.ImageViewerScreen
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.pro.navigation.proEntries
-import dev.leonlatsch.photok.settings.ui.AboutScreen
+import dev.leonlatsch.photok.settings.ui.acknowledgements.AcknowledgementsScreen
 import dev.leonlatsch.photok.settings.ui.compose.SettingsScreen
-import dev.leonlatsch.photok.settings.ui.credits.CreditsScreen
+import dev.leonlatsch.photok.settings.ui.hideapp.HideAppScreen
+import dev.leonlatsch.photok.settings.ui.imprint.ImprintScreen
 import dev.leonlatsch.photok.settings.ui.thirdparty.OssLicensesScreen
 import dev.leonlatsch.photok.ui.animation.fadeInOver
 import dev.leonlatsch.photok.ui.animation.fadeOutReveal
@@ -71,6 +72,10 @@ private val RoutesWithMenu = listOfNotNull(
     AppRoute.Albums,
     AppRoute.Settings,
     AppRoute.DevSettings.takeIf { BuildConfig.DEBUG },
+
+    AppRoute.HideApp,
+    AppRoute.Acknowledgements,
+    AppRoute.Imprint,
 )
 
 @Composable
@@ -222,11 +227,14 @@ private val tabEntryProvider = entryProvider<NavKey> {
     entry<AppRoute.Settings> {
         SettingsScreen()
     }
-    entry<AppRoute.About> {
-        AboutScreen()
+    entry<AppRoute.Acknowledgements> {
+        AcknowledgementsScreen()
     }
-    entry<AppRoute.Credits> {
-        CreditsScreen()
+    entry<AppRoute.Imprint> {
+        ImprintScreen()
+    }
+    entry<AppRoute.HideApp> {
+        HideAppScreen()
     }
     entry<AppRoute.OssLicenses> {
         OssLicensesScreen()

@@ -146,18 +146,23 @@
     <string name="export_exporting">Mengekspor file…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Versi:</string>
-    <string name="about_developed_by">Dikembangkan oleh:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Versi</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Perangkat Lunak Pihak Ketiga</string>
     <string name="about_privacy_policy">Kebijakan Privasi</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Situs Web</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Ucapan Terima Kasih</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Gambar, pustaka, dan font</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Pustaka</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Font &amp; Aset</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Ikon telepon dan gambar contoh yang ditampilkan saat orientasi dan di layar buka kunci dibuat oleh AI.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Pengembang</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Dibuat dengan ❤️ di Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Pengaturan</string>
 
-    <string name="settings_category_app">Aplikasi</string>
+    <string name="settings_category_general">Umum</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Tampilan</string>
     <string name="settings_app_design_system_default">Bawaan Sistem</string>
     <string name="settings_app_design_system_light">Terang</string>
@@ -202,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">Hapus file yang telah diekspor</string>
     <string name="settings_advanced_delete_exported_summary">Hapus file setelah mengekspornya</string>
 
-    <string name="settings_other_title">Lainnya</string>
+    <string name="settings_category_support">Dukungan</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Masukan</string>
     <string name="settings_other_feedback_summary">Kirim email berisi masukan ke saya</string>
     <string name="settings_other_feedback_mail_subject">Masukan untuk Photok</string>
@@ -214,17 +219,22 @@
     <string name="settings_other_sourcecode_title">Kode Sumber</string>
     <string name="settings_other_sourcecode_summary">Berkontribusi pada Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Kredit</string>
-    <string name="settings_other_credits_summary">Kontributor dan kredit</string>
-    <string name="settings_other_telemetry_title">Pengumpulan data</string>
-    <string name="settings_other_telemetry_summary">Kelola pengumpulan data penggunaan</string>
+    <string name="settings_analytics_title">Analitik</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Statistik penggunaan anonim</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Tentang</string>
-    <string name="settings_other_about_summary">Informasi tentang Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Kontributor</string>
     <string name="credits_contributors_hint">Kunjungi Photok di GitHub untuk melihat semua kontributor</string>
-    <string name="credits_icons_title">Ikon</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Informasi Hukum</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Informasi sesuai Pasal 5 Undang-Undang Layanan Digital Jerman (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Kontak</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telepon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">Email</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Nomor PPN</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Nomor identifikasi PPN sesuai Pasal 27 a Undang-Undang PPN Jerman (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Ubah Kata Sandimu</string>
@@ -408,7 +418,7 @@
     <string name="telemetry_learn_more">Pelajari lebih lanjut</string>
     <string name="telemetry_choice_no">Tidak, terima kasih</string>
     <string name="telemetry_choice_yes">Bagikan data penggunaan anonim</string>
-    <string name="telemetry_toggle">Izinkan pengumpulan data penggunaan</string>
+    <string name="telemetry_toggle">Bagikan data penggunaan anonim</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Mulai</string> <!-- TODO: machine translated | EN: Get started -->
