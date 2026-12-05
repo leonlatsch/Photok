@@ -46,7 +46,7 @@ Photok is available on Google Play and F-Droid. Aswell as some alternatives. On 
       height="80">](https://apt.izzysoft.de/fdroid/index/apk/dev.leonlatsch.photok)
 [<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
       alt="Download on the App Store"
-      height="54">](https://apps.apple.com/app/id6824465126)
+      height="72">](https://apps.apple.com/app/id6824465126)
 
 ## Features
 
