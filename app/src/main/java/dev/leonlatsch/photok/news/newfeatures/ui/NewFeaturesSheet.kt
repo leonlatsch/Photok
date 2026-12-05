@@ -16,6 +16,7 @@
 
 package dev.leonlatsch.photok.news.newfeatures.ui
 
+import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
@@ -57,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -65,7 +67,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.leonlatsch.photok.BuildConfig
@@ -89,6 +91,7 @@ data class ReleaseHighlight(
     @StringRes val title: Int,
     @StringRes val summary: Int,
     val points: List<Int> = emptyList(),
+    val iconScale: Float = 1f,
 )
 
 enum class ChangeKind(@StringRes val label: Int) {
@@ -109,15 +112,28 @@ enum class ReleaseChange(
     val isPro: Boolean = false,
 ) {
     Change2(
-        icon = R.drawable.ic_check_circle_outline,
+        icon = R.drawable.ic_backup_restore,
         title = R.string.release_change_title_2,
         summary = R.string.release_change_summary_2,
+        kind = ChangeKind.New,
+    ),
+    Change1(
+        icon = R.drawable.ic_settings,
+        title = R.string.release_change_title_1,
+        summary = R.string.release_change_summary_1,
         kind = ChangeKind.Improved,
+    ),
+    Change3(
+        icon = R.drawable.ic_check_circle_outline,
+        title = R.string.release_change_title_3,
+        summary = R.string.release_change_summary_3,
+        kind = ChangeKind.Fixed,
     ),
 }
 
 val releaseHighlight = ReleaseHighlight(
-    icon = R.drawable.ic_backup_restore,
+    icon = R.drawable.ic_launcher_monochrome,
+    iconScale = 1.8f,
     title = R.string.release_highlight_title,
     summary = R.string.release_highlight_summary,
     points = listOf(
@@ -132,7 +148,7 @@ val releaseHighlight = ReleaseHighlight(
  * Increase for this Dialog to show on the next update.
  * @see dev.leonlatsch.photok.gallery.ui.GalleryViewModel.runIfNews
  */
-const val FEATURE_VERSION_CODE = 15
+const val FEATURE_VERSION_CODE = 16
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -281,6 +297,7 @@ private fun HighlightCard(
                 .size(180.dp)
                 .offset(x = 50.dp, y = (-30).dp)
                 .rotate(-18f)
+                .scale(highlight.iconScale)
         )
 
         Column(
@@ -451,9 +468,17 @@ private fun Modifier.entrance(index: Int): Modifier {
     }
 }
 
-@PreviewLightDark
+@Preview(locale = "en")
 @Composable
 private fun Preview() {
+    AppTheme {
+        NewFeaturesContent(onContinueClick = {})
+    }
+}
+
+@Preview(locale = "de", uiMode = UI_MODE_NIGHT_YES)
+@Composable
+private fun PreviewDarkGerman() {
     AppTheme {
         NewFeaturesContent(onContinueClick = {})
     }

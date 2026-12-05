@@ -343,14 +343,18 @@
     <string name="news_change_kind_new">Neu</string>
     <string name="news_change_kind_improved">Verbessert</string>
     <string name="news_change_kind_fixed">Behoben</string>
-    <string name="release_highlight_title">Ganz neue Backups</string>
-    <string name="release_highlight_summary">Ein Backup wiederherzustellen ist jetzt ein geführter Ablauf. Backups und Wiederherstellungen sind außerdem zuverlässiger als je zuvor.</string>
-    <string name="release_highlight_point_1">Live-Fortschritt, Geschwindigkeit und Restzeit</string>
-    <string name="release_highlight_point_2">Überspringe oder ersetze Dateien, die du schon hast</string>
-    <string name="release_highlight_point_3">Klare Fehlermeldungen statt eines allgemeinen Fehlers</string>
-    <string name="release_highlight_point_4" formatted="false">100% kompatibel mit all deinen alten Backups</string>
-    <string name="release_change_title_2">Diverse Fehlerbehebungen und Verbesserungen</string>
-    <string name="release_change_summary_2">Flüssigeres Entsperren und Einrichten, Tastaturen lernen dein Passwort nicht mehr und die App sperrt sich im Hintergrund zuverlässig.</string>
+    <string name="release_highlight_title">Ein frischer neuer Look</string>
+    <string name="release_highlight_summary">Photok hat einen komplett neuen Look bekommen, passend zu Photok für iOS.</string>
+    <string name="release_highlight_point_1">Ein brandneues App-Icon</string>
+    <string name="release_highlight_point_2">Ein interaktives Foto-Mosaik</string>
+    <string name="release_highlight_point_3">Komplett neue Willkommens- und Entsperrbildschirme</string>
+    <string name="release_highlight_point_4">Fotos und Videos zoomen flüssig aus der Galerie ins Vollbild</string>
+    <string name="release_change_title_1">Aufgeräumte Einstellungen</string>
+    <string name="release_change_summary_1">Eine neue Struktur mit den Bereichen Allgemein, Erweitert und Support und neue Danksagungen.</string>
+    <string name="release_change_title_2">Sieh, woher ein Backup stammt</string>
+    <string name="release_change_summary_2">Sieh vor dem Wiederherstellen, auf welcher Plattform ein Backup erstellt wurde.</string>
+    <string name="release_change_title_3">Fehlerbehebungen und Verbesserungen</string>
+    <string name="release_change_summary_3">Viele kleine Korrekturen und Feinschliff in der ganzen App.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Willkommen bei</string>

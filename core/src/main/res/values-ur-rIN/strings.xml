@@ -342,14 +342,18 @@
     <string name="news_change_kind_new">نیا</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">بہتر</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">درست کیا گیا</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">بالکل نئے بیک اپ</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">بیک اپ بحال کرنا اب ایک رہنمائی والا فل اسکرین عمل ہے۔ بیک اپ اور بحالی پہلے سے کہیں زیادہ قابل اعتماد بھی ہیں۔</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">لائیو پیش رفت، رفتار اور باقی وقت</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">پہلے سے موجود فائلیں چھوڑیں یا بدلیں</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">عام ناکامی کے بجائے واضح خرابیاں</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">آپ کے تمام پرانے بیک اپ کے ساتھ 100% مطابقت</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">مختلف اصلاحات اور بہتریاں</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">زیادہ ہموار ان لاک اور سیٹ اپ، کی بورڈ اب آپ کا پاس ورڈ نہیں سیکھتے اور ایپ پس منظر میں قابل اعتماد طریقے سے لاک ہو جاتی ہے۔</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">ایک تازہ نیا انداز</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok کو مکمل طور پر نیا روپ ملا ہے، جو iOS کے لیے Photok سے میل کھاتا ہے۔</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">بالکل نیا ایپ آئیکن</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">ایک انٹرایکٹو فوٹو موزیک</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">بالکل نئی خوش آمدید اور ان لاک اسکرینیں</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">تصاویر اور ویڈیوز گیلری سے ویور میں ہمواری سے زوم ہوتی ہیں</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">زیادہ منظم سیٹنگز</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">عمومی، ایڈوانسڈ اور سپورٹ حصوں کے ساتھ نیا ڈھانچہ اور ایک نیا اعترافات صفحہ۔</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">دیکھیں بیک اپ کہاں سے آیا</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">بحال کرنے سے پہلے دیکھیں کہ بیک اپ کس پلیٹ فارم پر بنایا گیا تھا۔</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">خرابیوں کی اصلاح اور بہتریاں</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">پوری ایپ میں بہت سی چھوٹی اصلاحات اور نکھار۔</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">خوش آمدید</string>

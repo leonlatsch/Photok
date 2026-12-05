@@ -343,14 +343,18 @@
     <string name="news_change_kind_new">Nuevo</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Mejorado</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Corregido</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Copias de seguridad totalmente nuevas</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">Restaurar una copia de seguridad ahora es un proceso guiado a pantalla completa. Las copias y restauraciones son también más fiables que nunca.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">Progreso en vivo, velocidad y tiempo restante</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">Omite o reemplaza los archivos que ya tienes</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">Errores claros en lugar de un fallo genérico</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">100% compatible con todas tus copias antiguas</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">Varias correcciones y mejoras</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">Desbloqueo y configuración más fluidos, los teclados ya no aprenden tu contraseña y la app se bloquea de forma fiable en segundo plano.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">Un look totalmente nuevo</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok tiene un diseño completamente renovado, a juego con Photok para iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Un icono de app totalmente nuevo</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Un mosaico de fotos interactivo</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Nuevas pantallas de bienvenida y desbloqueo</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Las fotos y los vídeos se amplían con fluidez de la galería al visor</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Ajustes más ordenados</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Una nueva estructura con las secciones General, Avanzado y Soporte y una nueva página de Agradecimientos.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Mira de dónde viene una copia</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Consulta en qué plataforma se creó una copia de seguridad antes de restaurarla.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Correcciones y mejoras</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Muchos pequeños arreglos y pulidos en toda la app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Bienvenido a</string>

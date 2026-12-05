@@ -342,14 +342,18 @@
     <string name="news_change_kind_new">新增</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">改进</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">修复</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">全新的备份</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">恢复备份现在是一个全屏引导流程。备份和恢复也比以往更加可靠。</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">实时进度、速度和剩余时间</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">跳过或替换已有的文件</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">清晰的错误提示，而不是笼统的失败</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">100% 兼容你所有的旧备份</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">多项修复与改进</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">解锁和设置更加流畅，键盘不再学习你的密码，应用在后台也能可靠地锁定。</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">焕然一新的外观</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok 进行了全面的视觉焕新，与 iOS 版 Photok 保持一致。</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">全新的应用图标</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">交互式照片马赛克</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">全新的欢迎和解锁界面</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">照片和视频从图库流畅地放大到查看器</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">更整洁的设置</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">全新结构，包含通用、高级和支持三个部分，以及新的致谢页面。</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">查看备份的来源</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">恢复前即可查看备份是在哪个平台上创建的。</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">错误修复与改进</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">整个应用中的许多小修复和打磨。</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">欢迎来到</string>

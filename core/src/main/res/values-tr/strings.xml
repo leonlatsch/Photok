@@ -341,14 +341,18 @@
     <string name="news_change_kind_new">Yeni</string> 
     <string name="news_change_kind_improved">Geliştirildi</string>
     <string name="news_change_kind_fixed">Düzeltildi</string> 
-    <string name="release_highlight_title">Yepyeni Yedekler</string>
-    <string name="release_highlight_summary">Yedeği geri yüklemek artık rehberli, tam ekran bir akış. Yedekleme ve geri yükleme de hiç olmadığı kadar güvenilir.</string> 
-    <string name="release_highlight_point_1">Canlı ilerleme, hız ve kalan süre</string> 
-    <string name="release_highlight_point_2">Zaten sahip olduğun dosyaları atla veya değiştir</string> 
-    <string name="release_highlight_point_3">Genel bir hata yerine anlaşılır hatalar</string> 
-    <string name="release_highlight_point_4" formatted="false">Tüm eski yedeklerinle %100 uyumlu</string> 
-    <string name="release_change_title_2">Çeşitli Düzeltmeler ve İyileştirmeler</string> 
-    <string name="release_change_summary_2">Daha akıcı kilit açma ve kurulum, klavyeler artık şifreni öğrenmiyor ve uygulama arka planda güvenilir şekilde kilitleniyor.</string> 
+    <string name="release_highlight_title">Yepyeni Bir Görünüm</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok, iOS için Photok ile uyumlu, baştan sona yenilenmiş bir görünüme kavuştu.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Yepyeni bir uygulama simgesi</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Etkileşimli bir fotoğraf mozaiği</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Tamamen yenilenen karşılama ve kilit açma ekranları</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Fotoğraflar ve videolar galeriden görüntüleyiciye akıcı şekilde yakınlaşıyor</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Daha Düzenli Ayarlar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Genel, Gelişmiş ve Destek bölümleriyle yeni bir yapı ve yeni bir Teşekkürler sayfası.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Yedeğin Nereden Geldiğini Gör</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Geri yüklemeden önce bir yedeğin hangi platformda oluşturulduğunu gör.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Hata Düzeltmeleri ve İyileştirmeler</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Uygulamanın genelinde birçok küçük düzeltme ve iyileştirme.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Hoşgeldiniz</string>

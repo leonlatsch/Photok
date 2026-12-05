@@ -344,14 +344,18 @@
     <string name="news_change_kind_new">New</string>
     <string name="news_change_kind_improved">Improved</string>
     <string name="news_change_kind_fixed">Fixed</string>
-    <string name="release_highlight_title">All New Backups</string>
-    <string name="release_highlight_summary">Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever.</string>
-    <string name="release_highlight_point_1">Live progress, speed and time left</string>
-    <string name="release_highlight_point_2">Skip or replace files you already have</string>
-    <string name="release_highlight_point_3">Clear errors instead of a generic failure</string>
-    <string name="release_highlight_point_4" formatted="false">100% backwards compatible with all your old backups</string>
-    <string name="release_change_title_2">Various Fixes and Improvements</string>
-    <string name="release_change_summary_2">Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background.</string>
+    <string name="release_highlight_title">A Fresh New Look</string>
+    <string name="release_highlight_summary">Photok got a complete visual refresh, matching Photok for iOS.</string>
+    <string name="release_highlight_point_1">A brand new app icon</string>
+    <string name="release_highlight_point_2">An interactive photo mosaic</string>
+    <string name="release_highlight_point_3">All-new welcome and unlock screens</string>
+    <string name="release_highlight_point_4">Photos and videos zoom smoothly from the gallery into the viewer</string>
+    <string name="release_change_title_1">Tidier Settings</string>
+    <string name="release_change_summary_1">A new structure with General, Advanced and Support sections and a new Acknowledgements page.</string>
+    <string name="release_change_title_2">See Where a Backup Came From</string>
+    <string name="release_change_summary_2">See which platform a backup was created on before restoring it.</string>
+    <string name="release_change_title_3">Bug Fixes and Improvements</string>
+    <string name="release_change_summary_3">Lots of small fixes and polish across the app.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welcome to</string>

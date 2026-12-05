@@ -342,14 +342,18 @@
     <string name="news_change_kind_new">Nytt</string>
     <string name="news_change_kind_improved">Förbättrat</string>
     <string name="news_change_kind_fixed">Åtgärdat</string>
-    <string name="release_highlight_title">Helt nya säkerhetskopior</string>
-    <string name="release_highlight_summary">Att återställa en säkerhetskopia är nu ett guidat flöde i helskärm. Säkerhetskopior och återställningar är också mer tillförlitliga än någonsin.</string>
-    <string name="release_highlight_point_1">Liveprogress, hastighet och tid kvar</string>
-    <string name="release_highlight_point_2">Hoppa över eller ersätt filer du redan har</string>
-    <string name="release_highlight_point_3">Tydliga fel i stället för ett generellt misslyckande</string>
-    <string name="release_highlight_point_4" formatted="false">100 % bakåtkompatibel med alla dina gamla säkerhetskopior</string>
-    <string name="release_change_title_2">Olika åtgärder och förbättringar</string>
-    <string name="release_change_summary_2">Smidigare upplåsning och konfiguration, tangentbordet lär sig inte längre ditt lösenord och appen låses tillförlitligt i bakgrunden.</string>
+    <string name="release_highlight_title">En fräsch ny look</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok har fått ett helt nytt utseende, i linje med Photok för iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">En helt ny appikon</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">En interaktiv fotomosaik</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Helt nya välkomst- och upplåsningsskärmar</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Foton och videor zoomar mjukt från galleriet in i visaren</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Snyggare inställningar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">En ny struktur med avsnitten Allmänt, Avancerat och Support och en ny sida för Tack.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Se var en säkerhetskopia kommer ifrån</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Se på vilken plattform en säkerhetskopia skapades innan du återställer den.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Buggfixar och förbättringar</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Många små rättningar och finputs i hela appen.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Välkommen till</string>

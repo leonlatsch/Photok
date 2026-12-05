@@ -340,14 +340,18 @@
     <string name="news_change_kind_new">Nieuw</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Verbeterd</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Opgelost</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Gloednieuwe back-ups</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">Een back-up herstellen is nu een begeleide flow op volledig scherm. Back-ups en herstel zijn ook betrouwbaarder dan ooit.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">Live voortgang, snelheid en resterende tijd</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">Sla bestanden die je al hebt over of vervang ze</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">Duidelijke foutmeldingen in plaats van een algemene fout</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">100% compatibel met al je oude back-ups</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">Diverse verbeteringen en oplossingen</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">Soepeler ontgrendelen en instellen, toetsenborden leren je wachtwoord niet meer en de app vergrendelt betrouwbaar op de achtergrond.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">Een frisse nieuwe look</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok heeft een compleet nieuw uiterlijk gekregen, passend bij Photok voor iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Een gloednieuw app-icoon</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Een interactief fotomozaïek</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Volledig nieuwe welkomst- en ontgrendelschermen</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Foto\'s en video\'s zoomen soepel vanuit de galerij naar de viewer</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Overzichtelijkere instellingen</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Een nieuwe structuur met de secties Algemeen, Geavanceerd en Ondersteuning en een nieuwe pagina Dankbetuigingen.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Zie waar een back-up vandaan komt</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Zie op welk platform een back-up is gemaakt voordat je hem herstelt.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Bugfixes en verbeteringen</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Veel kleine oplossingen en verfijningen in de hele app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welkom bij</string> <!-- TODO: machine translated | EN: Welcome to -->
