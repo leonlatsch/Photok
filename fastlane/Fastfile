@@ -125,6 +125,8 @@ platform :android do
     UI.message("Uploading Play Store listing from fastlane/metadata/android")
 
     upload_to_play_store(
+      version_code: gradle_property("appVersionCode"),
+
       skip_upload_apk: true,
       skip_upload_aab: true,
       skip_upload_changelogs: true,
