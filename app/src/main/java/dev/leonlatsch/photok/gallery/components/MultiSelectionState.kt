@@ -41,6 +41,9 @@ class MultiSelectionState(
     var selectedItems = mutableStateOf(emptyList<String>())
     val showMore = mutableStateOf(false)
 
+    private var dragBase: List<String>? = null
+    private var dragSelects = true
+
     fun selectAll() {
         isActive.value = true
         selectedItems.value = allItems
@@ -49,6 +52,30 @@ class MultiSelectionState(
     fun cancelSelection() {
         isActive.value = false
         selectedItems.value = emptyList()
+        dragBase = null
+    }
+
+    fun beginDrag(anchor: String) {
+        isActive.value = true
+        dragBase = selectedItems.value
+        dragSelects = anchor !in selectedItems.value
+        updateDrag(listOf(anchor))
+    }
+
+    fun updateDrag(range: List<String>) {
+        val base = dragBase ?: return
+        selectedItems.value = if (dragSelects) {
+            base + range.filterNot { it in base }
+        } else {
+            base - range.toSet()
+        }
+    }
+
+    fun endDrag() {
+        dragBase = null
+        if (selectedItems.value.isEmpty()) {
+            isActive.value = false
+        }
     }
     fun selectItem(uuid: String) {
         isActive.value = true
