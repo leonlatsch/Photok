@@ -1,0 +1,6 @@
+- Fresh new look: A brand new app icon and an interactive photo mosaic, matching Photok for iOS
+- All-new welcome and unlock screens featuring the mosaic
+- Photos and videos now zoom smoothly from the gallery into the viewer and back
+- Tidier settings: New structure with General, Advanced and Support sections and a new Acknowledgements page
+- See which platform a backup was created on before restoring it
+- Bug fixes and improvements

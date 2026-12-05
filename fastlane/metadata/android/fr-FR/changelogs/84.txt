@@ -1,0 +1,6 @@
+- Un tout nouveau look : Une nouvelle icône et une mosaïque de photos interactive, assorties à Photok pour iOS
+- Nouveaux écrans de bienvenue et de déverrouillage avec la mosaïque
+- Ouverture et fermeture fluides des photos et vidéos depuis la galerie
+- Paramètres mieux rangés : Nouvelle structure avec les sections Général, Avancé et Assistance, et une nouvelle page Remerciements
+- Voyez sur quelle plateforme une sauvegarde a été créée avant de la restaurer
+- Corrections et améliorations
