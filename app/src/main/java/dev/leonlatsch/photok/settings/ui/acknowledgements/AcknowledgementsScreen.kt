@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -54,6 +53,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.main.ui.navigation.AppRoute
+import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.other.openUrl
 import dev.leonlatsch.photok.settings.ui.compose.PreferenceItemSurface
@@ -112,9 +112,11 @@ private fun AcknowledgementsContent(
             modifier = Modifier
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .verticalScroll(rememberScrollState())
-                .padding(contentPadding)
+                .padding(
+                    top = contentPadding.calculateTopPadding(),
+                    bottom = LocalMainMenuPadding.current.calculateBottomPadding(),
+                )
                 .padding(vertical = Dimens.spacingLarge)
-                .navigationBarsPadding()
         ) {
             ContributorsSection(
                 contributors = uiState.contributors,

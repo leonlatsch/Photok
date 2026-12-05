@@ -18,7 +18,6 @@ package dev.leonlatsch.photok.settings.ui.hideapp
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -40,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.FragmentActivity
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.other.extensions.show
 import dev.leonlatsch.photok.settings.ui.compose.PreferenceItemSurface
@@ -76,9 +76,11 @@ fun HideAppScreen() {
             modifier = Modifier
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .verticalScroll(rememberScrollState())
-                .padding(contentPadding)
+                .padding(
+                    top = contentPadding.calculateTopPadding(),
+                    bottom = LocalMainMenuPadding.current.calculateBottomPadding(),
+                )
                 .padding(vertical = Dimens.spacingLarge)
-                .navigationBarsPadding()
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = Dimens.spacingMedium)

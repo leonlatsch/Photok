@@ -72,6 +72,10 @@ private val RoutesWithMenu = listOfNotNull(
     AppRoute.Albums,
     AppRoute.Settings,
     AppRoute.DevSettings.takeIf { BuildConfig.DEBUG },
+
+    AppRoute.HideApp,
+    AppRoute.Acknowledgements,
+    AppRoute.Imprint,
 )
 
 @Composable

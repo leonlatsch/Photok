@@ -18,7 +18,6 @@ package dev.leonlatsch.photok.settings.ui.imprint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -39,6 +38,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.other.openUrl
 import dev.leonlatsch.photok.settings.domain.Imprint
@@ -72,9 +72,11 @@ fun ImprintScreen() {
             verticalArrangement = Arrangement.spacedBy(Dimens.spacingLarge),
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(contentPadding)
+                .padding(
+                    top = contentPadding.calculateTopPadding(),
+                    bottom = LocalMainMenuPadding.current.calculateBottomPadding(),
+                )
                 .padding(vertical = Dimens.spacingLarge)
-                .navigationBarsPadding()
         ) {
             ProviderSection()
             ContactSection()
