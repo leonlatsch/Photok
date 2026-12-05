@@ -30,7 +30,7 @@ Photok is open source, ad-free, and built with a privacy-first philosophy. It is
 
 ## Download
 
-Photok is available on Google Play and F-Droid. Aswell as some alternatives.
+Photok is available on Google Play and F-Droid. Aswell as some alternatives. On iOS, get it from the App Store.
 
 [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
       alt="Download from Google Play"
@@ -44,6 +44,9 @@ Photok is available on Google Play and F-Droid. Aswell as some alternatives.
 [<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
       alt="Get it on IzzyOnDroid"
       height="80">](https://apt.izzysoft.de/fdroid/index/apk/dev.leonlatsch.photok)
+[<img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+      alt="Download on the App Store"
+      height="54">](https://apps.apple.com/app/id6824465126)
 
 ## Features
 
