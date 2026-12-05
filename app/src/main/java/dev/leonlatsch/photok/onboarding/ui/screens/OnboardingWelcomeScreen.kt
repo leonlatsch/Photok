@@ -65,9 +65,9 @@ fun OnboardingWelcomeScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         PhotoMosaicBackground(
-            bottomScrimMaxHeight = 620.dp,
-            bottomScrimFadeStop = 0.4f,
-            bottomScrimSolidStop = 0.7f,
+            bottomScrimMaxHeight = 500.dp,
+            bottomScrimFadeStop = 0.35f,
+            bottomScrimSolidStop = 0.6f,
         )
 
         Column(
