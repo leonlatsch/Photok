@@ -1,0 +1,6 @@
+- Tampilan baru yang segar: Ikon aplikasi baru dan mosaik foto interaktif, selaras dengan Photok untuk iOS
+- Layar sambutan dan buka kunci yang sepenuhnya baru dengan mosaik
+- Foto dan video kini membesar dengan mulus dari galeri ke penampil dan kembali
+- Pengaturan lebih rapi: Struktur baru dengan bagian Umum, Lanjutan dan Dukungan, serta halaman Ucapan Terima Kasih yang baru
+- Lihat di platform mana cadangan dibuat sebelum memulihkannya
+- Perbaikan bug dan peningkatan
