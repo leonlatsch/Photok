@@ -1,0 +1,6 @@
+- Um visual totalmente novo: Um novo ícone do app e um mosaico de fotos interativo, combinando com o Photok para iOS
+- Telas de boas-vindas e de desbloqueio totalmente novas com o mosaico
+- Fotos e vídeos agora se expandem suavemente da galeria para o visualizador e de volta
+- Configurações mais organizadas: Nova estrutura com as seções Geral, Avançado e Suporte e uma nova página de Agradecimentos
+- Veja em qual plataforma um backup foi criado antes de restaurá-lo
+- Correções e melhorias
