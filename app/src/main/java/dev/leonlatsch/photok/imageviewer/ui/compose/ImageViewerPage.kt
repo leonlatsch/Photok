@@ -57,10 +57,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -386,28 +384,13 @@ fun BoxScope.ImageViewerVideoPage(
                 }
             }
 
-            var wasPlayingWhenStartedScrubbing by remember { mutableStateOf(false) }
-
             Slider(
                 value = safePosition.toFloat(),
                 onValueChange = {
-                    if (!exoPlayerState.isScrubbing) {
-                        wasPlayingWhenStartedScrubbing = exoPlayerState.isPlaying
-                    }
-
-                    player.pause()
-                    exoPlayerState.isScrubbing = true
-                    exoPlayerState.position = it.toLong()
+                    exoPlayerState.onScrubUpdate(it.toLong())
                 },
                 onValueChangeFinished = {
-                    player.seekTo(exoPlayerState.position)
-
-                    if (wasPlayingWhenStartedScrubbing) {
-                        player.play()
-                        wasPlayingWhenStartedScrubbing = false
-                    }
-
-                    exoPlayerState.isScrubbing = false
+                    exoPlayerState.onScrubFinished(player)
                 },
                 valueRange = 0f..safeDuration.toFloat(),
                 colors = sliderColors,
