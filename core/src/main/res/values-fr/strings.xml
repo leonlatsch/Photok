@@ -146,19 +146,23 @@
     <string name="export_exporting">Exportation des fichier(s)…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version :</string>
-    <string name="about_developed_by">Développé par :</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Logiciels tiers</string>
     <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Site web</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Remerciements</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Images, bibliothèques et polices</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliothèques</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Polices et ressources</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">Développeur</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Fait avec ❤️ à Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
 
     <!-- SETTINGS -->
     <string name="settings_title">Réglages</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Général</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Thème</string>
     <string name="settings_app_design_system_default">Valeur par défaut du système</string>
     <string name="settings_app_design_system_light">Clair</string>
@@ -203,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">Supprimer les fichiers exportés</string>
     <string name="settings_advanced_delete_exported_summary">Supprimer les fichiers après les avoir exportés</string>
 
-    <string name="settings_other_title">Autre</string>
+    <string name="settings_category_support">Assistance</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Rétroaction</string>
     <string name="settings_other_feedback_summary">Envoyez-moi un e-mail avec des commentaires</string>
     <string name="settings_other_feedback_mail_subject">Commentaires à Photok</string>
@@ -215,17 +219,22 @@
     <string name="settings_other_sourcecode_title">Code source</string>
     <string name="settings_other_sourcecode_summary">Contribuer à Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Crédits</string>
-    <string name="settings_other_credits_summary">Contributeurs et crédits</string>
     <string name="settings_other_telemetry_title">Collecte de données</string>
     <string name="settings_other_telemetry_summary">Gérer la collecte des données d\'utilisation</string>
     <string name="settings_other_about_title">À propos</string>
-    <string name="settings_other_about_summary">Informations sur Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Contributeurs</string>
     <string name="credits_contributors_hint">Visitez Photok sur GitHub pour voir tous les contributeurs</string>
-    <string name="credits_icons_title">Icônes</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Mentions légales</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Informations conformément au § 5 de la loi allemande sur les services numériques (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Contact</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Téléphone</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-mail</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Numéro de TVA</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Numéro d’identification à la TVA conformément au § 27 a de la loi allemande relative à la TVA (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Modifier votre mot de passe</string>

@@ -14,7 +14,7 @@
  *   limitations under the License.
  */
 
-package dev.leonlatsch.photok.settings.ui.credits
+package dev.leonlatsch.photok.settings.ui.acknowledgements
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -34,24 +34,24 @@ private const val CONTRIBUTORS_FILE = "contributors.json"
 private const val ICON_CREDITS_FILE = "icon_credits.html"
 
 /**
- * ViewModel for the credits screen. Loads contributors and icon credits from the assets.
+ * ViewModel for the acknowledgements screen. Loads contributors and icon credits from the assets.
  *
  * @since 1.2.0
  * @author Leon Latsch
  */
 @HiltViewModel
-class CreditsViewModel @Inject constructor(
+class AcknowledgementsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val gson: Gson,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(CreditsUiState())
+    private val _uiState = MutableStateFlow(AcknowledgementsUiState())
     val uiState = _uiState.asStateFlow()
 
     init {
         viewModelScope.launch {
             val state = withContext(Dispatchers.IO) {
-                CreditsUiState(
+                AcknowledgementsUiState(
                     contributors = loadContributors(),
                     iconCreditsHtml = loadIconCreditsHtml(),
                 )

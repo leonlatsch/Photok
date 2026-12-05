@@ -14,24 +14,20 @@
  *   limitations under the License.
  */
 
-package dev.leonlatsch.photok.settings.ui.credits
+package dev.leonlatsch.photok.settings.ui.acknowledgements
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -61,25 +57,29 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.main.ui.navigation.AppRoute
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.other.openUrl
+import dev.leonlatsch.photok.settings.ui.compose.PreferenceItemSurface
+import dev.leonlatsch.photok.settings.ui.compose.PreferenceSectionView
+import dev.leonlatsch.photok.settings.ui.compose.PreferenceView
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
 
+private const val LOBSTER_URL = "https://fonts.google.com/specimen/Lobster"
+
 @Composable
-fun CreditsScreen(
-    viewModel: CreditsViewModel = hiltViewModel(),
+fun AcknowledgementsScreen(
+    viewModel: AcknowledgementsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val navigator = LocalNavigator.current
 
-    CreditsContent(
+    AcknowledgementsContent(
         uiState = uiState,
         handleUiEvent = { event ->
             when (event) {
-                CreditsUiEvent.Close -> navigator.goBack()
-                is CreditsUiEvent.OpenWebsite -> context.openUrl(event.url)
+                is AcknowledgementsUiEvent.OpenWebsite -> context.openUrl(event.url)
             }
         },
     )
@@ -87,20 +87,19 @@ fun CreditsScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CreditsContent(
-    uiState: CreditsUiState,
-    handleUiEvent: (CreditsUiEvent) -> Unit,
+private fun AcknowledgementsContent(
+    uiState: AcknowledgementsUiState,
+    handleUiEvent: (AcknowledgementsUiEvent) -> Unit,
 ) {
+    val navigator = LocalNavigator.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
         topBar = {
             LargeTopAppBar(
-                title = { Text(stringResource(R.string.settings_other_credits_title)) },
+                title = { Text(stringResource(R.string.about_acknowledgements)) },
                 navigationIcon = {
-                    IconButton(
-                        onClick = { handleUiEvent(CreditsUiEvent.Close) },
-                    ) {
+                    IconButton(onClick = navigator::goBack) {
                         Icon(
                             painter = painterResource(R.drawable.ic_back),
                             contentDescription = stringResource(R.string.process_close),
@@ -125,7 +124,12 @@ private fun CreditsContent(
                 handleUiEvent = handleUiEvent,
             )
 
-            IconCreditsSection(iconCreditsHtml = uiState.iconCreditsHtml)
+            LibrariesSection()
+
+            FontsAndAssetsSection(
+                iconCreditsHtml = uiState.iconCreditsHtml,
+                handleUiEvent = handleUiEvent,
+            )
         }
     }
 }
@@ -133,29 +137,18 @@ private fun CreditsContent(
 @Composable
 private fun ContributorsSection(
     contributors: List<Contributor>,
-    handleUiEvent: (CreditsUiEvent) -> Unit,
+    handleUiEvent: (AcknowledgementsUiEvent) -> Unit,
 ) {
-    CreditsSection(
+    PreferenceSectionView(
         title = stringResource(R.string.credits_contributors_title),
         summary = stringResource(R.string.credits_contributors_hint),
     ) {
         contributors.forEachIndexed { index, contributor ->
-            val shape = when {
-                contributors.size == 1 -> RoundedCornerShape(18.dp)
-                index == 0 -> RoundedCornerShape(18.dp, 18.dp, 6.dp, 6.dp)
-                index == contributors.lastIndex -> RoundedCornerShape(6.dp, 6.dp, 18.dp, 18.dp)
-                else -> RoundedCornerShape(6.dp)
-            }
-
-            Surface(
-                shape = shape,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.padding(bottom = Dimens.spacingXxSmall),
-            ) {
+            PreferenceItemSurface(index = index, count = contributors.size) {
                 ContributorView(
                     contributor = contributor,
                     onClick = {
-                        handleUiEvent(CreditsUiEvent.OpenWebsite(contributor.websiteUrl))
+                        handleUiEvent(AcknowledgementsUiEvent.OpenWebsite(contributor.websiteUrl))
                     },
                 )
             }
@@ -164,14 +157,48 @@ private fun ContributorsSection(
 }
 
 @Composable
-private fun IconCreditsSection(iconCreditsHtml: String) {
-    CreditsSection(
-        title = stringResource(R.string.credits_icons_title),
+private fun LibrariesSection() {
+    val navigator = LocalNavigator.current
+
+    PreferenceSectionView(
+        title = stringResource(R.string.about_acknowledgements_libraries),
+        summary = null,
     ) {
-        Surface(
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-        ) {
+        PreferenceItemSurface(index = 0, count = 1) {
+            PreferenceView(
+                icon = painterResource(R.drawable.ic_code),
+                title = stringResource(R.string.about_acknowledgements_libraries),
+                summary = null,
+                paywallSource = null,
+                showProBadge = false,
+                proFeaturesActive = true,
+                onClick = { navigator.navigate(AppRoute.OssLicenses) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun FontsAndAssetsSection(
+    iconCreditsHtml: String,
+    handleUiEvent: (AcknowledgementsUiEvent) -> Unit,
+) {
+    PreferenceSectionView(
+        title = stringResource(R.string.about_acknowledgements_fonts_and_assets),
+        summary = null,
+    ) {
+        PreferenceItemSurface(index = 0, count = 2) {
+            PreferenceView(
+                icon = painterResource(R.drawable.ic_abc),
+                title = "Lobster",
+                summary = "SIL OFL 1.1",
+                paywallSource = null,
+                showProBadge = false,
+                proFeaturesActive = true,
+                onClick = { handleUiEvent(AcknowledgementsUiEvent.OpenWebsite(LOBSTER_URL)) },
+            )
+        }
+        PreferenceItemSurface(index = 1, count = 2) {
             Text(
                 text = AnnotatedString.fromHtml(
                     htmlString = iconCreditsHtml,
@@ -184,41 +211,6 @@ private fun IconCreditsSection(iconCreditsHtml: String) {
                 modifier = Modifier.padding(horizontal = Dimens.spacingMedium, vertical = 12.dp)
             )
         }
-    }
-}
-
-/**
- * Section of the credits screen. Styled like the sections on the settings screen,
- * with an illustration on top.
- */
-@Composable
-private fun CreditsSection(
-    title: String,
-    summary: String? = null,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(horizontal = Dimens.spacingXxLarge)
-        )
-
-        if (summary != null) {
-            Text(
-                text = summary,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.padding(horizontal = Dimens.spacingXxLarge)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(Dimens.spacingSmall))
-
-        Column(
-            modifier = Modifier.padding(horizontal = Dimens.spacingMedium),
-            content = content,
-        )
     }
 }
 
@@ -313,10 +305,10 @@ private fun ContributorDetail(
 
 @PreviewLightDark
 @Composable
-private fun CreditsScreenPreview() {
+private fun AcknowledgementsScreenPreview() {
     AppTheme {
-        CreditsContent(
-            uiState = CreditsUiState(
+        AcknowledgementsContent(
+            uiState = AcknowledgementsUiState(
                 contributors = listOf(
                     Contributor(
                         name = "Leon Latsch",

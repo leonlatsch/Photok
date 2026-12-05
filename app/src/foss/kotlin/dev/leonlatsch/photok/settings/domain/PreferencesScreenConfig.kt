@@ -22,7 +22,7 @@ import dev.leonlatsch.photok.R
 val PrefsScreenConfig = PreferenceScreenConfig(
     sections = listOf(
         PreferenceSection(
-            title = R.string.settings_category_app,
+            title = R.string.settings_category_general,
             summary = null,
             preferences = listOfNotNull(
                 AppPreferences.SystemDesign,
@@ -30,7 +30,6 @@ val PrefsScreenConfig = PreferenceScreenConfig(
                 AppPreferences.Language.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU },
                 AppPreferences.Screenshots,
                 AppPreferences.HideApp,
-                AppPreferences.LaunchCode,
             ),
         ),
         PreferenceSection(
@@ -54,14 +53,22 @@ val PrefsScreenConfig = PreferenceScreenConfig(
             ),
         ),
         PreferenceSection(
-            title = R.string.settings_other_title,
+            title = R.string.settings_category_support,
             summary = null,
             preferences = listOf(
                 AppPreferences.Feedback,
-                AppPreferences.SourceCode,
-                AppPreferences.Credits,
                 AppPreferences.Telemetry,
-                AppPreferences.About,
+            ),
+        ),
+        PreferenceSection(
+            title = R.string.settings_other_about_title,
+            summary = null,
+            preferences = listOf(
+                AppPreferences.Website,
+                AppPreferences.PrivacyPolicy,
+                AppPreferences.SourceCode,
+                AppPreferences.Acknowledgements,
+                AppPreferences.Imprint,
             ),
         ),
     ),

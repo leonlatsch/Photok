@@ -146,18 +146,22 @@
     <string name="export_exporting">فائلیں باہر نکالی جا رہی ہیں…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">ورژن:</string>
-    <string name="about_developed_by">بنانے والا:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">ورژن</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">دیگر سافٹ ویئر</string>
     <string name="about_privacy_policy">رازداری کی پالیسی</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">ویب سائٹ</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">اعترافات</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">تصاویر، لائبریریاں اور فونٹس</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">لائبریریاں</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">فونٹس اور اثاثے</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">ڈیولپر</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Hamburg میں ❤️ سے بنایا گیا</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
   <!-- SETTINGS -->
     <string name="settings_title">سیٹنگز</string>
 
-    <string name="settings_category_app">ایپ</string>
+    <string name="settings_category_general">عمومی</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">ڈیزائن</string>
     <string name="settings_app_design_system_default">فون جیسا</string>
     <string name="settings_app_design_system_light">لائٹ (روشن)</string>
@@ -202,7 +206,7 @@
     <string name="settings_advanced_delete_exported_title">بھیجنے کے بعد مٹائیں</string>
     <string name="settings_advanced_delete_exported_summary">فائل گیلری میں بھیجنے کے بعد یہاں سے مٹا دیں</string>
 
-    <string name="settings_other_title">دیگر</string>
+    <string name="settings_category_support">سپورٹ</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">اپنی رائے دیں</string>
     <string name="settings_other_feedback_summary">ہمیں ای میل کر کے بتائیں کہ ایپ کیسی ہے</string>
     <string name="settings_other_feedback_mail_subject">Photok کے بارے میں رائے</string>
@@ -214,17 +218,22 @@
     <string name="settings_other_sourcecode_title">سورس کوڈ</string>
     <string name="settings_other_sourcecode_summary">ایپ بنانے میں حصہ لیں</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">شکریہ</string>
-    <string name="settings_other_credits_summary">مدد کرنے والوں کے نام</string>
     <string name="settings_other_telemetry_title">ڈیٹا اکٹھا کرنا</string> <!-- TODO: machine translated | EN: Data collection -->
     <string name="settings_other_telemetry_summary">استعمال کے ڈیٹا کے اکٹھا ہونے کا انتظام کریں</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
     <string name="settings_other_about_title">بارے میں</string>
-    <string name="settings_other_about_summary">ایپ کی معلومات</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">مدد کرنے والے</string>
     <string name="credits_contributors_hint">سب کے نام دیکھنے کے لیے GitHub پر جائیں</string>
-    <string name="credits_icons_title">آئیکنز</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">قانونی معلومات</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">جرمن ڈیجیٹل سروسز ایکٹ (DDG) کی دفعہ 5 کے مطابق معلومات</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">رابطہ</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">فون</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">ای میل</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">VAT نمبر</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">جرمن VAT ایکٹ (UStG) کی دفعہ 27 a کے مطابق VAT شناختی نمبر</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">پاس ورڈ بدلیں</string>

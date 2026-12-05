@@ -146,18 +146,22 @@
     <string name="export_and_delete_are_you_sure_this">Вы уверены, что хотите <b>экспортировать</b> этот файл в галерею и удалить его?</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Версия:</string>
-    <string name="about_developed_by">Разработано:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Версия</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Стороннее программное обеспечение</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Веб-сайт</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Благодарности</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Изображения, библиотеки и шрифты</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Библиотеки</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Шрифты и ресурсы</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">Разработчик</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Сделано с ❤️ в Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Настройки</string>
 
-    <string name="settings_category_app">Приложение</string>
+    <string name="settings_category_general">Основные</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Дизайн</string>
     <string name="settings_app_design_system_default">Системный</string>
     <string name="settings_app_design_system_light">Светлый</string>
@@ -202,7 +206,7 @@
     <string name="settings_advanced_delete_exported_title">Удалять экспортированные файлы</string>
     <string name="settings_advanced_delete_exported_summary">Удалять файлы после их экспорта</string>
 
-    <string name="settings_other_title">Прочее</string>
+    <string name="settings_category_support">Поддержка</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Обратная связь</string>
     <string name="settings_other_feedback_summary">Отправить письмо мне с отзывом</string>
     <string name="settings_other_feedback_mail_subject">Отзыв о Photok</string>
@@ -214,17 +218,22 @@
     <string name="settings_other_sourcecode_title">Исходный код</string>
     <string name="settings_other_sourcecode_summary">Внести вклад в Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Титры</string>
-    <string name="settings_other_credits_summary">Вкладчики и титры</string>
     <string name="settings_other_telemetry_title">Сбор данных</string> <!-- TODO: machine translated | EN: Data collection -->
     <string name="settings_other_telemetry_summary">Управление сбором данных об использовании</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
     <string name="settings_other_about_title">О приложении</string>
-    <string name="settings_other_about_summary">Информация о Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Вкладчики</string>
     <string name="credits_contributors_hint">Посетите Photok на GitHub чтобы увидеть всех вкладчиков</string>
-    <string name="credits_icons_title">Иконки</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Выходные данные</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Сведения согласно § 5 Закона Германии о цифровых услугах (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Контакты</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Телефон</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">Эл. почта</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">ИНН плательщика НДС</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Идентификационный номер плательщика НДС согласно § 27a Закона Германии о НДС (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Изменить свой пароль</string>

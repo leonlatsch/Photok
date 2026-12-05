@@ -146,18 +146,22 @@
     <string name="export_exporting">导出文件中……</string>
 
     <!-- ABOUT -->
-    <string name="about_version">版本号:</string>
-    <string name="about_developed_by">开发者:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">版本号</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">第三方软件</string>
     <string name="about_privacy_policy">隐私政策</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">网站</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">致谢</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">图片、库和字体</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">库</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">字体和素材</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">开发者</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">在 Hamburg 用 ❤️ 制作</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">设置</string>
 
-    <string name="settings_category_app">应用程序</string>
+    <string name="settings_category_general">通用</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">设计</string>
     <string name="settings_app_design_system_default">系统默认</string>
     <string name="settings_app_design_system_light">浅色</string>
@@ -200,7 +204,7 @@
     <string name="settings_advanced_delete_exported_title">删除已导出的文件</string>
     <string name="settings_advanced_delete_exported_summary">导出文件后删除它们</string>
 
-    <string name="settings_other_title">其他</string>
+    <string name="settings_category_support">支持</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">反馈</string>
     <string name="settings_other_feedback_summary">给我发送一封带反馈的电子邮件</string>
     <string name="settings_other_feedback_mail_subject">向 Photok 提供反馈</string>
@@ -212,17 +216,22 @@
     <string name="settings_other_sourcecode_title">源代码</string>
     <string name="settings_other_sourcecode_summary">给 Photok 作贡献</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">致谢</string>
-    <string name="settings_other_credits_summary">贡献者和致谢</string>
     <string name="settings_other_telemetry_title">数据收集</string>
     <string name="settings_other_telemetry_summary">管理使用情况数据收集</string>
     <string name="settings_other_about_title">关于</string>
-    <string name="settings_other_about_summary">有关 Photok 的信息</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">贡献者</string>
     <string name="credits_contributors_hint">访问 Github 上的 Photok 代码库查看所有贡献者</string>
-    <string name="credits_icons_title">图标</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">法律声明</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">根据德国《数字服务法》（DDG）第 5 条提供的信息</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">联系方式</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">电话</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">电子邮件</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">增值税号</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">根据德国《增值税法》（UStG）第 27a 条的增值税识别号</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">更改你的密码</string>

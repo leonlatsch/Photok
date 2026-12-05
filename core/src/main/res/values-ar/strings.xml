@@ -146,18 +146,22 @@
     <string name="export_exporting">جارٍ تصدير الملف (الملفات) ... </string>
 
     <!-- ABOUT -->
-    <string name="about_version">إصدار:</string>
-    <string name="about_developed_by">عُرِبَ بواسطة:</string>
-    <string name="about_website_label">MRX7014</string>
+    <string name="about_version">إصدار</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">برامج الطرف الثالث</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">الموقع الإلكتروني</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">شكر وتقدير</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">الصور والمكتبات والخطوط</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">المكتبات</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">الخطوط والموارد</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">المطوّر</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">صُنع بـ ❤️ في Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">إعدادات</string>
 
-    <string name="settings_category_app">برنامج</string>
+    <string name="settings_category_general">عام</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">تصميم</string>
     <string name="settings_app_design_system_default">النظام الافتراضي</string>
     <string name="settings_app_design_system_light">ساطع</string>
@@ -203,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">احذف الملفات المصدرة</string> <!-- TODO: machine translated | EN: Delete exported files -->
     <string name="settings_advanced_delete_exported_summary">احذف الملفات بعد تصديرها</string> <!-- TODO: machine translated | EN: Delete files after exporting them -->
 
-    <string name="settings_other_title">آخر</string>
+    <string name="settings_category_support">الدعم</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">تعليق</string>
     <string name="settings_other_feedback_summary">أرسل لي بريدًا إلكترونيًا مع التعليقات</string>
     <string name="settings_other_feedback_mail_subject">ردود الفعل على Photok </string>
@@ -213,17 +217,22 @@
     <string name="settings_other_sourcecode_title">الكود البرمجي للتطبيق</string>
     <string name="settings_other_sourcecode_summary">المساهمة في Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">الاعتمادات</string>
-    <string name="settings_other_credits_summary">المساهمون والاعتمادات</string>
     <string name="settings_other_telemetry_title">جمع البيانات</string> <!-- TODO: machine translated | EN: Data collection -->
     <string name="settings_other_telemetry_summary">إدارة جمع بيانات الاستخدام</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
     <string name="settings_other_about_title">عن</string>
-    <string name="settings_other_about_summary">معلومات حول Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">المساهمون</string>
     <string name="credits_contributors_hint">قم بزيارة Photok على GitHub لمشاهدة جميع المساهمين</string>
-    <string name="credits_icons_title">الأيقونات</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">بيانات الناشر</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">معلومات وفقًا للمادة 5 من قانون الخدمات الرقمية الألماني (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">التواصل</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">الهاتف</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">البريد الإلكتروني</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">رقم ضريبة القيمة المضافة</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">رقم تعريف ضريبة القيمة المضافة وفقًا للمادة 27 أ من قانون ضريبة القيمة المضافة الألماني (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">غير كلمة المرور الخاصة بك</string>

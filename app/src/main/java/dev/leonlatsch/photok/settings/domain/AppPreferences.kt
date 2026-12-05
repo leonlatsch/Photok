@@ -65,12 +65,6 @@ object AppPreferences {
         title = R.string.settings_security_hide_app_title,
         summary = R.string.settings_security_hide_app_summary,
     )
-    val LaunchCode = Preference.Simple(
-        key = Config.SECURITY_DIAL_LAUNCH_CODE,
-        icon = R.drawable.ic_dialpad,
-        title = R.string.settings_security_launch_code_title,
-        summary = R.string.settings_security_launch_code_summary,
-    )
 
     // Security section
     val ChangePassword = Preference.Simple(
@@ -128,24 +122,12 @@ object AppPreferences {
         summary = R.string.settings_advanced_reset_summary,
     )
 
-    // Other section
+    // Support section
     val Feedback = Preference.Simple(
         key = SettingsActionKeys.KEY_ACTION_FEEDBACK,
         icon = R.drawable.ic_feedback,
         title = R.string.settings_other_feedback_title,
         summary = R.string.settings_other_feedback_summary,
-    )
-    val SourceCode = Preference.Simple(
-        key = SettingsActionKeys.KEY_ACTION_SOURCECODE,
-        icon = R.drawable.ic_code,
-        title = R.string.settings_other_sourcecode_title,
-        summary = R.string.settings_other_sourcecode_summary,
-    )
-    val Credits = Preference.Simple(
-        key = SettingsActionKeys.KEY_ACTION_CREDITS,
-        icon = R.drawable.ic_book,
-        title = R.string.settings_other_credits_title,
-        summary = R.string.settings_other_credits_summary,
     )
     val Telemetry = Preference.Simple(
         key = SettingsActionKeys.KEY_ACTION_TELEMETRY,
@@ -153,10 +135,36 @@ object AppPreferences {
         title = R.string.settings_other_telemetry_title,
         summary = R.string.settings_other_telemetry_summary,
     )
-    val About = Preference.Simple(
-        key = SettingsActionKeys.KEY_ACTION_ABOUT,
-        icon = R.drawable.ic_info,
-        title = R.string.settings_other_about_title,
-        summary = R.string.settings_other_about_summary,
+
+    // About section
+    val Website = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_WEBSITE,
+        icon = R.drawable.ic_web,
+        title = R.string.about_website,
+        summary = R.string.about_website_summary,
+    )
+    val SourceCode = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_SOURCECODE,
+        icon = R.drawable.ic_code,
+        title = R.string.settings_other_sourcecode_title,
+        summary = R.string.settings_other_sourcecode_summary,
+    )
+    val Acknowledgements = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_ACKNOWLEDGEMENTS,
+        icon = R.drawable.ic_favorite,
+        title = R.string.about_acknowledgements,
+        summary = R.string.about_acknowledgements_summary,
+    )
+    val PrivacyPolicy = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_PRIVACY_POLICY,
+        icon = R.drawable.ic_shield_check,
+        title = R.string.about_privacy_policy,
+        summary = null,
+    )
+    val Imprint = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_IMPRINT,
+        icon = R.drawable.ic_account_balance,
+        title = R.string.imprint_title,
+        summary = null,
     )
 }

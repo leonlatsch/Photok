@@ -146,18 +146,22 @@
     <string name="export_exporting">Exporterar fil(er)…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version:</string>
-    <string name="about_developed_by">Utvecklad av:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Tredjepartsprogramvara</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Webbplats</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Tack</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Bilder, bibliotek och typsnitt</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotek</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Typsnitt och resurser</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_developer">Utvecklare</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Gjord med ❤️ i Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Inställningar</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Allmänt</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Design</string>
     <string name="settings_app_design_system_default">Systemstandard</string>
     <string name="settings_app_design_system_light">Ljust</string>
@@ -202,7 +206,7 @@
     <string name="settings_advanced_delete_exported_title">Radera exporterade filer</string>
     <string name="settings_advanced_delete_exported_summary">Radera filer efter att de exporterats</string>
 
-    <string name="settings_other_title">Övrigt</string>
+    <string name="settings_category_support">Support</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Skicka ett mejl med feedback</string>
     <string name="settings_other_feedback_mail_subject">Feedback till Photok</string>
@@ -214,17 +218,22 @@
     <string name="settings_other_sourcecode_title">Källkod</string>
     <string name="settings_other_sourcecode_summary">Bidra till Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Tack</string>
-    <string name="settings_other_credits_summary">Bidragsgivare och erkännanden</string>
     <string name="settings_other_telemetry_title">Datainsamling</string>
     <string name="settings_other_telemetry_summary">Hantera insamling av användningsdata</string>
     <string name="settings_other_about_title">Om</string>
-    <string name="settings_other_about_summary">Information om Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Bidragsgivare</string>
     <string name="credits_contributors_hint">Besök Photok på GitHub för att se alla bidragsgivare</string>
-    <string name="credits_icons_title">Ikoner</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Impressum</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Uppgifter enligt 5 § i tyska lagen om digitala tjänster (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Kontakt</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-post</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Momsregistreringsnummer</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Momsregistreringsnummer enligt 27 a § i tyska mervärdesskattelagen (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Byt ditt lösenord</string>
