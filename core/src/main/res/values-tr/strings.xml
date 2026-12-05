@@ -218,8 +218,8 @@
     <string name="settings_other_sourcecode_title">Kaynak Kod</string>
     <string name="settings_other_sourcecode_summary">Photok\'a katkıda bulunun</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Veri toplama</string>
-    <string name="settings_other_telemetry_summary">Kullanım verilerinin toplanmasını yönet</string>
+    <string name="settings_analytics_title">Analiz</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonim kullanım istatistikleri</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Hakkında</string>
 
     <!-- CREDITS -->
@@ -419,7 +419,7 @@
     <string name="telemetry_learn_more">Daha fazla bilgi</string>
     <string name="telemetry_choice_no">Hayır teşekkürler</string>
     <string name="telemetry_choice_yes">Anonim kullanım verilerini paylaş</string>
-    <string name="telemetry_toggle">Kullanım verilerinin toplanmasına izin ver</string>
+    <string name="telemetry_toggle">Anonim kullanım verilerini paylaş</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Başla</string> 

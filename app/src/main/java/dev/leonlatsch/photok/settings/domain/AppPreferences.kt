@@ -131,9 +131,9 @@ object AppPreferences {
     )
     val Telemetry = Preference.Simple(
         key = SettingsActionKeys.KEY_ACTION_TELEMETRY,
-        icon = R.drawable.ic_data_object,
-        title = R.string.settings_other_telemetry_title,
-        summary = R.string.settings_other_telemetry_summary,
+        icon = R.drawable.ic_bar_chart,
+        title = R.string.settings_analytics_title,
+        summary = R.string.settings_analytics_summary,
     )
 
     // About section

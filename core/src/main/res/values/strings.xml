@@ -221,8 +221,8 @@
     <string name="settings_other_sourcecode_title">Source Code</string>
     <string name="settings_other_sourcecode_summary">Contribute to Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Data collection</string>
-    <string name="settings_other_telemetry_summary">Manage collection of usage data</string>
+    <string name="settings_analytics_title">Analytics</string>
+    <string name="settings_analytics_summary">Anonymous usage statistics</string>
     <string name="settings_other_about_title">About</string>
 
     <!-- CREDITS -->
@@ -421,7 +421,7 @@
     <string name="telemetry_learn_more">Learn more</string>
     <string name="telemetry_choice_no">No thanks</string>
     <string name="telemetry_choice_yes">Share anonymous usage data</string>
-    <string name="telemetry_toggle">Allow collection of usage data</string>
+    <string name="telemetry_toggle">Share anonymous usage data</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Get started</string>

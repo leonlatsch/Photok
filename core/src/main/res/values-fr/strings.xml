@@ -220,8 +220,8 @@
     <string name="settings_other_sourcecode_title">Code source</string>
     <string name="settings_other_sourcecode_summary">Contribuer à Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Collecte de données</string>
-    <string name="settings_other_telemetry_summary">Gérer la collecte des données d\'utilisation</string>
+    <string name="settings_analytics_title">Analyses</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Statistiques d\'utilisation anonymes</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">À propos</string>
 
     <!-- CREDITS -->
@@ -419,7 +419,7 @@
     <string name="telemetry_learn_more">En savoir plus</string>
     <string name="telemetry_choice_no">Non, merci</string>
     <string name="telemetry_choice_yes">Partager des données d\'utilisation anonymes</string>
-    <string name="telemetry_toggle">Autoriser la collecte des données d\'utilisation</string>
+    <string name="telemetry_toggle">Partager des données d\'utilisation anonymes</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Commencer</string> <!-- TODO: machine translated | EN: Get started -->

@@ -217,8 +217,8 @@
     <string name="settings_other_sourcecode_title">源代码</string>
     <string name="settings_other_sourcecode_summary">给 Photok 作贡献</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">数据收集</string>
-    <string name="settings_other_telemetry_summary">管理使用情况数据收集</string>
+    <string name="settings_analytics_title">分析</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">匿名使用统计</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">关于</string>
 
     <!-- CREDITS -->
@@ -418,7 +418,7 @@
     <string name="telemetry_learn_more">了解更多</string>
     <string name="telemetry_choice_no">不，谢谢</string>
     <string name="telemetry_choice_yes">分享匿名使用情况数据</string>
-    <string name="telemetry_toggle">允许收集使用情况数据</string>
+    <string name="telemetry_toggle">分享匿名使用情况数据</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">开始使用</string> <!-- TODO: machine translated | EN: Get started -->

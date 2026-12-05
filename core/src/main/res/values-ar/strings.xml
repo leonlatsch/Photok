@@ -218,8 +218,8 @@
     <string name="settings_other_sourcecode_title">الكود البرمجي للتطبيق</string>
     <string name="settings_other_sourcecode_summary">المساهمة في Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">جمع البيانات</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">إدارة جمع بيانات الاستخدام</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">التحليلات</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">إحصاءات استخدام مجهولة الهوية</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">عن</string>
 
     <!-- CREDITS -->
@@ -418,7 +418,7 @@
     <string name="telemetry_learn_more">اعرف المزيد</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">لا شكراً</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">مشاركة بيانات الاستخدام المجهولة</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">السماح بجمع بيانات الاستخدام</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">مشاركة بيانات الاستخدام المجهولة</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">ابدأ</string> <!-- TODO: machine translated | EN: Get started -->

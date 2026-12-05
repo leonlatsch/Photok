@@ -219,8 +219,8 @@
     <string name="settings_other_sourcecode_title">Codice Sorgente</string>
     <string name="settings_other_sourcecode_summary">Contribuisci a Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Raccolta dati</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">Gestisci la raccolta dei dati di utilizzo</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">Analisi</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Statistiche di utilizzo anonime</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Info</string>
 
     <!-- CREDITS -->
@@ -419,7 +419,7 @@
     <string name="telemetry_learn_more">Scopri di più</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">No grazie</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">Condividi dati di utilizzo anonimi</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">Consenti la raccolta dei dati di utilizzo</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">Condividi dati di utilizzo anonimi</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Inizia</string> <!-- TODO: machine translated | EN: Get started -->

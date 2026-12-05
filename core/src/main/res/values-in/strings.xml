@@ -219,8 +219,8 @@
     <string name="settings_other_sourcecode_title">Kode Sumber</string>
     <string name="settings_other_sourcecode_summary">Berkontribusi pada Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Pengumpulan data</string>
-    <string name="settings_other_telemetry_summary">Kelola pengumpulan data penggunaan</string>
+    <string name="settings_analytics_title">Analitik</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Statistik penggunaan anonim</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Tentang</string>
 
     <!-- CREDITS -->
@@ -418,7 +418,7 @@
     <string name="telemetry_learn_more">Pelajari lebih lanjut</string>
     <string name="telemetry_choice_no">Tidak, terima kasih</string>
     <string name="telemetry_choice_yes">Bagikan data penggunaan anonim</string>
-    <string name="telemetry_toggle">Izinkan pengumpulan data penggunaan</string>
+    <string name="telemetry_toggle">Bagikan data penggunaan anonim</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Mulai</string> <!-- TODO: machine translated | EN: Get started -->

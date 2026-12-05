@@ -219,8 +219,8 @@
     <string name="settings_other_sourcecode_title">سورس کوڈ</string>
     <string name="settings_other_sourcecode_summary">ایپ بنانے میں حصہ لیں</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">ڈیٹا اکٹھا کرنا</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">استعمال کے ڈیٹا کے اکٹھا ہونے کا انتظام کریں</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">اینالیٹکس</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">گمنام استعمال کے اعداد و شمار</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">بارے میں</string>
 
     <!-- CREDITS -->
@@ -418,7 +418,7 @@
     <string name="telemetry_learn_more">مزید جانیں</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">نہیں شکریہ</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">گمنام استعمال کا ڈیٹا شیئر کریں</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">استعمال کے ڈیٹا کے اکٹھا ہونے کی اجازت دیں</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">گمنام استعمال کا ڈیٹا شیئر کریں</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">شروع کریں</string> <!-- TODO: machine translated | EN: Get started -->

@@ -219,8 +219,8 @@
     <string name="settings_other_sourcecode_title">Källkod</string>
     <string name="settings_other_sourcecode_summary">Bidra till Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Datainsamling</string>
-    <string name="settings_other_telemetry_summary">Hantera insamling av användningsdata</string>
+    <string name="settings_analytics_title">Analys</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonym användningsstatistik</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Om</string>
 
     <!-- CREDITS -->
@@ -419,7 +419,7 @@
     <string name="telemetry_learn_more">Läs mer</string>
     <string name="telemetry_choice_no">Nej tack</string>
     <string name="telemetry_choice_yes">Dela anonym användningsdata</string>
-    <string name="telemetry_toggle">Tillåt insamling av användningsdata</string>
+    <string name="telemetry_toggle">Dela anonym användningsdata</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Kom igång</string> <!-- TODO: machine translated | EN: Get started -->

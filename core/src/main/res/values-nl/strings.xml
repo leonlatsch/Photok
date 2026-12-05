@@ -217,8 +217,8 @@
     <string name="settings_other_sourcecode_title">Broncode</string>
     <string name="settings_other_sourcecode_summary">Bijdragen aan Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_telemetry_title">Gegevensverzameling</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">Beheer verzameling van gebruiksgegevens</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">Analyse</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonieme gebruiksstatistieken</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Over</string>
 
     <!-- CREDITS -->
@@ -416,7 +416,7 @@
     <string name="telemetry_learn_more">Meer informatie</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">Nee, bedankt</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">Anonieme gebruiksgegevens delen</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">Sta verzameling van gebruiksgegevens toe</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">Anonieme gebruiksgegevens delen</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Aan de slag</string> <!-- TODO: machine translated | EN: Get started -->
