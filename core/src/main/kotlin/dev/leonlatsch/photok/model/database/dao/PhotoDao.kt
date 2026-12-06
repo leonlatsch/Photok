@@ -64,6 +64,15 @@ interface PhotoDao {
     @Query("SELECT photo_uuid FROM photo")
     suspend fun getAllUuids(): List<String>
 
+    @Query("UPDATE photo SET fileName = :fileName WHERE photo_uuid = :uuid")
+    suspend fun updateFileName(uuid: String, fileName: String)
+
+    @Query(
+        "SELECT COUNT(*) FROM photo " +
+        "WHERE fileName = :fileName COLLATE NOCASE AND photo_uuid != :uuid"
+    )
+    suspend fun countByFileNameIgnoreCase(fileName: String, uuid: String): Int
+
     fun observeAllSorted(sort: Sort): Flow<List<Photo>> {
         val query = SimpleSQLiteQuery("SELECT * FROM photo ORDER BY ${sort.field.columnName} ${sort.order.sql}")
 

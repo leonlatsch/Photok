@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">禁用了循环播放</string>
     <string name="view_photo_loop_video_enabled">启用了循环播放</string>
     <string name="view_photo_video_playback_speed">播放速度</string>
+    <string name="view_photo_rename_title">重命名照片</string>
+    <string name="view_photo_rename_invalid">名称无效。只能使用 a-z、0-9、- 或 _（最多 19 个字符）</string>
+    <string name="view_photo_rename_duplicate">已存在同名的照片</string>
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">设置</string>

@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">التكرار معطل</string> <!-- TODO: machine translated | EN: Looping disabled -->
     <string name="view_photo_loop_video_enabled">التكرار مفعّل</string> <!-- TODO: machine translated | EN: Looping enabled -->
     <string name="view_photo_video_playback_speed">سرعة التشغيل</string> <!-- TODO: machine translated | EN: Playback speed -->
+    <string name="view_photo_rename_title">إعادة تسمية الصورة</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">اسم غير صالح. استخدم فقط a-z أو 0-9 أو - أو _ (بحد أقصى 19 حرفًا)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">توجد صورة بهذا الاسم بالفعل</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">إعدادات</string>

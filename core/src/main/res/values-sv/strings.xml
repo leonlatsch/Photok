@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">Loop avstängd</string>
     <string name="view_photo_loop_video_enabled">Loop påslagen</string>
     <string name="view_photo_video_playback_speed">Uppspelningshastighet</string>
+    <string name="view_photo_rename_title">Byt namn på foto</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">Ogiltigt namn. Använd endast a-z, 0-9, - eller _ (max 19 tecken)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">Ett foto med detta namn finns redan</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Inställningar</string>

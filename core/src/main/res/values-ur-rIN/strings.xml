@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">دہرانا بند ہے</string> <!-- TODO: machine translated | EN: Looping disabled -->
     <string name="view_photo_loop_video_enabled">دہرانا چالو ہے</string> <!-- TODO: machine translated | EN: Looping enabled -->
     <string name="view_photo_video_playback_speed">چلنے کی رفتار</string> <!-- TODO: machine translated | EN: Playback speed -->
+    <string name="view_photo_rename_title">تصویر کا نام تبدیل کریں</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">غلط نام۔ صرف a-z، 0-9، - یا _ استعمال کریں (زیادہ سے زیادہ 19 حروف)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">اس نام کی تصویر پہلے سے موجود ہے</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">سیٹنگز</string>

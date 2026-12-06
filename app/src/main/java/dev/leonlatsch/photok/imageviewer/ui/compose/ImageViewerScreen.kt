@@ -65,6 +65,7 @@ import dev.leonlatsch.photok.ui.systembars.NavigationBarBackground
 import dev.leonlatsch.photok.ui.systembars.StatusBarBackground
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.isActive
 
 @OptIn(UnstableApi::class)
@@ -330,6 +331,7 @@ fun ImageViewerScreen(
             currentItem = currentItem,
             handleUiEvent = handleUiEvent,
             uiState = uiState,
+            renameErrors = viewModel.renameErrorEvents,
             onBack = navigator::goBack,
         )
 
@@ -361,6 +363,7 @@ private fun ControlsPreview() {
                 ),
                 uiState = ImageViewerUiState(),
                 handleUiEvent = {},
+                renameErrors = flowOf(),
                 onBack = {},
             )
         }

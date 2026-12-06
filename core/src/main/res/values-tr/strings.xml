@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">Döngü kapalı</string>
     <string name="view_photo_loop_video_enabled">Döngü açık</string>
     <string name="view_photo_video_playback_speed">Oynatma hızı</string>
+    <string name="view_photo_rename_title">Fotoğrafı yeniden adlandır</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">Geçersiz ad. Yalnızca a-z, 0-9, - veya _ kullanın (en fazla 19 karakter)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">Bu ada sahip bir fotoğraf zaten var</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Ayarlar</string>
 
