@@ -74,7 +74,7 @@
     <string name="unlock_title">Entsperre deinen Safe</string>
     <string name="unlock_enter_password">Passwort eingeben</string>
     <string name="unlock_button">Entsperren</string>
-    <string name="unlock_wrong_password">\u26A0 Falsches Passwort</string>
+    <string name="unlock_wrong_password">Falsches Passwort</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">In deinem Safe sind kein Dateien</string>
@@ -146,19 +146,24 @@
     <string name="export_exporting">Exportiere Dateien…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version:</string>
-    <string name="about_developed_by">Entwickelt von:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Drittanbietersoftware</string>
     <string name="about_privacy_policy">Datenschutzerklärung</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy/de</string>
+    <string name="about_website">Website</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Danksagungen</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Bilder, Bibliotheken und Schriften</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotheken</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Schriften &amp; Assets</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Das Telefon-Icon und die Beispielbilder beim Onboarding und auf dem Entsperrbildschirm sind KI-generiert.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Entwickler</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Mit ❤️ in Hamburg entwickelt</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
 
     <!-- SETTINGS -->
     <string name="settings_title">Einstellungen</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Allgemein</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Erscheinungsbild</string>
     <string name="settings_app_design_system_default">System Standard</string>
     <string name="settings_app_design_system_light">Hell</string>
@@ -203,7 +208,7 @@
     <string name="settings_advanced_delete_exported_title">Lösche exportierte Dateien</string>
     <string name="settings_advanced_delete_exported_summary">Lösche Dateien nach dem Exportieren</string>
 
-    <string name="settings_other_title">Andere</string>
+    <string name="settings_category_support">Support</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Sende ein Feedback über Photok</string>
     <string name="settings_other_feedback_mail_subject">Feedback zu Photok</string>
@@ -215,17 +220,22 @@
     <string name="settings_other_sourcecode_title">Quellcode</string>
     <string name="settings_other_sourcecode_summary">Beteilige dich an Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Credits</string>
-    <string name="settings_other_credits_summary">Mitwirkende und Credits</string>
-    <string name="settings_other_telemetry_title">Nutzungsstatistiken</string>
-    <string name="settings_other_telemetry_summary">Verwaltung der Erfassung von Nutzungsstatistiken</string>
+    <string name="settings_analytics_title">Analyse</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonyme Nutzungsstatistiken</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Über</string>
-    <string name="settings_other_about_summary">Informationen über Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Mitwirkende</string>
     <string name="credits_contributors_hint">Besuche Photok auf GitHub um alle Mitwirkenden zu sehen</string>
-    <string name="credits_icons_title">Icons</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Impressum</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Kontakt</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-Mail</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">USt-IdNr.</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Passwort ändern</string>
@@ -267,6 +277,7 @@
     <string name="backup_restore_archive">Archiv</string>
     <string name="backup_restore_archive_created">Erstellt</string>
     <string name="backup_restore_archive_encryption">Verschlüsselung</string>
+    <string name="backup_restore_archive_platform">Plattform</string>
     <string name="backup_restore_archive_compatibility">Kompatibilität</string>
     <string name="backup_restore_compatibility_up_to_date">Aktuell (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Abwärtskompatibel (V%1$d)</string>
@@ -332,14 +343,18 @@
     <string name="news_change_kind_new">Neu</string>
     <string name="news_change_kind_improved">Verbessert</string>
     <string name="news_change_kind_fixed">Behoben</string>
-    <string name="release_highlight_title">Ganz neue Backups</string>
-    <string name="release_highlight_summary">Ein Backup wiederherzustellen ist jetzt ein geführter Ablauf. Backups und Wiederherstellungen sind außerdem zuverlässiger als je zuvor.</string>
-    <string name="release_highlight_point_1">Live-Fortschritt, Geschwindigkeit und Restzeit</string>
-    <string name="release_highlight_point_2">Überspringe oder ersetze Dateien, die du schon hast</string>
-    <string name="release_highlight_point_3">Klare Fehlermeldungen statt eines allgemeinen Fehlers</string>
-    <string name="release_highlight_point_4" formatted="false">100% kompatibel mit all deinen alten Backups</string>
-    <string name="release_change_title_2">Diverse Fehlerbehebungen und Verbesserungen</string>
-    <string name="release_change_summary_2">Flüssigeres Entsperren und Einrichten, Tastaturen lernen dein Passwort nicht mehr und die App sperrt sich im Hintergrund zuverlässig.</string>
+    <string name="release_highlight_title">Ein frischer neuer Look</string>
+    <string name="release_highlight_summary">Photok hat einen komplett neuen Look bekommen, passend zu Photok für iOS.</string>
+    <string name="release_highlight_point_1">Ein brandneues App-Icon</string>
+    <string name="release_highlight_point_2">Ein interaktives Foto-Mosaik</string>
+    <string name="release_highlight_point_3">Komplett neue Willkommens- und Entsperrbildschirme</string>
+    <string name="release_highlight_point_4">Fotos und Videos zoomen flüssig aus der Galerie ins Vollbild</string>
+    <string name="release_change_title_1">Aufgeräumte Einstellungen</string>
+    <string name="release_change_summary_1">Eine neue Struktur mit den Bereichen Allgemein, Erweitert und Support und neue Danksagungen.</string>
+    <string name="release_change_title_2">Sieh, woher ein Backup stammt</string>
+    <string name="release_change_summary_2">Sieh vor dem Wiederherstellen, auf welcher Plattform ein Backup erstellt wurde.</string>
+    <string name="release_change_title_3">Fehlerbehebungen und Verbesserungen</string>
+    <string name="release_change_summary_3">Viele kleine Korrekturen und Feinschliff in der ganzen App.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Willkommen bei</string>
@@ -411,7 +426,7 @@
     <string name="telemetry_learn_more">Mehr erfahren</string>
     <string name="telemetry_choice_no">Nein danke</string>
     <string name="telemetry_choice_yes">Anonyme Nutzungsdaten teilen</string>
-    <string name="telemetry_toggle">Teilen von Nutzungsdaten erlauben</string>
+    <string name="telemetry_toggle">Anonyme Nutzungsdaten teilen</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Los geht\'s</string>

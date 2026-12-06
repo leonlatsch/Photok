@@ -74,7 +74,7 @@
     <string name="unlock_title">Kasayı Aç</string>
     <string name="unlock_enter_password">Şifreyi girin</string>
     <string name="unlock_button">Kilidi Aç</string>
-    <string name="unlock_wrong_password">\u26A0 Yanlış şifre</string>
+    <string name="unlock_wrong_password">Yanlış şifre</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Kasada dosya yok</string>
@@ -145,18 +145,23 @@
     <string name="export_exporting">Dosya(lar) dışa aktarılıyor…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Sürüm:</string>
-    <string name="about_developed_by">Geliştirici:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Sürüm</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Üçüncü Parti Yazılımlar</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Web Sitesi</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Teşekkürler</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Görseller, kütüphaneler ve yazı tipleri</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Kütüphaneler</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Yazı Tipleri ve Varlıklar</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Telefon simgesi ile ilk kurulumda ve kilit açma ekranında gösterilen örnek görseller yapay zekâ ile oluşturulmuştur.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Geliştirici</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Hamburg’da ❤️ ile yapıldı</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Ayarlar</string>
 
-    <string name="settings_category_app">Uygulama</string>
+    <string name="settings_category_general">Genel</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Tasarım</string>
     <string name="settings_app_design_system_default">Sistem Varsayılanı</string>
     <string name="settings_app_design_system_light">Açık</string>
@@ -201,7 +206,7 @@
     <string name="settings_advanced_delete_exported_title">Dışa Aktarılan Dosyaları Sil</string>
     <string name="settings_advanced_delete_exported_summary">Dışa aktarıldıktan sonra dosyaları sil</string>
 
-    <string name="settings_other_title">Diğer</string>
+    <string name="settings_category_support">Destek</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Geri Bildirim</string>
     <string name="settings_other_feedback_summary">Geri bildirim içeren bir e-posta gönder</string>
     <string name="settings_other_feedback_mail_subject">Photok Hakkında Geri Bildirim</string>
@@ -213,17 +218,22 @@
     <string name="settings_other_sourcecode_title">Kaynak Kod</string>
     <string name="settings_other_sourcecode_summary">Photok\'a katkıda bulunun</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Katkıda Bulunanlar</string>
-    <string name="settings_other_credits_summary">Katkıda bulunanlar ve teşekkürler</string>
-    <string name="settings_other_telemetry_title">Veri toplama</string>
-    <string name="settings_other_telemetry_summary">Kullanım verilerinin toplanmasını yönet</string>
+    <string name="settings_analytics_title">Analiz</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonim kullanım istatistikleri</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Hakkında</string>
-    <string name="settings_other_about_summary">Photok hakkında bilgi</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Katkıda Bulunanlar</string>
     <string name="credits_contributors_hint">Tüm katkıda bulunanları görmek için GitHub\'da Photok\'u ziyaret edin</string>
-    <string name="credits_icons_title">Simgeler</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Künye</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Alman Dijital Hizmetler Yasası (DDG) Madde 5 uyarınca bilgiler</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">İletişim</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-posta</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">KDV Kimlik No.</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Alman KDV Yasası (UStG) Madde 27 a uyarınca KDV kimlik numarası</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Şifrenizi Değiştirin</string>
@@ -265,6 +275,7 @@
     <string name="backup_restore_archive">Arşiv</string> 
     <string name="backup_restore_archive_created">Oluşturulma</string>
     <string name="backup_restore_archive_encryption">Şifreleme</string> 
+    <string name="backup_restore_archive_platform">Platform</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Uyumluluk</string>
     <string name="backup_restore_compatibility_up_to_date">Güncel (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Geriye dönük uyumlu (V%1$d)</string> 
@@ -330,14 +341,18 @@
     <string name="news_change_kind_new">Yeni</string> 
     <string name="news_change_kind_improved">Geliştirildi</string>
     <string name="news_change_kind_fixed">Düzeltildi</string> 
-    <string name="release_highlight_title">Yepyeni Yedekler</string>
-    <string name="release_highlight_summary">Yedeği geri yüklemek artık rehberli, tam ekran bir akış. Yedekleme ve geri yükleme de hiç olmadığı kadar güvenilir.</string> 
-    <string name="release_highlight_point_1">Canlı ilerleme, hız ve kalan süre</string> 
-    <string name="release_highlight_point_2">Zaten sahip olduğun dosyaları atla veya değiştir</string> 
-    <string name="release_highlight_point_3">Genel bir hata yerine anlaşılır hatalar</string> 
-    <string name="release_highlight_point_4" formatted="false">Tüm eski yedeklerinle %100 uyumlu</string> 
-    <string name="release_change_title_2">Çeşitli Düzeltmeler ve İyileştirmeler</string> 
-    <string name="release_change_summary_2">Daha akıcı kilit açma ve kurulum, klavyeler artık şifreni öğrenmiyor ve uygulama arka planda güvenilir şekilde kilitleniyor.</string> 
+    <string name="release_highlight_title">Yepyeni Bir Görünüm</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok, iOS için Photok ile uyumlu, baştan sona yenilenmiş bir görünüme kavuştu.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Yepyeni bir uygulama simgesi</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Etkileşimli bir fotoğraf mozaiği</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Tamamen yenilenen karşılama ve kilit açma ekranları</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Fotoğraflar ve videolar galeriden görüntüleyiciye akıcı şekilde yakınlaşıyor</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Daha Düzenli Ayarlar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Genel, Gelişmiş ve Destek bölümleriyle yeni bir yapı ve yeni bir Teşekkürler sayfası.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Yedeğin Nereden Geldiğini Gör</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Geri yüklemeden önce bir yedeğin hangi platformda oluşturulduğunu gör.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Hata Düzeltmeleri ve İyileştirmeler</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Uygulamanın genelinde birçok küçük düzeltme ve iyileştirme.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Hoşgeldiniz</string>
@@ -408,7 +423,7 @@
     <string name="telemetry_learn_more">Daha fazla bilgi</string>
     <string name="telemetry_choice_no">Hayır teşekkürler</string>
     <string name="telemetry_choice_yes">Anonim kullanım verilerini paylaş</string>
-    <string name="telemetry_toggle">Kullanım verilerinin toplanmasına izin ver</string>
+    <string name="telemetry_toggle">Anonim kullanım verilerini paylaş</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Başla</string> 

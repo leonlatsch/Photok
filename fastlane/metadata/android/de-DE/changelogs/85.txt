@@ -1,0 +1,6 @@
+- Frischer neuer Look: Ein brandneues App-Icon und ein interaktives Foto-Mosaik, passend zu Photok für iOS
+- Komplett neuer Willkommens- und Entsperrbildschirm mit dem Mosaik
+- Fotos und Videos zoomen jetzt flüssig aus der Galerie in die Ansicht und zurück
+- Aufgeräumte Einstellungen: Neue Struktur mit den Bereichen Allgemein, Erweitert und Support und neue Danksagungen
+- Sieh vor dem Wiederherstellen, auf welcher Plattform ein Backup erstellt wurde
+- Fehlerbehebungen und Verbesserungen

@@ -30,7 +30,7 @@ Photok is open source, ad-free, and built with a privacy-first philosophy. It is
 
 ## Download
 
-Photok is available on Google Play and F-Droid. Aswell as some alternatives.
+Photok is available on Google Play and F-Droid. Aswell as some alternatives. On iOS, get it from the [App Store](https://apps.apple.com/app/id6824465126).
 
 [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
       alt="Download from Google Play"

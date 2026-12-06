@@ -4,8 +4,8 @@ plugins {
     id("com.android.application")
     id("com.jaredsburrows.license")
     id("com.google.devtools.ksp")
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.20"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
 }
 
 val isReleaseBuildInvocation: Boolean = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
@@ -136,7 +136,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
 
     // Fragment
-    implementation("androidx.fragment:fragment-ktx:1.6.2")
+    implementation("androidx.fragment:fragment-ktx:1.9.1")
     implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
 
     // Room
@@ -167,7 +167,7 @@ dependencies {
     // Navigation 3
     implementation("androidx.navigation3:navigation3-ui:1.2.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0")
 
     // Timber Logging
     implementation("com.jakewharton.timber:timber:5.0.1")
@@ -188,7 +188,7 @@ dependencies {
 
     // Compose
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
-    implementation("androidx.compose.material3:material3:1.4.0")
+    implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose")
 
@@ -196,7 +196,7 @@ dependencies {
     implementation("com.google.zxing:core:3.5.4")
 
     // CameraX - camera access for QR scanning
-    val cameraXVersion = "1.4.2"
+    val cameraXVersion = "1.7.0"
     implementation("androidx.camera:camera-core:$cameraXVersion")
     implementation("androidx.camera:camera-camera2:$cameraXVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraXVersion")
@@ -244,8 +244,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // 4.15.1+ required: it ships ASM 9.8, which can read the Java 25 bytecode of the JBR
     // that Android Studio runs the test JVM on. 4.14.1 fails with "class file major version 69".
-    testImplementation("org.robolectric:robolectric:4.17")
-    testImplementation("io.mockk:mockk:1.14.11")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation("com.google.dagger:hilt-android-testing:2.60.1")
     kspTest("com.google.dagger:hilt-android-compiler:2.60.1")

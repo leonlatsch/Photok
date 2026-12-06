@@ -52,6 +52,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.backup.data.BackupMetaData
+import dev.leonlatsch.photok.backup.data.BackupPlatform
+import dev.leonlatsch.photok.backup.data.getPlatform
 import dev.leonlatsch.photok.backup.domain.BackupValidation
 import dev.leonlatsch.photok.databinding.BindingConverters
 import dev.leonlatsch.photok.encryption.domain.models.Algorithm
@@ -249,6 +251,18 @@ fun RestoreBackupOverview(
                 modifier = Modifier.padding(Dimens.spacingSmall)
             )
 
+            ArchiveInfoItem(
+                icon = R.drawable.ic_smartphone,
+                label = stringResource(R.string.backup_restore_archive_platform),
+                value = when (uiState.validation.metaData.getPlatform()) {
+                    BackupPlatform.Android -> "Android"
+                    BackupPlatform.Ios -> "iOS"
+                },
+            )
+            HorizontalDivider(
+                modifier = Modifier.padding(Dimens.spacingSmall)
+            )
+
             val backupVersion = uiState.validation.metaData.backupVersion
 
             val subtitle = if (backupVersion == BackupMetaData.CURRENT_BACKUP_VERSION) {
@@ -386,7 +400,8 @@ private fun Preview() {
                             kdfIterations = 100000,
                             algorithm = Algorithm.AesCbcPkcs7Padding,
                             keySize = 256,
-                        )
+                        ),
+                        platform = "ios",
                     ),
                     fileName = "photok_backup_1234.zip",
                     fileSize = 123123123L,

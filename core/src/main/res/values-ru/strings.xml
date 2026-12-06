@@ -74,7 +74,7 @@
     <string name="unlock_title">Разблокируйте свой сейф</string>
     <string name="unlock_enter_password">Введите пароль</string>
     <string name="unlock_button">Разблокировать</string>
-    <string name="unlock_wrong_password">\u26A0 Неправильный пароль</string>
+    <string name="unlock_wrong_password">Неправильный пароль</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">В вашем сейфе нет файлов</string>
@@ -146,18 +146,23 @@
     <string name="export_and_delete_are_you_sure_this">Вы уверены, что хотите <b>экспортировать</b> этот файл в галерею и удалить его?</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Версия:</string>
-    <string name="about_developed_by">Разработано:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Версия</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Стороннее программное обеспечение</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Веб-сайт</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Благодарности</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Изображения, библиотеки и шрифты</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Библиотеки</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Шрифты и ресурсы</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Значок телефона и примеры изображений, показываемые при первоначальной настройке и на экране разблокировки, созданы ИИ.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Разработчик</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Сделано с ❤️ в Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Настройки</string>
 
-    <string name="settings_category_app">Приложение</string>
+    <string name="settings_category_general">Основные</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Дизайн</string>
     <string name="settings_app_design_system_default">Системный</string>
     <string name="settings_app_design_system_light">Светлый</string>
@@ -202,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">Удалять экспортированные файлы</string>
     <string name="settings_advanced_delete_exported_summary">Удалять файлы после их экспорта</string>
 
-    <string name="settings_other_title">Прочее</string>
+    <string name="settings_category_support">Поддержка</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Обратная связь</string>
     <string name="settings_other_feedback_summary">Отправить письмо мне с отзывом</string>
     <string name="settings_other_feedback_mail_subject">Отзыв о Photok</string>
@@ -214,17 +219,22 @@
     <string name="settings_other_sourcecode_title">Исходный код</string>
     <string name="settings_other_sourcecode_summary">Внести вклад в Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Титры</string>
-    <string name="settings_other_credits_summary">Вкладчики и титры</string>
-    <string name="settings_other_telemetry_title">Сбор данных</string> <!-- TODO: machine translated | EN: Data collection -->
-    <string name="settings_other_telemetry_summary">Управление сбором данных об использовании</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_analytics_title">Аналитика</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Анонимная статистика использования</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">О приложении</string>
-    <string name="settings_other_about_summary">Информация о Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Вкладчики</string>
     <string name="credits_contributors_hint">Посетите Photok на GitHub чтобы увидеть всех вкладчиков</string>
-    <string name="credits_icons_title">Иконки</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Выходные данные</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Сведения согласно § 5 Закона Германии о цифровых услугах (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Контакты</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Телефон</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">Эл. почта</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">ИНН плательщика НДС</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Идентификационный номер плательщика НДС согласно § 27a Закона Германии о НДС (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Изменить свой пароль</string>
@@ -266,6 +276,7 @@
     <string name="backup_restore_archive">Архив</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">Создан</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">Шифрование</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">Платформа</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Совместимость</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">Актуальная версия (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">Обратная совместимость (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
@@ -331,14 +342,18 @@
     <string name="news_change_kind_new">Новое</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Улучшено</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Исправлено</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Совершенно новые резервные копии</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">Восстановление резервной копии теперь проходит в пошаговом полноэкранном режиме. Резервное копирование и восстановление стали надёжнее, чем когда-либо.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">Прогресс в реальном времени, скорость и оставшееся время</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">Пропускай или заменяй уже имеющиеся файлы</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">Понятные ошибки вместо общего сбоя</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">100% совместимость со всеми твоими старыми резервными копиями</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">Различные исправления и улучшения</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">Более плавная разблокировка и настройка, клавиатуры больше не запоминают твой пароль, а приложение надёжно блокируется в фоне.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">Совершенно новый облик</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok полностью обновил внешний вид — как в Photok для iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Совершенно новая иконка приложения</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Интерактивная фотомозаика</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Полностью новые экраны приветствия и разблокировки</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Фото и видео плавно увеличиваются из галереи в просмотр</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Настройки стали аккуратнее</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Новая структура с разделами «Основные», «Расширенные» и «Поддержка», а также новая страница «Благодарности».</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Откуда эта резервная копия</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Перед восстановлением видно, на какой платформе была создана резервная копия.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Исправления ошибок и улучшения</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Множество мелких исправлений и доработок по всему приложению.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Добро пожаловать в</string> <!-- TODO: machine translated | EN: Welcome to -->
@@ -407,7 +422,7 @@
     <string name="telemetry_learn_more">Узнать больше</string> <!-- TODO: machine translated | EN: Learn more -->
     <string name="telemetry_choice_no">Нет, спасибо</string> <!-- TODO: machine translated | EN: No thanks -->
     <string name="telemetry_choice_yes">Отправлять анонимные данные об использовании</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
-    <string name="telemetry_toggle">Разрешить сбор данных об использовании</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+    <string name="telemetry_toggle">Отправлять анонимные данные об использовании</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Начать</string> <!-- TODO: machine translated | EN: Get started -->

@@ -1,0 +1,6 @@
+- Yepyeni bir görünüm: Yeni uygulama simgesi ve iOS için Photok ile uyumlu etkileşimli fotoğraf mozaiği
+- Mozaikle tamamen yenilenen karşılama ve kilit açma ekranları
+- Fotoğraflar ve videolar artık galeriden görüntüleyiciye akıcı bir şekilde yakınlaşıyor ve geri dönüyor
+- Daha düzenli ayarlar: Genel, Gelişmiş ve Destek bölümleriyle yeni yapı ve yeni Teşekkürler sayfası
+- Geri yüklemeden önce bir yedeğin hangi platformda oluşturulduğunu gör
+- Hata düzeltmeleri ve iyileştirmeler

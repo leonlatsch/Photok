@@ -74,7 +74,7 @@
     <string name="unlock_title">Desbloquear seu cofre</string>
     <string name="unlock_enter_password">Digitar a senha</string>
     <string name="unlock_button">Desbloquear</string>
-    <string name="unlock_wrong_password">\u26A0 Senha incorreta</string>
+    <string name="unlock_wrong_password">Senha incorreta</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Não há arquivos em seu cofre</string>
@@ -146,18 +146,23 @@
     <string name="export_exporting">Exportando o(s) arquivo(s)…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Versão:</string>
-    <string name="about_developed_by">Desenvolvido por:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Versão</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Software de terceiros</string>
     <string name="about_privacy_policy">Política de Privacidade</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Site</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Agradecimentos</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Imagens, bibliotecas e fontes</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotecas</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Fontes e recursos</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">O ícone do telefone e as imagens de exemplo exibidas durante a configuração inicial e na tela de desbloqueio são geradas por IA.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Desenvolvedor</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Feito com ❤️ em Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Configurações</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Geral</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Design</string>
     <string name="settings_app_design_system_default">Adaptado do sistema</string>
     <string name="settings_app_design_system_light">Claro</string>
@@ -198,7 +203,7 @@
     <string name="settings_advanced_delete_imported_title">Exclua os arquivos importados</string>
     <string name="settings_advanced_delete_imported_summary">Exclua os arquivos depois de importá-los</string>
 
-    <string name="settings_other_title">Outros</string>
+    <string name="settings_category_support">Suporte</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Envie-me um e-mail com o feedback</string>
     <string name="settings_other_feedback_mail_subject">Feedback para Photok</string>
@@ -210,17 +215,22 @@
     <string name="settings_other_sourcecode_title">Código fonte</string>
     <string name="settings_other_sourcecode_summary">Contribuir para o Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Créditos</string>
-    <string name="settings_other_credits_summary">Colaboradores e créditos</string>
-    <string name="settings_other_telemetry_title">Coleta de dados</string>
-    <string name="settings_other_telemetry_summary">Gerencie a coleta de dados de uso</string>
+    <string name="settings_analytics_title">Análises</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Estatísticas de uso anônimas</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Sobre</string>
-    <string name="settings_other_about_summary">Informações sobre o Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Colaboradores</string>
     <string name="credits_contributors_hint">Visite o Photok no GitHub para ver todos os colaboradores</string>
-    <string name="credits_icons_title">Ícones</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Aviso legal</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Informações conforme o § 5 da Lei Alemã de Serviços Digitais (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Contato</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefone</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-mail</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Número de IVA</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Número de identificação de IVA conforme o § 27 a da Lei Alemã do IVA (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Alterar sua senha</string>
@@ -264,6 +274,7 @@
     <string name="backup_restore_archive">Arquivo</string> <!-- TODO: machine translated | EN: Archive -->
     <string name="backup_restore_archive_created">Criado em</string> <!-- TODO: machine translated | EN: Created -->
     <string name="backup_restore_archive_encryption">Criptografia</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_platform">Plataforma</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Compatibilidade</string> <!-- TODO: machine translated | EN: Compatibility -->
     <string name="backup_restore_compatibility_up_to_date">Atualizado (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
     <string name="backup_restore_compatibility_backwards">Compatível com versões anteriores (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
@@ -329,14 +340,18 @@
     <string name="news_change_kind_new">Novo</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Melhorado</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Corrigido</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Backups totalmente novos</string> <!-- TODO: machine translated | EN: All New Backups -->
-    <string name="release_highlight_summary">Restaurar um backup agora é um fluxo guiado em tela cheia. Backups e restaurações também estão mais confiáveis do que nunca.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
-    <string name="release_highlight_point_1">Progresso ao vivo, velocidade e tempo restante</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
-    <string name="release_highlight_point_2">Pule ou substitua arquivos que você já tem</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
-    <string name="release_highlight_point_3">Erros claros em vez de uma falha genérica</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
-    <string name="release_highlight_point_4" formatted="false">100% compatível com todos os seus backups antigos</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
-    <string name="release_change_title_2">Várias correções e melhorias</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
-    <string name="release_change_summary_2">Desbloqueio e configuração mais fluidos, os teclados não aprendem mais sua senha e o app bloqueia de forma confiável em segundo plano.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+    <string name="release_highlight_title">Um visual totalmente novo</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">O Photok ganhou um visual completamente renovado, combinando com o Photok para iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">Um ícone do app totalmente novo</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">Um mosaico de fotos interativo</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Telas de boas-vindas e de desbloqueio totalmente novas</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Fotos e vídeos se expandem suavemente da galeria para o visualizador</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Configurações mais organizadas</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">Uma nova estrutura com as seções Geral, Avançado e Suporte e uma nova página de Agradecimentos.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Veja de onde veio um backup</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Veja em qual plataforma um backup foi criado antes de restaurá-lo.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Correções e melhorias</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Muitas pequenas correções e refinamentos em todo o app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Recovery Menu -->
     <string name="settings_advanced_delete_exported_title">Excluir arquivos exportados</string>
@@ -410,7 +425,7 @@
     <string name="telemetry_learn_more">Saiba mais</string>
     <string name="telemetry_choice_no">Não, obrigado</string>
     <string name="telemetry_choice_yes">Compartilhar anônimamente dados de uso</string>
-    <string name="telemetry_toggle">Permitir coleta de dados de uso</string>
+    <string name="telemetry_toggle">Compartilhar anônimamente dados de uso</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Começar</string> <!-- TODO: machine translated | EN: Get started -->

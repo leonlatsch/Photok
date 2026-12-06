@@ -25,6 +25,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +54,7 @@ fun PasswordField(
     label: String,
     modifier: Modifier = Modifier,
     error: String? = null,
+    isError: Boolean = error != null,
     imeAction: ImeAction = ImeAction.Done,
     onDone: (() -> Unit)? = null,
 ) {
@@ -74,7 +77,7 @@ fun PasswordField(
             keyboardActions = KeyboardActions(
                 onDone = { onDone?.invoke() },
             ),
-            isError = error != null,
+            isError = isError,
             supportingText = if (error != null) {
                 { Text(error) }
             } else null,

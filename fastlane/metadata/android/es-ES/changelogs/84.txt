@@ -1,0 +1,6 @@
+- Un look totalmente nuevo: Un nuevo icono y un mosaico de fotos interactivo, a juego con Photok para iOS
+- Nuevas pantallas de bienvenida y desbloqueo con el mosaico
+- Las fotos y los vídeos ahora se amplían con fluidez de la galería al visor y viceversa
+- Ajustes más ordenados: Nueva estructura con las secciones General, Avanzado y Soporte y una nueva página de Agradecimientos
+- Consulta en qué plataforma se creó una copia de seguridad antes de restaurarla
+- Correcciones y mejoras

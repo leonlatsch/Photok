@@ -74,7 +74,7 @@
     <string name="unlock_title">Lås upp ditt valv</string>
     <string name="unlock_enter_password">Ange lösenord</string>
     <string name="unlock_button">Lås upp</string>
-    <string name="unlock_wrong_password">\u26A0 Fel lösenord</string>
+    <string name="unlock_wrong_password">Fel lösenord</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Det finns inga filer i ditt valv</string>
@@ -146,18 +146,23 @@
     <string name="export_exporting">Exporterar fil(er)…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version:</string>
-    <string name="about_developed_by">Utvecklad av:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Tredjepartsprogramvara</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">Webbplats</string> <!-- TODO: machine translated | EN: Website -->
+    <string name="about_acknowledgements">Tack</string> <!-- TODO: machine translated | EN: Acknowledgements -->
+    <string name="about_acknowledgements_summary">Bilder, bibliotek och typsnitt</string> <!-- TODO: machine translated | EN: Images, Libraries and Fonts -->
+    <string name="about_acknowledgements_libraries">Bibliotek</string> <!-- TODO: machine translated | EN: Libraries -->
+    <string name="about_acknowledgements_fonts_and_assets">Typsnitt och resurser</string> <!-- TODO: machine translated | EN: Fonts & Assets -->
+    <string name="about_acknowledgements_ai_generated">Telefonikonen och exempelbilderna som visas under introduktionen och på upplåsningsskärmen är AI-genererade.</string> <!-- TODO: machine translated | EN: The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated. -->
+    <string name="about_developer">Utvecklare</string> <!-- TODO: machine translated | EN: Developer -->
+    <string name="about_made_with_love">Gjord med ❤️ i Hamburg</string> <!-- TODO: machine translated | EN: Made with ❤️ in Hamburg -->
 
     <!-- SETTINGS -->
     <string name="settings_title">Inställningar</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">Allmänt</string> <!-- TODO: machine translated | EN: General -->
     <string name="settings_app_design_title">Design</string>
     <string name="settings_app_design_system_default">Systemstandard</string>
     <string name="settings_app_design_system_light">Ljust</string>
@@ -202,7 +207,7 @@
     <string name="settings_advanced_delete_exported_title">Radera exporterade filer</string>
     <string name="settings_advanced_delete_exported_summary">Radera filer efter att de exporterats</string>
 
-    <string name="settings_other_title">Övrigt</string>
+    <string name="settings_category_support">Support</string> <!-- TODO: machine translated | EN: Support -->
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Skicka ett mejl med feedback</string>
     <string name="settings_other_feedback_mail_subject">Feedback till Photok</string>
@@ -214,17 +219,22 @@
     <string name="settings_other_sourcecode_title">Källkod</string>
     <string name="settings_other_sourcecode_summary">Bidra till Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Tack</string>
-    <string name="settings_other_credits_summary">Bidragsgivare och erkännanden</string>
-    <string name="settings_other_telemetry_title">Datainsamling</string>
-    <string name="settings_other_telemetry_summary">Hantera insamling av användningsdata</string>
+    <string name="settings_analytics_title">Analys</string> <!-- TODO: machine translated | EN: Analytics -->
+    <string name="settings_analytics_summary">Anonym användningsstatistik</string> <!-- TODO: machine translated | EN: Anonymous usage statistics -->
     <string name="settings_other_about_title">Om</string>
-    <string name="settings_other_about_summary">Information om Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Bidragsgivare</string>
     <string name="credits_contributors_hint">Besök Photok på GitHub för att se alla bidragsgivare</string>
-    <string name="credits_icons_title">Ikoner</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Impressum</string> <!-- TODO: machine translated | EN: Imprint -->
+    <string name="imprint_section_provider">Uppgifter enligt 5 § i tyska lagen om digitala tjänster (DDG)</string> <!-- TODO: machine translated | EN: Information according to Sec. 5 German Digital Services Act (DDG) -->
+    <string name="imprint_section_contact">Kontakt</string> <!-- TODO: machine translated | EN: Contact -->
+    <string name="imprint_phone">Telefon</string> <!-- TODO: machine translated | EN: Phone -->
+    <string name="imprint_email">E-post</string> <!-- TODO: machine translated | EN: Email -->
+    <string name="imprint_section_vat">Momsregistreringsnummer</string> <!-- TODO: machine translated | EN: VAT ID -->
+    <string name="imprint_vat_footer">Momsregistreringsnummer enligt 27 a § i tyska mervärdesskattelagen (UStG)</string> <!-- TODO: machine translated | EN: VAT identification number according to Sec. 27 a of the German VAT Act (UStG) -->
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Byt ditt lösenord</string>
@@ -266,6 +276,7 @@
     <string name="backup_restore_archive">Arkiv</string>
     <string name="backup_restore_archive_created">Skapad</string>
     <string name="backup_restore_archive_encryption">Kryptering</string>
+    <string name="backup_restore_archive_platform">Plattform</string> <!-- TODO: machine translated | EN: Platform -->
     <string name="backup_restore_archive_compatibility">Kompatibilitet</string>
     <string name="backup_restore_compatibility_up_to_date">Aktuell (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Bakåtkompatibel (V%1$d)</string>
@@ -331,14 +342,18 @@
     <string name="news_change_kind_new">Nytt</string>
     <string name="news_change_kind_improved">Förbättrat</string>
     <string name="news_change_kind_fixed">Åtgärdat</string>
-    <string name="release_highlight_title">Helt nya säkerhetskopior</string>
-    <string name="release_highlight_summary">Att återställa en säkerhetskopia är nu ett guidat flöde i helskärm. Säkerhetskopior och återställningar är också mer tillförlitliga än någonsin.</string>
-    <string name="release_highlight_point_1">Liveprogress, hastighet och tid kvar</string>
-    <string name="release_highlight_point_2">Hoppa över eller ersätt filer du redan har</string>
-    <string name="release_highlight_point_3">Tydliga fel i stället för ett generellt misslyckande</string>
-    <string name="release_highlight_point_4" formatted="false">100 % bakåtkompatibel med alla dina gamla säkerhetskopior</string>
-    <string name="release_change_title_2">Olika åtgärder och förbättringar</string>
-    <string name="release_change_summary_2">Smidigare upplåsning och konfiguration, tangentbordet lär sig inte längre ditt lösenord och appen låses tillförlitligt i bakgrunden.</string>
+    <string name="release_highlight_title">En fräsch ny look</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
+    <string name="release_highlight_summary">Photok har fått ett helt nytt utseende, i linje med Photok för iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
+    <string name="release_highlight_point_1">En helt ny appikon</string> <!-- TODO: machine translated | EN: A brand new app icon -->
+    <string name="release_highlight_point_2">En interaktiv fotomosaik</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
+    <string name="release_highlight_point_3">Helt nya välkomst- och upplåsningsskärmar</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
+    <string name="release_highlight_point_4">Foton och videor zoomar mjukt från galleriet in i visaren</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
+    <string name="release_change_title_1">Snyggare inställningar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
+    <string name="release_change_summary_1">En ny struktur med avsnitten Allmänt, Avancerat och Support och en ny sida för Tack.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
+    <string name="release_change_title_2">Se var en säkerhetskopia kommer ifrån</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
+    <string name="release_change_summary_2">Se på vilken plattform en säkerhetskopia skapades innan du återställer den.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
+    <string name="release_change_title_3">Buggfixar och förbättringar</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
+    <string name="release_change_summary_3">Många små rättningar och finputs i hela appen.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Välkommen till</string>
@@ -408,7 +423,7 @@
     <string name="telemetry_learn_more">Läs mer</string>
     <string name="telemetry_choice_no">Nej tack</string>
     <string name="telemetry_choice_yes">Dela anonym användningsdata</string>
-    <string name="telemetry_toggle">Tillåt insamling av användningsdata</string>
+    <string name="telemetry_toggle">Dela anonym användningsdata</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Kom igång</string> <!-- TODO: machine translated | EN: Get started -->

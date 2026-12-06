@@ -25,13 +25,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -105,23 +107,11 @@ fun EncryptionMigrationScreenMigrating(
 
 @Composable
 fun LoadingIndicator(progressPercentage: Float, modifier: Modifier = Modifier) {
-    Box(modifier = modifier) {
-        Image(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .size(IconSize),
-            painter = painterResource(R.drawable.app_icon),
-            contentDescription = null
-        )
-
-        CircularProgressIndicator(
-            progress = { progressPercentage },
-            modifier = Modifier
-                .align(Alignment.Center)
-                .size(IconSize + 40.dp),
-            strokeWidth = 10.dp,
-        )
-    }
+    CircularWavyProgressIndicator(
+        progress = { progressPercentage },
+        modifier = modifier
+            .size(IconSize),
+    )
 }
 
 @PreviewLightDark

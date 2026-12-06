@@ -74,7 +74,7 @@
     <string name="unlock_title">Unlock your safe</string>
     <string name="unlock_enter_password">Enter password</string>
     <string name="unlock_button">Unlock</string>
-    <string name="unlock_wrong_password">\u26A0 Wrong password</string>
+    <string name="unlock_wrong_password">Wrong password</string>
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">There are no files in your safe</string>
@@ -146,18 +146,25 @@
     <string name="export_exporting">Exporting file(s)…</string>
 
     <!-- ABOUT -->
-    <string name="about_version">Version:</string>
-    <string name="about_developed_by">Developed by:</string>
-    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_version">Version</string>
     <string name="about_website_url">https://leonlatsch.dev</string>
-    <string name="about_third_party">Third Party Software</string>
     <string name="about_privacy_policy">Privacy Policy</string>
     <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_photok_website_url" translatable="false">https://photok.app</string>
+    <string name="about_website">Website</string>
+    <string name="about_website_summary" translatable="false">photok.app</string>
+    <string name="about_acknowledgements">Acknowledgements</string>
+    <string name="about_acknowledgements_summary">Images, Libraries and Fonts</string>
+    <string name="about_acknowledgements_libraries">Libraries</string>
+    <string name="about_acknowledgements_fonts_and_assets">Fonts &amp; Assets</string>
+    <string name="about_acknowledgements_ai_generated">The phone icon and the example images shown during onboarding and on the unlock screen are AI-generated.</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_made_with_love">Made with ❤️ in Hamburg</string>
 
     <!-- SETTINGS -->
     <string name="settings_title">Settings</string>
 
-    <string name="settings_category_app">App</string>
+    <string name="settings_category_general">General</string>
     <string name="settings_app_design_title">Design</string>
     <string name="settings_app_design_system_default">System Default</string>
     <string name="settings_app_design_system_light">Light</string>
@@ -202,7 +209,7 @@
     <string name="settings_advanced_delete_exported_title">Delete exported files</string>
     <string name="settings_advanced_delete_exported_summary">Delete files after exporting them</string>
 
-    <string name="settings_other_title">Other</string>
+    <string name="settings_category_support">Support</string>
     <string name="settings_other_feedback_title">Feedback</string>
     <string name="settings_other_feedback_summary">Send me an email with feedback</string>
     <string name="settings_other_feedback_mail_subject">Feedback to Photok</string>
@@ -214,17 +221,22 @@
     <string name="settings_other_sourcecode_title">Source Code</string>
     <string name="settings_other_sourcecode_summary">Contribute to Photok</string>
     <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
-    <string name="settings_other_credits_title">Credits</string>
-    <string name="settings_other_credits_summary">Contributors and credits</string>
-    <string name="settings_other_telemetry_title">Data collection</string>
-    <string name="settings_other_telemetry_summary">Manage collection of usage data</string>
+    <string name="settings_analytics_title">Analytics</string>
+    <string name="settings_analytics_summary">Anonymous usage statistics</string>
     <string name="settings_other_about_title">About</string>
-    <string name="settings_other_about_summary">Information about Photok</string>
 
     <!-- CREDITS -->
     <string name="credits_contributors_title">Contributors</string>
     <string name="credits_contributors_hint">Visit Photok at GitHub to see all contributors</string>
-    <string name="credits_icons_title">Icons</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">Imprint</string>
+    <string name="imprint_section_provider">Information according to Sec. 5 German Digital Services Act (DDG)</string>
+    <string name="imprint_section_contact">Contact</string>
+    <string name="imprint_phone">Phone</string>
+    <string name="imprint_email">Email</string>
+    <string name="imprint_section_vat">VAT ID</string>
+    <string name="imprint_vat_footer">VAT identification number according to Sec. 27 a of the German VAT Act (UStG)</string>
 
     <!-- CHANGE PASSWORD -->
     <string name="change_password_title">Change your Password</string>
@@ -266,6 +278,7 @@
     <string name="backup_restore_archive">Archive</string>
     <string name="backup_restore_archive_created">Created</string>
     <string name="backup_restore_archive_encryption">Encryption</string>
+    <string name="backup_restore_archive_platform">Platform</string>
     <string name="backup_restore_archive_compatibility">Compatibility</string>
     <string name="backup_restore_compatibility_up_to_date">Up to date (V%1$d)</string>
     <string name="backup_restore_compatibility_backwards">Backwards compatible (V%1$d)</string>
@@ -331,14 +344,18 @@
     <string name="news_change_kind_new">New</string>
     <string name="news_change_kind_improved">Improved</string>
     <string name="news_change_kind_fixed">Fixed</string>
-    <string name="release_highlight_title">All New Backups</string>
-    <string name="release_highlight_summary">Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever.</string>
-    <string name="release_highlight_point_1">Live progress, speed and time left</string>
-    <string name="release_highlight_point_2">Skip or replace files you already have</string>
-    <string name="release_highlight_point_3">Clear errors instead of a generic failure</string>
-    <string name="release_highlight_point_4" formatted="false">100% backwards compatible with all your old backups</string>
-    <string name="release_change_title_2">Various Fixes and Improvements</string>
-    <string name="release_change_summary_2">Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background.</string>
+    <string name="release_highlight_title">A Fresh New Look</string>
+    <string name="release_highlight_summary">Photok got a complete visual refresh, matching Photok for iOS.</string>
+    <string name="release_highlight_point_1">A brand new app icon</string>
+    <string name="release_highlight_point_2">An interactive photo mosaic</string>
+    <string name="release_highlight_point_3">All-new welcome and unlock screens</string>
+    <string name="release_highlight_point_4">Photos and videos zoom smoothly from the gallery into the viewer</string>
+    <string name="release_change_title_1">Tidier Settings</string>
+    <string name="release_change_summary_1">A new structure with General, Advanced and Support sections and a new Acknowledgements page.</string>
+    <string name="release_change_title_2">See Where a Backup Came From</string>
+    <string name="release_change_summary_2">See which platform a backup was created on before restoring it.</string>
+    <string name="release_change_title_3">Bug Fixes and Improvements</string>
+    <string name="release_change_summary_3">Lots of small fixes and polish across the app.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welcome to</string>
@@ -408,7 +425,7 @@
     <string name="telemetry_learn_more">Learn more</string>
     <string name="telemetry_choice_no">No thanks</string>
     <string name="telemetry_choice_yes">Share anonymous usage data</string>
-    <string name="telemetry_toggle">Allow collection of usage data</string>
+    <string name="telemetry_toggle">Share anonymous usage data</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_get_started">Get started</string>

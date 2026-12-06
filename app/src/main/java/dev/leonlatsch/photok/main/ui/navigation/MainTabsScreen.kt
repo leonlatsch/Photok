@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.main.ui.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,10 +56,13 @@ import dev.leonlatsch.photok.gallery.ui.compose.GalleryScreen
 import dev.leonlatsch.photok.imageviewer.ui.compose.ImageViewerScreen
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.pro.navigation.proEntries
-import dev.leonlatsch.photok.settings.ui.AboutScreen
+import dev.leonlatsch.photok.settings.ui.acknowledgements.AcknowledgementsScreen
 import dev.leonlatsch.photok.settings.ui.compose.SettingsScreen
-import dev.leonlatsch.photok.settings.ui.credits.CreditsScreen
+import dev.leonlatsch.photok.settings.ui.hideapp.HideAppScreen
+import dev.leonlatsch.photok.settings.ui.imprint.ImprintScreen
 import dev.leonlatsch.photok.settings.ui.thirdparty.OssLicensesScreen
+import dev.leonlatsch.photok.ui.animation.fadeInOver
+import dev.leonlatsch.photok.ui.animation.fadeOutReveal
 import dev.leonlatsch.photok.ui.animation.slideBackward
 import dev.leonlatsch.photok.ui.animation.slideForward
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -68,6 +72,10 @@ private val RoutesWithMenu = listOfNotNull(
     AppRoute.Albums,
     AppRoute.Settings,
     AppRoute.DevSettings.takeIf { BuildConfig.DEBUG },
+
+    AppRoute.HideApp,
+    AppRoute.Acknowledgements,
+    AppRoute.Imprint,
 )
 
 @Composable
@@ -137,14 +145,18 @@ fun MainTabsScreen(homeTab: MainTab) {
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             key(selectedTab) {
-                NavDisplay(
-                    entries = selectedEntries,
-                    onBack = tabNavigator::goBack,
-                    modifier = Modifier.fillMaxSize(),
-                    transitionSpec = { slideForward() },
-                    popTransitionSpec = { slideBackward() },
-                    predictivePopTransitionSpec = { slideBackward() },
-                )
+                SharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+                    CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+                        NavDisplay(
+                            entries = selectedEntries,
+                            onBack = tabNavigator::goBack,
+                            modifier = Modifier.fillMaxSize(),
+                            transitionSpec = { slideForward() },
+                            popTransitionSpec = { slideBackward() },
+                            predictivePopTransitionSpec = { slideBackward() },
+                        )
+                    }
+                }
             }
 
             if (currentRoute in RoutesWithMenu || currentRoute is AppRoute.AlbumDetail) {
@@ -196,7 +208,11 @@ private val tabEntryProvider = entryProvider<NavKey> {
     entry<AppRoute.AlbumDetail> { route ->
         AlbumDetailScreen(albumUuid = route.albumUuid)
     }
-    entry<AppRoute.ImageViewer> { route ->
+    entry<AppRoute.ImageViewer>(
+        metadata = NavDisplay.transitionSpec { fadeInOver() } +
+            NavDisplay.popTransitionSpec { fadeOutReveal() } +
+            NavDisplay.predictivePopTransitionSpec { fadeOutReveal() },
+    ) { route ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -211,11 +227,14 @@ private val tabEntryProvider = entryProvider<NavKey> {
     entry<AppRoute.Settings> {
         SettingsScreen()
     }
-    entry<AppRoute.About> {
-        AboutScreen()
+    entry<AppRoute.Acknowledgements> {
+        AcknowledgementsScreen()
     }
-    entry<AppRoute.Credits> {
-        CreditsScreen()
+    entry<AppRoute.Imprint> {
+        ImprintScreen()
+    }
+    entry<AppRoute.HideApp> {
+        HideAppScreen()
     }
     entry<AppRoute.OssLicenses> {
         OssLicensesScreen()
