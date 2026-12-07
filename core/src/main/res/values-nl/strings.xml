@@ -350,8 +350,8 @@
     <string name="release_change_summary_1">Een nieuwe structuur met de secties Algemeen, Geavanceerd en Ondersteuning en een nieuwe pagina Dankbetuigingen.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Zie waar een back-up vandaan komt</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Zie op welk platform een back-up is gemaakt voordat je hem herstelt.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Bugfixes en verbeteringen</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Veel kleine oplossingen en verfijningen in de hele app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Slepen om te selecteren</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Houd een foto ingedrukt en schuif met je vinger om er veel tegelijk te selecteren.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welkom bij</string> <!-- TODO: machine translated | EN: Welcome to -->

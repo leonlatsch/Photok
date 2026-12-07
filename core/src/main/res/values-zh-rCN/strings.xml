@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">全新结构，包含通用、高级和支持三个部分，以及新的致谢页面。</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">查看备份的来源</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">恢复前即可查看备份是在哪个平台上创建的。</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">错误修复与改进</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">整个应用中的许多小修复和打磨。</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">滑动多选</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">长按一张照片并滑动手指，即可一次选择多张。</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">欢迎来到</string>

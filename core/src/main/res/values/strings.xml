@@ -354,8 +354,8 @@
     <string name="release_change_summary_1">A new structure with General, Advanced and Support sections and a new Acknowledgements page.</string>
     <string name="release_change_title_2">See Where a Backup Came From</string>
     <string name="release_change_summary_2">See which platform a backup was created on before restoring it.</string>
-    <string name="release_change_title_3">Bug Fixes and Improvements</string>
-    <string name="release_change_summary_3">Lots of small fixes and polish across the app.</string>
+    <string name="release_change_title_3">Drag to Select</string>
+    <string name="release_change_summary_3">Long-press a photo and slide your finger to select many at once.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welcome to</string>

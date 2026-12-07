@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">عمومی، ایڈوانسڈ اور سپورٹ حصوں کے ساتھ نیا ڈھانچہ اور ایک نیا اعترافات صفحہ۔</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">دیکھیں بیک اپ کہاں سے آیا</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">بحال کرنے سے پہلے دیکھیں کہ بیک اپ کس پلیٹ فارم پر بنایا گیا تھا۔</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">خرابیوں کی اصلاح اور بہتریاں</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">پوری ایپ میں بہت سی چھوٹی اصلاحات اور نکھار۔</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">منتخب کرنے کے لیے گھسیٹیں</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">کسی تصویر کو دیر تک دبائیں اور انگلی سرکا کر ایک ساتھ کئی منتخب کریں۔</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">خوش آمدید</string>

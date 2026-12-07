@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">En ny struktur med avsnitten Allmänt, Avancerat och Support och en ny sida för Tack.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Se var en säkerhetskopia kommer ifrån</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Se på vilken plattform en säkerhetskopia skapades innan du återställer den.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Buggfixar och förbättringar</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Många små rättningar och finputs i hela appen.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Dra för att markera</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Tryck länge på ett foto och dra med fingret för att markera många på en gång.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Välkommen till</string>

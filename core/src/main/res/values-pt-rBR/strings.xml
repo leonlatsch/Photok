@@ -350,8 +350,8 @@
     <string name="release_change_summary_1">Uma nova estrutura com as seções Geral, Avançado e Suporte e uma nova página de Agradecimentos.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Veja de onde veio um backup</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Veja em qual plataforma um backup foi criado antes de restaurá-lo.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Correções e melhorias</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Muitas pequenas correções e refinamentos em todo o app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Arraste para selecionar</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Toque e segure uma foto e deslize o dedo para selecionar várias de uma vez.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Recovery Menu -->
     <string name="settings_advanced_delete_exported_title">Excluir arquivos exportados</string>

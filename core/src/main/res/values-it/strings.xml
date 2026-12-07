@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">Una nuova struttura con le sezioni Generali, Avanzato e Supporto e una nuova pagina Ringraziamenti.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Scopri da dove viene un backup</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Visualizza su quale piattaforma è stato creato un backup prima di ripristinarlo.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Correzioni e miglioramenti</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Tante piccole correzioni e rifiniture in tutta l\'app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Trascina per selezionare</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Tieni premuta una foto e fai scorrere il dito per selezionarne molte in una volta.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Benvenuto su</string>

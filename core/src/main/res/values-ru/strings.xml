@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">Новая структура с разделами «Основные», «Расширенные» и «Поддержка», а также новая страница «Благодарности».</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Откуда эта резервная копия</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Перед восстановлением видно, на какой платформе была создана резервная копия.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Исправления ошибок и улучшения</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Множество мелких исправлений и доработок по всему приложению.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Выбор перетаскиванием</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Нажмите и удерживайте фото, затем проведите пальцем, чтобы выбрать сразу несколько.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Добро пожаловать в</string> <!-- TODO: machine translated | EN: Welcome to -->

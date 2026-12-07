@@ -352,8 +352,8 @@
     <string name="release_change_summary_1">Struktur baru dengan bagian Umum, Lanjutan dan Dukungan, serta halaman Ucapan Terima Kasih yang baru.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Lihat Asal Cadangan</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Lihat di platform mana cadangan dibuat sebelum memulihkannya.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Perbaikan Bug dan Peningkatan</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Banyak perbaikan kecil dan penyempurnaan di seluruh aplikasi.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Geser untuk Memilih</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Tekan lama sebuah foto dan geser jari Anda untuk memilih banyak sekaligus.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Selamat datang di</string>

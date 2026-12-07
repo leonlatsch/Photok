@@ -111,6 +111,12 @@ enum class ReleaseChange(
     val kind: ChangeKind,
     val isPro: Boolean = false,
 ) {
+    Change3(
+        icon = R.drawable.ic_select_all,
+        title = R.string.release_change_title_3,
+        summary = R.string.release_change_summary_3,
+        kind = ChangeKind.New,
+    ),
     Change2(
         icon = R.drawable.ic_backup_restore,
         title = R.string.release_change_title_2,
@@ -122,12 +128,6 @@ enum class ReleaseChange(
         title = R.string.release_change_title_1,
         summary = R.string.release_change_summary_1,
         kind = ChangeKind.Improved,
-    ),
-    Change3(
-        icon = R.drawable.ic_check_circle_outline,
-        title = R.string.release_change_title_3,
-        summary = R.string.release_change_summary_3,
-        kind = ChangeKind.Fixed,
     ),
 }
 

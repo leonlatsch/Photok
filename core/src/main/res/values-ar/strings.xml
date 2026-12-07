@@ -351,8 +351,8 @@
     <string name="release_change_summary_1">هيكل جديد بأقسام عام ومتقدم ودعم، وصفحة شكر وتقدير جديدة.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">اعرف مصدر النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">اعرف المنصة التي أُنشئت عليها النسخة الاحتياطية قبل استعادتها.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">إصلاحات وتحسينات</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">العديد من الإصلاحات الصغيرة والتحسينات في أنحاء التطبيق.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">اسحب للتحديد</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">اضغط مطولاً على صورة واسحب إصبعك لتحديد عدة صور مرة واحدة.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">مرحباً بك في</string> <!-- TODO: machine translated | EN: Welcome to -->

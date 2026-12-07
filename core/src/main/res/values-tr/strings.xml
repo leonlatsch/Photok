@@ -351,8 +351,8 @@
     <string name="release_change_summary_1">Genel, Gelişmiş ve Destek bölümleriyle yeni bir yapı ve yeni bir Teşekkürler sayfası.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
     <string name="release_change_title_2">Yedeğin Nereden Geldiğini Gör</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
     <string name="release_change_summary_2">Geri yüklemeden önce bir yedeğin hangi platformda oluşturulduğunu gör.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Hata Düzeltmeleri ve İyileştirmeler</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Uygulamanın genelinde birçok küçük düzeltme ve iyileştirme.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_change_title_3">Seçmek için Sürükle</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Bir fotoğrafa uzun basın ve parmağınızı kaydırarak birçoğunu aynı anda seçin.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Hoşgeldiniz</string>

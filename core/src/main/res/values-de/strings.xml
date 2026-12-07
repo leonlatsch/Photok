@@ -353,8 +353,8 @@
     <string name="release_change_summary_1">Eine neue Struktur mit den Bereichen Allgemein, Erweitert und Support und neue Danksagungen.</string>
     <string name="release_change_title_2">Sieh, woher ein Backup stammt</string>
     <string name="release_change_summary_2">Sieh vor dem Wiederherstellen, auf welcher Plattform ein Backup erstellt wurde.</string>
-    <string name="release_change_title_3">Fehlerbehebungen und Verbesserungen</string>
-    <string name="release_change_summary_3">Viele kleine Korrekturen und Feinschliff in der ganzen App.</string>
+    <string name="release_change_title_3">Wischen zum Auswählen</string> <!-- TODO: machine translated | EN: Drag to Select -->
+    <string name="release_change_summary_3">Halte ein Foto gedrückt und wische mit dem Finger, um viele auf einmal auszuwählen.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Willkommen bei</string>
