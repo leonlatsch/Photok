@@ -126,7 +126,7 @@ class PhotoRepository @Inject constructor(
     suspend fun getAllUuids() = photoDao.getAllUuids()
 
     suspend fun rename(photo: Photo, baseName: String): PhotoRenameResult {
-        val base = baseName.trim().lowercase()
+        val base = PhotoNameValidator.sanitizeBaseName(baseName)
         if (!PhotoNameValidator.isValidBaseName(base)) {
             return PhotoRenameResult.InvalidName
         }

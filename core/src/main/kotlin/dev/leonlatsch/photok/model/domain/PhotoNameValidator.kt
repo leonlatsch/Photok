@@ -20,4 +20,6 @@ object PhotoNameValidator {
     private val VALID = Regex("^[a-z0-9-_]{1,19}$")
 
     fun isValidBaseName(base: String): Boolean = VALID.matches(base)
+
+    fun sanitizeBaseName(base: String): String = base.trim().lowercase()
 }
