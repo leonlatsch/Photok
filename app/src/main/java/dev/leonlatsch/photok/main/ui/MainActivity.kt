@@ -130,6 +130,12 @@ class MainActivity : AppCompatActivity() {
         dispatchIntent()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        dispatchIntent()
+    }
+
     private fun dispatchIntent() {
         when (intent.action) {
             Intent.ACTION_SEND -> intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)?.let { uri ->
