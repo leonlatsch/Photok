@@ -1,0 +1,1 @@
+- Corrigido um problema com o bloqueio de pânico
