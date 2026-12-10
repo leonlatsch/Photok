@@ -27,6 +27,7 @@ import dev.leonlatsch.photok.encryption.domain.models.VaultProtection
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionParams
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.io.IO
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
@@ -37,6 +38,8 @@ import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -44,6 +47,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.OutputStream
 import java.util.zip.ZipOutputStream
 
 /**
@@ -78,9 +83,10 @@ class BackupViewModelTest {
 
         every { mockIO.zip.openZipOutput(backupUri) } returns
             ZipOutputStream(ByteArrayOutputStream())
+        every { mockIO.zip.hasEndOfCentralDirectory(backupUri) } returns true
 
-        coEvery { mockStrategy.createMetaFileInBackup(any()) } returns Result.success(Unit)
-        coEvery { mockStrategy.writePhotoToBackup(any(), any()) } returns Result.success(Unit)
+        coEvery { mockStrategy.createMetaFileInBackup(any()) } returns ZipEntryResult.Written
+        coEvery { mockStrategy.writePhotoToBackup(any(), any()) } returns ZipEntryResult.Written
 
         viewModel = BackupViewModel(
             app = RuntimeEnvironment.getApplication(),
@@ -111,12 +117,14 @@ class BackupViewModelTest {
         runBackup()
 
         coVerify(exactly = 0) { mockIO.deleteFile(any()) }
+        assertEquals(ProcessState.FINISHED, viewModel.processState)
+        assertFalse(viewModel.failuresOccurred)
     }
 
     @Test
-    fun `keeps the backup when a single photo fails`() = runTest {
+    fun `keeps the backup when a single photo can not be read`() = runTest {
         coEvery { mockStrategy.writePhotoToBackup(photos[1], any()) } returns
-            Result.failure(IllegalStateException("Input stream missing for photo"))
+            ZipEntryResult.InputFailed(IOException("Input stream missing for photo"))
 
         runBackup()
 
@@ -125,9 +133,42 @@ class BackupViewModelTest {
     }
 
     @Test
+    fun `stops and deletes the backup when writing to the archive fails`() = runTest {
+        coEvery { mockStrategy.writePhotoToBackup(photos[0], any()) } returns
+            ZipEntryResult.OutputFailed(IOException("No space left on device"))
+
+        runBackup()
+
+        coVerify(exactly = 0) { mockStrategy.writePhotoToBackup(photos[1], any()) }
+        coVerify { mockIO.deleteFile(backupUri) }
+        assertEquals(ProcessState.ABORTED, viewModel.processState)
+    }
+
+    @Test
+    fun `deletes the backup when closing the archive fails`() = runTest {
+        every { mockIO.zip.openZipOutput(backupUri) } returns ZipOutputStream(FullDiskOutputStream())
+
+        runBackup()
+
+        coVerify { mockIO.deleteFile(backupUri) }
+        assertEquals(ProcessState.ABORTED, viewModel.processState)
+        assertTrue(viewModel.failuresOccurred)
+    }
+
+    @Test
+    fun `deletes the backup when it has no central directory after closing`() = runTest {
+        every { mockIO.zip.hasEndOfCentralDirectory(backupUri) } returns false
+
+        runBackup()
+
+        coVerify { mockIO.deleteFile(backupUri) }
+        assertEquals(ProcessState.ABORTED, viewModel.processState)
+    }
+
+    @Test
     fun `deletes the backup when the meta file fails`() = runTest {
         coEvery { mockStrategy.createMetaFileInBackup(any()) } returns
-            Result.failure(IllegalStateException("Could not write meta file"))
+            ZipEntryResult.OutputFailed(IOException("Could not write meta file"))
 
         runBackup()
 
@@ -190,6 +231,10 @@ class BackupViewModelTest {
         }
 
         viewModel.postProcess()
+    }
+
+    private class FullDiskOutputStream : OutputStream() {
+        override fun write(b: Int) = throw IOException("No space left on device")
     }
 
     private fun photo(fileName: String) = Photo(

@@ -31,6 +31,7 @@ import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.io.IO
 import dev.leonlatsch.photok.io.VaultFileStorage
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.PhotokDatabase
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
@@ -287,9 +288,9 @@ class BackupRoundTripTest {
         val out = ByteArrayOutputStream()
 
         ZipOutputStream(out).use { zip ->
-            backupStrategy.createMetaFileInBackup(zip).getOrThrow()
+            assertEquals(ZipEntryResult.Written, backupStrategy.createMetaFileInBackup(zip))
             for (photo in photos) {
-                backupStrategy.writePhotoToBackup(photo, zip).getOrThrow()
+                assertEquals(ZipEntryResult.Written, backupStrategy.writePhotoToBackup(photo, zip))
             }
         }
 
