@@ -25,7 +25,7 @@ sealed interface SetupUiEvent {
 }
 
 sealed interface SetupNavigationEvent {
-    data object SetupBiometricUnlock : SetupNavigationEvent
-    data object SetupRecoveryPhrase : SetupNavigationEvent
+    data class SetupBiometricUnlock(val passwordStrengthScore: Int?) : SetupNavigationEvent
+    data class SetupRecoveryPhrase(val passwordStrengthScore: Int?) : SetupNavigationEvent
     data object ShowError : SetupNavigationEvent
 }

@@ -27,6 +27,7 @@ import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.pro.navigation.ProRoute
+import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedTo
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.telemetry.domain.Signal
 import dev.leonlatsch.photok.telemetry.domain.TelemetryService
@@ -77,6 +78,12 @@ class OnboardingViewModel @Inject constructor(
     val preferencesValues = config.valuesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), config.values)
 
+    private val resumed = config.systemOnboardingStep != null
+    private var passwordStrengthScore: Int? = null
+    private var biometricEnabledVia: BiometricEnableSource? = null
+    private var recoveryPhrase: OnboardingUiEvent.RecoveryPhraseConfirmed? = null
+    private var importClicked = false
+
     private val navigationEventsChannel = Channel<OnboardingNavigationEvent>(Channel.UNLIMITED)
     val navigationEvents = navigationEventsChannel.receiveAsFlow()
 
@@ -86,22 +93,30 @@ class OnboardingViewModel @Inject constructor(
                 config.systemOnboardingStep = event.route.stepKey()
             }
 
-            OnboardingUiEvent.GetStartedClicked -> {
-                telemetryService.signal(Signal.OnboardingWelcomeGetStartedClicked)
+            is OnboardingUiEvent.PasswordSet -> {
+                passwordStrengthScore = event.strengthScore
             }
 
             OnboardingUiEvent.BiometricEnableButtonClicked -> {
-                telemetryService.signal(Signal.OnboardingBiometricEnableClicked, mapOf("source" to "button"))
+                biometricEnabledVia = BiometricEnableSource.Button
             }
 
             OnboardingUiEvent.BiometricGlyphClicked -> {
-                telemetryService.signal(Signal.OnboardingBiometricEnableClicked, mapOf("source" to "glyph"))
+                biometricEnabledVia = BiometricEnableSource.Glyph
+            }
+
+            is OnboardingUiEvent.RecoveryPhraseConfirmed -> {
+                recoveryPhrase = event
+            }
+
+            OnboardingUiEvent.ImportClicked -> {
+                importClicked = true
             }
 
             is OnboardingUiEvent.SetupTestVault -> setupTestVault()
 
             OnboardingUiEvent.Finish -> {
-                telemetryService.signal(Signal.OnboardingFinished)
+                telemetryService.signal(Signal.OnboardingFinished, finishedParams())
                 finish()
             }
         }
@@ -124,9 +139,34 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
+    private fun finishedParams(): Map<String, String> = mapOf(
+        "resumed" to resumed.toString(),
+        "passwordStrengthScore" to (passwordStrengthScore?.toString() ?: "unknown"),
+        "biometricEnabledVia" to when (biometricEnabledVia) {
+            BiometricEnableSource.Button -> "button"
+            BiometricEnableSource.Glyph -> "glyph"
+            null -> "none"
+        },
+        "recoveryPhraseSavedTo" to when (recoveryPhrase?.savedTo) {
+            is RecoveryPhraseSavedTo.Photos -> "photos"
+            is RecoveryPhraseSavedTo.File -> "file"
+            is RecoveryPhraseSavedTo.Shared -> "shared"
+            is RecoveryPhraseSavedTo.Clipboard -> "clipboard"
+            is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
+            null -> if (recoveryPhrase == null) "unknown" else "none"
+        },
+        "recoveryPhraseWordCount" to (recoveryPhrase?.wordCount?.words?.toString() ?: "unknown"),
+        "importClicked" to importClicked.toString(),
+    )
+
     private fun finish() {
         config.systemFirstStart = false
         config.systemOnboardingStep = null
         navigationEventsChannel.trySend(OnboardingNavigationEvent.Finished)
     }
+}
+
+private enum class BiometricEnableSource {
+    Button,
+    Glyph,
 }
