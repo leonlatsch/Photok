@@ -36,3 +36,18 @@ fun legacyInternalVideoPreviewFileName(uuid: String) =
 
 fun isMainFileName(fileName: String) =
     !fileName.endsWith(THUMBNAIL_SUFFIX) && !fileName.endsWith(VIDEO_PREVIEW_SUFFIX)
+
+val PhotoType.fileExtension: String
+    get() = when (this) {
+        PhotoType.PNG -> "png"
+        PhotoType.JPEG -> "jpg"
+        PhotoType.GIF -> "gif"
+        PhotoType.MP4 -> "mp4"
+        PhotoType.MPEG -> "mpeg"
+        PhotoType.WEBM -> "webm"
+        PhotoType.MOV -> "mov"
+        PhotoType.WEBP -> "webp"
+        PhotoType.MKV -> "mkv"
+        PhotoType.HEIC -> "heic"
+        PhotoType.UNDEFINED -> ""
+    }

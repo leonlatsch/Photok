@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">Mode pengulangan dinonaktifkan</string>
     <string name="view_photo_loop_video_enabled">Mode pengulangan diaktifkan</string>
     <string name="view_photo_video_playback_speed">Kecepatan pemutaran</string>
+    <string name="view_photo_rename_title">Ganti nama foto</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">Nama tidak valid. Gunakan hanya a-z, 0-9, - atau _ (maks 19 karakter)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">Foto dengan nama ini sudah ada</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Pengaturan</string>

@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">Bucle desactivado</string>
     <string name="view_photo_loop_video_enabled">Bucle activado</string>
     <string name="view_photo_video_playback_speed">Velocidad de reproducción</string>
+    <string name="view_photo_rename_title">Renombrar foto</string> <!-- TODO: machine translated | EN: Rename photo -->
+    <string name="view_photo_rename_invalid">Nombre no válido. Usa solo a-z, 0-9, - o _ (máximo 19 caracteres)</string> <!-- TODO: machine translated | EN: Invalid name. Use a-z, 0-9, - or _ only (max 19 characters) -->
+    <string name="view_photo_rename_duplicate">Ya existe una foto con este nombre</string> <!-- TODO: machine translated | EN: A photo with this name already exists -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Ajustes</string>

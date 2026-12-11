@@ -119,6 +119,9 @@
     <string name="view_photo_loop_video_disabled">Looping disabled</string>
     <string name="view_photo_loop_video_enabled">Looping enabled</string>
     <string name="view_photo_video_playback_speed">Playback speed</string>
+    <string name="view_photo_rename_title">Rename photo</string>
+    <string name="view_photo_rename_invalid">Invalid name. Use a-z, 0-9, - or _ only (max 19 characters)</string>
+    <string name="view_photo_rename_duplicate">A photo with this name already exists</string>
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Settings</string>

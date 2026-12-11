@@ -26,6 +26,8 @@ import dev.leonlatsch.photok.model.database.dao.AlbumDao
 import dev.leonlatsch.photok.model.database.dao.PhotoDao
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
+import dev.leonlatsch.photok.model.database.entity.fileExtension
+import dev.leonlatsch.photok.model.domain.PhotoNameValidator
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.model.io.ThumbnailFiles
 import dev.leonlatsch.photok.other.extensions.empty
@@ -43,10 +45,17 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.security.SecureRandom
 import java.util.UUID
 import javax.inject.Inject
 import kotlin.coroutines.resume
 
+
+sealed interface PhotoRenameResult {
+    data object Success : PhotoRenameResult
+    data object InvalidName : PhotoRenameResult
+    data object DuplicateName : PhotoRenameResult
+}
 
 /**
  * Repository for [Photo].
@@ -115,6 +124,42 @@ class PhotoRepository @Inject constructor(
     fun observeCount() = photoDao.observeCount()
 
     suspend fun getAllUuids() = photoDao.getAllUuids()
+
+    suspend fun rename(photo: Photo, baseName: String): PhotoRenameResult {
+        val base = PhotoNameValidator.sanitizeBaseName(baseName)
+        if (!PhotoNameValidator.isValidBaseName(base)) {
+            return PhotoRenameResult.InvalidName
+        }
+
+        val extension = photo.type.fileExtension
+        val newFileName = (if (extension.isEmpty()) base else "$base.$extension")
+            .take(Photo.MAX_FILENAME_LENGTH)
+
+        if (photoDao.countByFileNameIgnoreCase(newFileName, photo.uuid) > 0) {
+            return PhotoRenameResult.DuplicateName
+        }
+
+        photoDao.updateFileName(photo.uuid, newFileName)
+        return PhotoRenameResult.Success
+    }
+
+    suspend fun suggestUniqueBaseName(): String {
+        while (true) {
+            val candidate = randomBaseName()
+            if (photoDao.countByFileNameIgnoreCase(candidate, "") == 0) return candidate
+        }
+    }
+
+    private fun randomBaseName(): String {
+        val alphabet = RENAME_ALPHABET
+        val random = SecureRandom()
+
+        return buildString(RENAME_LENGTH) {
+            repeat(RENAME_LENGTH) {
+                append(alphabet[random.nextInt(alphabet.length)])
+            }
+        }
+    }
 
     // endregion
 
@@ -342,3 +387,6 @@ class PhotoRepository @Inject constructor(
 }
 
 private fun Photo.withCappedFileName() = copy(fileName = fileName.take(Photo.MAX_FILENAME_LENGTH))
+
+private const val RENAME_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789-_"
+private const val RENAME_LENGTH = 8

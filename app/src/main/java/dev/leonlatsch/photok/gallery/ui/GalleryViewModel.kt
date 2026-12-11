@@ -16,19 +16,17 @@
 
 package dev.leonlatsch.photok.gallery.ui
 
-import android.content.res.Resources
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.leonlatsch.photok.R
-import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.gallery.components.ImportChoice
 import dev.leonlatsch.photok.gallery.components.PhotoTile
-import dev.leonlatsch.photok.gallery.ui.importing.SharedUrisStore
 import dev.leonlatsch.photok.gallery.ui.navigation.GalleryNavigationEvent
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction
+import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.model.repositories.ImportSource
+import dev.leonlatsch.photok.model.repositories.PhotoRenameResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
@@ -46,7 +44,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class GalleryViewModel @Inject constructor(
-    photoRepository: PhotoRepository,
+    private val photoRepository: PhotoRepository,
     private val galleryUiStateFactory: GalleryUiStateFactory,
     private val sortRepository: SortRepository,
 ) : ViewModel() {
@@ -71,12 +69,19 @@ class GalleryViewModel @Inject constructor(
     private val eventsChannel = Channel<GalleryNavigationEvent>(Channel.UNLIMITED)
     val eventsFlow = eventsChannel.receiveAsFlow()
 
+    private val renameErrors = Channel<ImageViewerRenameError>(Channel.BUFFERED)
+    val renameErrorEvents = renameErrors.receiveAsFlow()
+
+    private val renameSuccesses = Channel<Unit>(Channel.BUFFERED)
+    val renameSuccessEvents = renameSuccesses.receiveAsFlow()
+
     private val photoActionsChannel = Channel<PhotoAction>(Channel.UNLIMITED)
     val photoActions = photoActionsChannel.receiveAsFlow()
 
     fun handleUiEvent(event: GalleryUiEvent) {
         when (event) {
             is GalleryUiEvent.OpenPhoto -> navigateToPhoto(event.item)
+            is GalleryUiEvent.OnRename -> onRenameSelectedItem(event.photo, event.newName)
             is GalleryUiEvent.OnDelete -> onDeleteSelectedItems(event.items)
             is GalleryUiEvent.OnExport -> onExportSelectedItems(event.items, event.target)
             is GalleryUiEvent.OnAddToAlbum -> showAlbumSelectionDialog.value = true
@@ -108,6 +113,18 @@ class GalleryViewModel @Inject constructor(
                 target,
             )
         )
+    }
+
+    private fun onRenameSelectedItem(photoId: String, newName: String) {
+        val photo = photosFlow.value.firstOrNull { it.uuid == photoId } ?: return
+        viewModelScope.launch {
+            val result = photoRepository.rename(photo, newName)
+            when (result) {
+                PhotoRenameResult.InvalidName -> renameErrors.send(ImageViewerRenameError.InvalidName)
+                PhotoRenameResult.DuplicateName -> renameErrors.send(ImageViewerRenameError.DuplicateName)
+                PhotoRenameResult.Success -> renameSuccesses.send(Unit)
+            }
+        }
     }
 
     private fun onDeleteSelectedItems(selectedItems: List<String>) {

@@ -191,6 +191,8 @@ private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
         AlbumDetailContent(
             uiState = uiState,
             handleUiEvent = { viewModel.handleUiEvent(it) },
+            renameErrors = viewModel.renameErrorEvents,
+            renameSuccesses = viewModel.renameSuccessEvents,
             multiSelectionState = multiSelectionState,
             modifier = Modifier
                 .padding(top = contentPadding.calculateTopPadding())
