@@ -38,6 +38,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,11 +104,19 @@ fun CardStackEmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .widthIn(max = 420.dp)
-            .padding(Dimens.spacingXxLarge),
+            .padding(horizontal = Dimens.spacingXxLarge),
     ) {
-        CardStack(style = style)
-
-        Spacer(modifier = Modifier.height(Dimens.spacingXLarge + Dimens.spacingSmall))
+        BoxWithConstraints(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.weight(1f, fill = false),
+        ) {
+            if (maxHeight >= CARD_STACK_HEIGHT + CARD_STACK_SPACING) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    CardStack(style = style)
+                    Spacer(modifier = Modifier.height(CARD_STACK_SPACING))
+                }
+            }
+        }
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -156,6 +165,9 @@ private val FAN_OFFSETS = listOf(
     DpOffset(46.dp, 8.dp),
     DpOffset(0.dp, 0.dp),
 )
+private val CARD_STACK_WIDTH = 200.dp
+private val CARD_STACK_HEIGHT = 150.dp
+private val CARD_STACK_SPACING = Dimens.spacingXLarge + Dimens.spacingSmall
 private val THROW_DISTANCE = 70.dp
 private val FLOAT_DISTANCE = 6.dp
 
@@ -226,7 +238,7 @@ private fun CardStack(style: CardStackStyle) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(width = 200.dp, height = 150.dp)
+            .size(width = CARD_STACK_WIDTH, height = CARD_STACK_HEIGHT)
             .graphicsLayer {
                 translationY = -FLOAT_DISTANCE.toPx() * floatProgress
             }
