@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+~   Copyright 2020–2026 Leon Latsch
+~
+~   Licensed under the Apache License, Version 2.0 (the "License");
+~   you may not use this file except in compliance with the License.
+~   You may obtain a copy of the License at
+~
+~        http://www.apache.org/licenses/LICENSE-2.0
+~
+~   Unless required by applicable law or agreed to in writing, software
+~   distributed under the License is distributed on an "AS IS" BASIS,
+~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+~   See the License for the specific language governing permissions and
+~   limitations under the License.
+-->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">حق نشر \u00A9 2020–2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">گذرواژه</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_export">خروجی گرفتن</string>
+    <string name="common_error">خطایی رخ داد. لطفاً دوباره تلاش کنید.</string>
+    <string name="common_yes">بله</string>
+    <string name="common_no">خیر</string>
+    <string name="common_ok">باشه</string>
+    <string name="common_are_you_sure">مطمئنید؟</string>
+    <string name="common_more">بیشتر</string>
+    <string name="common_cancel">لغو</string>
+    <string name="common_canceling">در حال لغو…</string>
+    <string name="common_create">ایجاد</string>
+    <string name="common_empty">خالی</string>
+    <string name="common_rename">تغییر نام</string>
+    <string name="common_try_again">دوباره تلاش کنید</string>
+    <string name="common_continue">ادامه</string>
+    <string name="common_hold_to_confirm">برای تأیید نگه دارید</string>
+    <string name="common_back">بازگشت</string>
+    <string name="common_done">انجام شد</string>
+    <string name="common_press_back_again_to_exit">برای خروج دوباره دکمهٔ بازگشت را بزنید</string>
+
+    <!-- IMPORT -->
+    <string name="import_importing">در حال وارد کردن فایل(ها)</string>
+    <string name="import_sharted_question">آیا می‌خواهید %1$d فایل را وارد کنید؟</string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">گذرواژهٔ خود را وارد کنید</string>
+    <string name="setup_confirm_password">گذرواژهٔ خود را تأیید کنید</string>
+    <string name="setup_password_match_warning">\u26A0 گذرواژه‌ها یکسان نیستند</string>
+    <string name="setup_password_strength_very_weak">بسیار ضعیف</string>
+    <string name="setup_password_strength_weak">ضعیف</string>
+    <string name="setup_password_strength_moderate">متوسط</string>
+    <string name="setup_password_strength_strong">قوی</string>
+    <string name="setup_password_strength_very_strong">بسیار قوی</string>
+    <string name="setup_password_strength_crack_time">در %1$s شکسته می‌شود</string>
+    <string name="setup_password_strength_crack_time_universe">بیشتر از عمر جهان</string>
+    <string name="setup_password_crack_time_info_title">زمان شکستن چطور محاسبه می‌شود؟</string>
+    <string name="setup_password_crack_time_info_patterns_title">تحلیل الگو</string>
+    <string name="setup_password_crack_time_info_patterns_body">zxcvbn گذرواژه‌ها، کلمات، نام‌ها و الگوهای رایج را بررسی می‌کند و تعداد حدس‌های لازم را می‌شمارد.</string>
+    <string name="setup_password_crack_time_info_attack_title">به‌طراحی کُند</string>
+    <string name="setup_password_crack_time_info_attack_body">PBKDF2 هر حدس را کُند می‌کند. ما فرض می‌کنیم یک کارت گرافیک رده‌بالا حدود %1$s حدس در ثانیه انجام می‌دهد. استفاده از چند کارت سریع‌تر است.</string>
+    <string name="setup_password_crack_time_info_details_title">جزئیات فنی</string>
+    <string name="setup_password_crack_time_info_kdf">استخراج کلید</string>
+    <string name="setup_password_crack_time_info_iterations">تکرارها</string>
+    <string name="setup_password_crack_time_info_attack_speed">سرعت حمله</string>
+    <string name="setup_password_crack_time_info_attack_speed_value">%1$s حدس در ثانیه</string>
+    <string name="setup_password_crack_time_info_learn_more">بیشتر بدانید</string>
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">zxcvbn4j در GitHub</string>
+    <string name="setup_password_crack_time_info_link_zxcvbn">zxcvbn از Dropbox</string>
+    <string name="setup_password_crack_time_info_link_encryption">Photok چگونه فایل‌های شما را رمزنگاری می‌کند</string>
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">گاوصندوق خود را باز کنید</string>
+    <string name="unlock_enter_password">گذرواژه را وارد کنید</string>
+    <string name="unlock_button">باز کردن</string>
+    <string name="unlock_wrong_password">گذرواژه اشتباه است</string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">هیچ فایلی در گاوصندوق شما نیست</string>
+    <string name="gallery_all_photos_label">همهٔ فایل‌ها</string>
+    <string name="gallery_albums_label">آلبوم‌ها</string>
+    <string name="gallery_albums_placeholder">اولین آلبوم خود را بسازید</string>
+    <string name="gallery_albums_create_title">ایجاد آلبوم</string>
+    <string name="gallery_albums_rename_title">تغییر نام آلبوم</string>
+    <string name="gallery_albums_create_placeholder">تکلیف ;)</string>
+    <string name="gallery_albums_select_title">یک آلبوم انتخاب کنید</string>
+    <string name="gallery_albums_deleted">آلبوم حذف شد</string>
+    <string name="gallery_albums_photos_added">%1$d مورد اضافه شد</string>
+    <string name="gallery_albums_show_as_grid">نمایش آلبوم‌ها به‌صورت شبکه‌ای</string>
+    <string name="gallery_albums_show_as_list">نمایش آلبوم‌ها به‌صورت فهرستی</string>
+    <string name="gallery_albums_empty_album">آلبوم خالی</string>
+    <string name="magic_fab_new_album_label">آلبوم جدید</string>
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">وارد کردن</string>
+    <string name="import_menu_new_files_title">وارد کردن فایل‌های جدید</string>
+    <string name="import_menu_new_files_description">عکس‌ها و ویدیوها را از گالری خود وارد کنید.</string>
+    <string name="import_menu_restore_title">بازیابی از پشتیبان</string>
+    <string name="import_menu_restore_description">یک پشتیبان Photok را بازیابی کنید. فایل‌ها به فایل‌های فعلی شما اضافه می‌شوند.</string>
+    <string name="import_menu_delete_warning">فایل‌های واردشده حذف خواهند شد</string>
+    <string name="import_menu_album_tooltip">پس از وارد کردن، فایل‌ها به \"%s\" اضافه می‌شوند</string>
+
+    <!-- PROCESS -->
+    <string name="process_close">بستن</string>
+    <string name="process_abort">لغو</string>
+    <string name="process_finished">تمام شد</string>
+    <string name="process_initialize">در حال آماده‌سازی…</string>
+    <string name="process_aborted">لغو شد</string>
+    <string name="process_failures_occurred">\u26A0 برخی موارد پردازش نشدند</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">جزئیات</string>
+    <string name="view_photo_detail_file_name_label">نام فایل</string>
+    <string name="view_photo_detail_import_at_label">زمان وارد کردن</string>
+    <string name="view_photo_detail_file_type_label">نوع فایل</string>
+    <string name="view_photo_detail_size_label">حجم فایل</string>
+    <string name="view_photo_detail_last_modified">آخرین تغییر</string>
+    <string name="view_photo_loop_video_disabled">تکرار غیرفعال</string>
+    <string name="view_photo_loop_video_enabled">تکرار فعال</string>
+    <string name="view_photo_video_playback_speed">سرعت پخش</string>
+
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">تنظیمات</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">انتخاب همه</string>
+    <string name="menu_ms_info">%1$d مورد انتخاب شده</string>
+    <string name="menu_ms_add_to_album">افزودن به آلبوم</string>
+    <string name="menu_ms_remove_from_album">حذف از آلبوم</string>
+    <string name="menu_ms_pin">سنجاق به بالا</string>
+    <string name="menu_ms_unpin">برداشتن سنجاق</string>
+    <string name="viewer_pin_confirmation">به بالا سنجاق شد</string>
+    <string name="viewer_unpin_confirmation">از سنجاق‌شده‌ها حذف شد</string>
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">آیا مطمئنید که می‌خواهید %1$d فایل را <b>حذف</b> کنید؟</string>
+    <string name="delete_are_you_sure_this">آیا مطمئنید که می‌خواهید این فایل را <b>حذف</b> کنید؟</string>
+    <string name="delete_deleting">در حال حذف فایل(ها)…</string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">آیا مطمئنید که می‌خواهید %1$d فایل را <b>خروجی</b> بگیرید و به گالری خود برگردانید؟</string>
+    <string name="export_and_delete_are_you_sure">آیا مطمئنید که می‌خواهید %1$d فایل را <b>خروجی</b> بگیرید، به گالری خود برگردانید و آن‌ها را حذف کنید؟</string>
+    <string name="export_are_you_sure_this">آیا مطمئنید که می‌خواهید این فایل را <b>خروجی</b> بگیرید و به گالری خود برگردانید؟</string>
+    <string name="export_and_delete_are_you_sure_this">آیا مطمئنید که می‌خواهید این فایل را <b>خروجی</b> بگیرید، به گالری خود برگردانید و حذف کنید؟</string>
+    <string name="export_exporting">در حال خروجی گرفتن فایل(ها)…</string>
+
+    <!-- ABOUT -->
+    <string name="about_version">نسخه</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_privacy_policy">سیاست حریم خصوصی</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+    <string name="about_website">وب‌سایت</string>
+    <string name="about_acknowledgements">تقدیرها</string>
+    <string name="about_acknowledgements_summary">تصاویر، کتابخانه‌ها و فونت‌ها</string>
+    <string name="about_acknowledgements_libraries">کتابخانه‌ها</string>
+    <string name="about_acknowledgements_fonts_and_assets">فونت‌ها و دارایی‌ها</string>
+    <string name="about_acknowledgements_ai_generated">آیکون تلفن و تصاویر نمونه‌ای که در آموزش اولیه و صفحهٔ باز کردن نمایش داده می‌شوند، با هوش مصنوعی تولید شده‌اند.</string>
+    <string name="about_developer">توسعه‌دهنده</string>
+    <string name="about_made_with_love">با ❤️ در هامبورگ ساخته شده</string>
+
+    <!-- SETTINGS -->
+    <string name="settings_title">تنظیمات</string>
+
+    <string name="settings_category_general">عمومی</string>
+    <string name="settings_app_design_title">ظاهر</string>
+    <string name="settings_app_design_system_default">پیش‌فرض سیستم</string>
+    <string name="settings_app_design_system_light">روشن</string>
+    <string name="settings_app_design_system_dark">تیره</string>
+    <string name="settings_gallery_start_page_title">صفحهٔ شروع</string>
+    <string name="settings_app_language_title">زبان</string>
+    <string name="settings_app_language_summary">زبان برنامه را تغییر دهید</string>
+
+    <string name="settings_category_security">امنیت</string>
+    <string name="settings_security_allow_screenshots_title">اجازهٔ اسکرین‌شات</string>
+    <string name="settings_security_allow_screenshots_summary">اجازهٔ گرفتن اسکرین‌شات.</string>
+    <string name="settings_security_change_password_summary">گذرواژهٔ خود را تغییر دهید</string>
+    <string name="settings_security_biometric_title">باز کردن با بیومتریک</string>
+    <string name="settings_security_biometric_summary">Photok را با احراز هویت بیومتریک باز کنید.</string>
+    <string name="settings_security_biometric_not_available">باز کردن با بیومتریک در دسترس نیست</string>
+    <string name="settings_security_recovery_phrase_title">عبارت بازیابی</string>
+    <string name="settings_security_recovery_phrase_summary">عبارت بازیابی خود را مدیریت کنید.</string>
+    <string name="settings_security_timeout_title">زمان قفل خودکار</string>
+    <string name="settings_security_timeout_immediately">فوری</string>
+    <string name="settings_security_timeout_one_minute">۱ دقیقه</string>
+    <string name="settings_security_timeout_two_minute">۲ دقیقه</string>
+    <string name="settings_security_timeout_five_minute">۵ دقیقه</string>
+    <string name="settings_security_timeout_ten_minute">۱۰ دقیقه</string>
+    <string name="settings_security_timeout_never">هرگز</string>
+    <string name="settings_security_launch_code_title">کد اجرای مخفی</string>
+    <string name="settings_security_launch_code_summary">کد مخفی برای اجرای Photok از شماره‌گیر تلفن.</string>
+    <string name="settings_security_launch_code_message">برای اجرای Photok، در شماره‌گیر تلفن *#*#[کد شما]#*#* را وارد کنید.</string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="settings_security_hide_app_title">مخفی کردن برنامه</string>
+    <string name="settings_security_hide_app_summary">آیکون برنامه را از کشوی برنامه‌ها مخفی کنید.</string>
+
+    <string name="settings_category_advanced">پیشرفته</string>
+    <string name="settings_category_advanced_summary">با احتیاط استفاده کنید</string>
+    <string name="settings_advanced_reset_title">بازنشانی گاوصندوق</string>
+    <string name="settings_advanced_reset_summary">پاک کردن داده‌ها و بازنشانی گذرواژه</string>
+    <string name="settings_advanced_reset_confirmation">آیا واقعاً می‌خواهید گاوصندوق خود را بازنشانی کنید؟ همهٔ داده‌ها از دست خواهند رفت!</string>
+    <string name="settings_advanced_backup_title">پشتیبان‌گیری</string>
+    <string name="settings_advanced_backup_summary">از گاوصندوق خود پشتیبان بگیرید</string>
+    <string name="settings_advanced_delete_imported_title">حذف فایل‌های واردشده</string>
+    <string name="settings_advanced_delete_imported_summary">حذف فایل‌ها پس از وارد کردن آن‌ها</string>
+    <string name="settings_advanced_delete_exported_title">حذف فایل‌های خروجی‌گرفته‌شده</string>
+    <string name="settings_advanced_delete_exported_summary">حذف فایل‌ها پس از خروجی گرفتن از آن‌ها</string>
+
+    <string name="settings_category_support">پشتیبانی</string>
+    <string name="settings_other_feedback_title">بازخورد</string>
+    <string name="settings_other_feedback_summary">با بازخورد خود به من ایمیل بزنید</string>
+    <string name="settings_other_feedback_mail_subject">بازخورد دربارهٔ Photok</string>
+    <string name="settings_other_feedback_mail_body">بازخوردی دربارهٔ Photok بنویسید :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+
+
+    <string name="settings_other_sourcecode_title">کد منبع</string>
+    <string name="settings_other_sourcecode_summary">در Photok مشارکت کنید</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_analytics_title">تحلیل‌ها</string>
+    <string name="settings_analytics_summary">آمار استفادهٔ ناشناس</string>
+    <string name="settings_other_about_title">درباره</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">مشارکت‌کنندگان</string>
+    <string name="credits_contributors_hint">برای دیدن همهٔ مشارکت‌کنندگان، Photok را در GitHub ببینید</string>
+
+    <!-- IMPRINT -->
+    <string name="imprint_title">اطلاعات ناشر</string>
+    <string name="imprint_section_provider">اطلاعات طبق بخش ۵ قانون خدمات دیجیتال آلمان (DDG)</string>
+    <string name="imprint_section_contact">تماس</string>
+    <string name="imprint_phone">تلفن</string>
+    <string name="imprint_email">ایمیل</string>
+    <string name="imprint_section_vat">شناسهٔ مالیات بر ارزش افزوده</string>
+    <string name="imprint_vat_footer">شمارهٔ شناسایی مالیات بر ارزش افزوده طبق بخش ۲۷ الف قانون مالیات بر ارزش افزودهٔ آلمان (UStG)</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">گذرواژهٔ خود را تغییر دهید</string>
+    <string name="change_password_old_password">گذرواژهٔ فعلی</string>
+    <string name="change_password_check">بررسی</string>
+    <string name="change_password_enter_new_password">گذرواژهٔ جدید خود را وارد کنید</string>
+    <string name="change_password_confirm_new_password">گذرواژهٔ جدید خود را تأیید کنید</string>
+    <string name="change_password_button">تغییر گذرواژه</string>
+    <string name="change_password_done">گذرواژه تغییر کرد</string>
+    <string name="change_password_recovery_phrase_used">از عبارت بازیابی استفاده شد — نیازی به بررسی گذرواژهٔ فعلی نیست</string>
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">مخفی کردن Photok</string>
+    <string name="hide_app_title_show">نمایش Photok</string>
+    <string name="hide_app_status_label">Photok در حال حاضر:</string>
+    <string name="hide_app_status_visible">قابل مشاهده</string>
+    <string name="hide_app_status_hidden">مخفی</string>
+    <string name="hide_app_app_name_stealth">تلفن</string>
+    <string name="hide_app_confirm_hide">آیا واقعاً می‌خواهید Photok را مخفی کنید؟</string>
+    <string name="hide_app_confirm_show">آیا می‌خواهید Photok را دوباره نمایش دهید؟</string>
+    <string name="hide_app_hint">پس از مخفی شدن، Photok فقط از طریق صفحه‌کلید شماره‌گیر تلفن و با کد اجرای مخفی شما قابل اجراست.</string>
+    <string name="hide_app_hint_current_code">کد اجرای فعلی:</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">در حال ایجاد پشتیبان…</string>
+    <string name="backup_confirm_password">برای ایجاد پشتیبان، گذرواژهٔ خود را تأیید کنید.</string>
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">بازیابی پشتیبان</string>
+    <string name="backup_restore_validating">در حال اعتبارسنجی…</string>
+    <string name="backup_restore_invalid">پشتیبان نامعتبر</string>
+
+    <string name="backup_restore_stats">آمار</string>
+    <string name="backup_restore_stats_photos">عکس‌ها</string>
+    <string name="backup_restore_stats_videos">ویدیوها</string>
+    <string name="backup_restore_stats_albums">آلبوم‌ها</string>
+    <string name="backup_restore_stats_size">حجم</string>
+
+    <string name="backup_restore_archive">آرشیو</string>
+    <string name="backup_restore_archive_created">ایجادشده</string>
+    <string name="backup_restore_archive_encryption">رمزنگاری</string>
+    <string name="backup_restore_archive_platform">پلتفرم</string>
+    <string name="backup_restore_archive_compatibility">سازگاری</string>
+    <string name="backup_restore_compatibility_up_to_date">به‌روز (V%1$d)</string>
+    <string name="backup_restore_compatibility_backwards">سازگار با نسخه‌های قدیمی‌تر (V%1$d)</string>
+
+    <string name="backup_restore_unlock_title">باز کردن پشتیبان</string>
+    <string name="backup_restore_unlock_button">باز کردن و بازیابی</string>
+    <string name="backup_restore_unlock_headline">گذرواژهٔ پشتیبان را وارد کنید</string>
+    <string name="backup_restore_unlock_explanation">پشتیبان رمزنگاری شده است و باید با همان گذرواژه‌ای که هنگام ایجاد آن استفاده شده، باز شود.</string>
+    <string name="backup_restore_unlock_password_notice">این گذرواژه فقط برای باز کردن پشتیبان استفاده می‌شود و هرگز در جایی ذخیره نمی‌شود.</string>
+
+    <string name="backup_restore_restoring_title">در حال بازیابی پشتیبان</string>
+    <string name="backup_restore_restoring_subtitle">در حال بازیابی…</string>
+    <string name="backup_restore_restoring_percent">%1$d%%</string>
+    <string name="backup_restore_restoring_bytes">%1$s از %2$s</string>
+    <string name="backup_restore_restoring_speed">%1$s/ثانیه</string>
+    <string name="backup_restore_restoring_files">%1$d / %2$d فایل</string>
+    <string name="backup_restore_restoring_estimating">در حال تخمین…</string>
+    <string name="backup_restore_restoring_time_left">%1$s باقی مانده</string>
+    <string name="backup_restore_restoring_keep_open">این ممکن است کمی طول بکشد. لطفاً برنامه را باز نگه دارید.</string>
+    <string name="backup_restore_cancel">لغو بازیابی</string>
+
+    <string name="backup_restore_indexing_title">در حال فهرست‌بندی…</string>
+    <string name="backup_restore_indexing_description">همهٔ فایل‌ها بازیابی شدند، در حال فهرست‌بندی عکس‌ها و آلبوم‌های شما.</string>
+
+    <string name="backup_restore_canceled_headline">بازیابی لغو شد</string>
+    <string name="backup_restore_canceled_description">چیزی از %1$s به گاوصندوق شما اضافه نشد. همهٔ فایل‌هایی که قبلاً بازیابی شده بودند دوباره حذف شدند.</string>
+
+    <string name="backup_restore_finished_headline">با موفقیت بازیابی شد</string>
+    <string name="backup_restore_finished_headline_one_issue">با ۱ مشکل بازیابی شد</string>
+    <string name="backup_restore_finished_headline_issues">با %1$d مشکل بازیابی شد</string>
+    <string name="backup_restore_finished_failed_items">موارد ناموفق</string>
+    <string name="backup_restore_finished_unknown_error">خطای ناشناخته</string>
+
+    <string name="backup_restore_error_cannot_open_title">پشتیبان باز نمی‌شود</string>
+    <string name="backup_restore_error_cannot_open_description">این فایل باز نشد. مطمئن شوید که یک پشتیبان Photok است و هنوز روی این دستگاه موجود است.</string>
+    <string name="backup_restore_error_no_files_title">هیچ عکسی در این پشتیبان نیست</string>
+    <string name="backup_restore_error_no_files_description">این آرشیو هیچ فایل Photok ندارد، بنابراین چیزی برای بازیابی وجود ندارد.</string>
+    <string name="backup_restore_error_no_metadata_title">پشتیبان ناقص است</string>
+    <string name="backup_restore_error_no_metadata_description">این پشتیبان فراداده ندارد، بنابراین Photok نمی‌تواند بگوید داخل آن چیست.</string>
+    <string name="backup_restore_error_unknown_title">پشتیبان خوانده نمی‌شود</string>
+    <string name="backup_restore_error_unknown_description">هنگام خواندن این پشتیبان مشکلی پیش آمد.</string>
+    <string name="backup_restore_duplicates">عکس‌هایی که از قبل در گاوصندوق شما هستند</string>
+    <string name="backup_restore_duplicates_skip">رد کردن آن‌ها</string>
+    <string name="backup_restore_duplicates_skip_description">نسخه‌ای را که از قبل در گاوصندوق شماست نگه دارید.</string>
+    <string name="backup_restore_duplicates_import_again">وارد کردن مجدد آن‌ها</string>
+    <string name="backup_restore_duplicates_import_again_description">نسخهٔ این پشتیبان را کنار نسخه‌ای که از قبل در گاوصندوق شماست اضافه کنید.</string>
+    <string name="backup_restore_not_enough_space">این پشتیبان به %1$s نیاز دارد اما فقط %2$s آزاد است. قبل از بازیابی کمی فضا آزاد کنید.</string>
+    <string name="backup_restore_error_incomplete_title">فایل پشتیبان ناقص است</string>
+    <string name="backup_restore_error_incomplete_description">این فایل ناقص است، به احتمال زیاد به دلیل قطع شدن دانلود یا کپی. دوباره آن را منتقل کنید.</string>
+    <string name="backup_restore_error_unsupported_version_title">پشتیبان خیلی جدید است</string>
+    <string name="backup_restore_error_unsupported_version_description">این پشتیبان با نسخهٔ جدیدتری از Photok (قالب %1$d) ساخته شده است. برای بازیابی، Photok را به‌روزرسانی کنید.</string>
+    <string name="backup_restore_finished_added_one">%1$d فایل در %2$s اضافه شد.</string>
+    <string name="backup_restore_finished_added">%1$d فایل در %2$s اضافه شد.</string>
+    <string name="backup_restore_finished_albums_one">%1$d آلبوم بازیابی شد.</string>
+    <string name="backup_restore_finished_albums">%1$d آلبوم بازیابی شد.</string>
+    <string name="backup_restore_finished_duplicates_one">%1$d مورد تکراری نادیده گرفته شد.</string>
+    <string name="backup_restore_finished_duplicates">%1$d مورد تکراری نادیده گرفته شد.</string>
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">تازه‌ها در</string>
+    <string name="news_view_changelog">مشاهدهٔ تغییرات</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">جدید</string>
+    <string name="news_change_kind_improved">بهبودیافته</string>
+    <string name="news_change_kind_fixed">رفع‌شده</string>
+    <string name="release_highlight_title">ظاهری تازه و نو</string>
+    <string name="release_highlight_summary">Photok ظاهری کاملاً تازه پیدا کرد، هماهنگ با Photok برای iOS.</string>
+    <string name="release_highlight_point_1">آیکون کاملاً جدید برنامه</string>
+    <string name="release_highlight_point_2">موزاییک تعاملی عکس‌ها</string>
+    <string name="release_highlight_point_3">صفحات خوش‌آمدگویی و باز کردن کاملاً جدید</string>
+    <string name="release_highlight_point_4">عکس‌ها و ویدیوها به‌نرمی از گالری به نمایشگر بزرگ‌نمایی می‌شوند</string>
+    <string name="release_change_title_1">تنظیمات مرتب‌تر</string>
+    <string name="release_change_summary_1">ساختار جدید با بخش‌های عمومی، پیشرفته و پشتیبانی و صفحهٔ جدید تقدیرها.</string>
+    <string name="release_change_title_2">ببینید پشتیبان از کجا آمده</string>
+    <string name="release_change_summary_2">قبل از بازیابی، ببینید پشتیبان روی کدام پلتفرم ساخته شده است.</string>
+    <string name="release_change_title_3">برای انتخاب بکشید</string>
+    <string name="release_change_summary_3">روی یک عکس انگشت خود را نگه دارید و بکشید تا چند مورد را یکجا انتخاب کنید.</string>
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">خوش آمدید به</string>
+    <string name="migration_initial_explaination">این نسخهٔ Photok روش رمزنگاری جدیدی را معرفی می‌کند. برای ورود به گالری، انجام یک مهاجرت لازم است.</string>
+    <string name="migration_initial_button">شروع کنید</string>
+
+    <string name="migration_initial_stage_backup_checklist">از داده‌های خود پشتیبان بگیرید</string>
+    <string name="migration_initial_stage_backup_explanation">قبل از ادامه، از داده‌های خود پشتیبان بگیرید</string>
+    <string name="migration_initial_stage_backup_button">ایجاد پشتیبان</string>
+
+    <string name="migration_initial_stage_permission_checklist">اعطای مجوز</string>
+    <string name="migration_initial_stage_permission_explanation">لطفاً برای اجرای مطمئن مهاجرت در پس‌زمینه، مجوزهای اعلان را اعطا کنید.</string>
+    <string name="migration_initial_stage_permission_button">اعطای مجوز</string>
+
+    <string name="migration_initial_stage_ready_explanation">همه چیز آماده است</string>
+    <string name="migration_initial_stage_ready_button">شروع مهاجرت</string>
+
+    <string name="migration_running_title">در حال مهاجرت گالری شما</string>
+    <string name="migration_running_progress">%d از %d فایل پردازش شد</string>
+    <string name="migration_running_advice">اگر این صفحه باز بماند، مهاجرت سریع‌تر انجام می‌شود.</string>
+
+    <string name="migration_done_title">مهاجرت گالری انجام شد</string>
+    <string name="migration_done_progress">همهٔ فایل‌ها مهاجرت کردند</string>
+
+    <string name="migration_error_title">خطا در مهاجرت گالری شما</string>
+    <string name="migration_error_button">ارسال گزارش خطا</string>
+
+    <string name="notification_channel_background_tasks">وظایف پس‌زمینه</string>
+
+
+    <!-- Biometric -->
+    <string name="biometric_unlock_title">باز کردن Photok</string>
+    <string name="biometric_unlock_subtitle">برای باز کردن، هویت خود را تأیید کنید</string>
+    <string name="biometric_unlock_cancel">استفاده از گذرواژهٔ Photok</string>
+
+    <string name="biometric_unlock_setup_title">فعال کردن باز کردن با بیومتریک</string>
+    <string name="biometric_unlock_setup_subtitle">برای فعال کردن باز کردن با بیومتریک، هویت خود را تأیید کنید</string>
+
+    <string name="biometric_unlock_error">باز کردن با بیومتریک ناموفق بود. از گذرواژهٔ Photok استفاده کنید.</string>
+    <string name="biometric_unlock_hint_button">باز کردن با بیومتریک</string>
+
+    <!-- Sorting -->
+    <string name="sorting_sort">مرتب‌سازی</string>
+
+    <string name="sorting_order_asc_label">صعودی</string>
+    <string name="sorting_order_desc_label">نزولی</string>
+
+    <string name="sorting_field_import_date_label">تاریخ وارد کردن</string>
+    <string name="sorting_field_filename_label">نام فایل</string>
+    <string name="sorting_field_size_label">حجم فایل</string>
+    <string name="sorting_field_added_to_album_label">افزوده‌شده به آلبوم</string>
+    <string name="sorting_field_last_modified">آخرین تغییر</string>
+
+    <string name="sorting_restore_default">بازگردانی پیش‌فرض</string>
+
+    <!-- Video Player -->
+    <string name="video_player_play">پخش</string>
+    <string name="video_player_pause">توقف</string>
+    <string name="video_player_mute">بی‌صدا</string>
+    <string name="video_player_unmute">باصدا</string>
+    
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">به بهبود Photok کمک کنید</string>
+    <string name="telemetry_sheet_paragraph_1">Photok می‌تواند به‌صورت اختیاری آمار استفادهٔ ناشناس ارسال کند تا به بهبود برنامه کمک کند.</string>
+    <string name="telemetry_sheet_paragraph_2">داده‌های پردازش‌شده کاملاً ناشناس هستند و اجازهٔ هیچ نتیجه‌گیری دربارهٔ اطلاعات شخصی را نمی‌دهند.</string>
+    <string name="telemetry_sheet_paragraph_3">ارسال داده‌های استفادهٔ ناشناس اختیاری است و هر زمان می‌توانید آن را در تنظیمات خاموش کنید.</string>
+    <string name="telemetry_learn_more">بیشتر بدانید</string>
+    <string name="telemetry_choice_no">نه، ممنون</string>
+    <string name="telemetry_choice_yes">اشتراک‌گذاری داده‌های استفادهٔ ناشناس</string>
+    <string name="telemetry_toggle">اشتراک‌گذاری داده‌های استفادهٔ ناشناس</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">شروع کنید</string>
+    <string name="onboarding_welcome_tagline">مکانی امن برای عکس‌های شما</string>
+    <string name="onboarding_welcome_feature_encrypted">با گذرواژهٔ شما روی تلفن رمزنگاری شده</string>
+    <string name="onboarding_welcome_feature_hidden">از گالری و سایر برنامه‌ها مخفی است</string>
+    <string name="onboarding_welcome_feature_offline">بدون حساب، بدون فضای ابری. داده‌های شما هرگز از این تلفن خارج نمی‌شوند</string>
+    <string name="onboarding_password_title">گذرواژهٔ شما</string>
+    <string name="onboarding_password_subtitle">گذرواژهٔ خود را به یاد بسپارید و آن را ایمن نگه دارید. قابل بازنشانی نیست.</string>
+    <string name="onboarding_password_confirm_label">تأیید گذرواژه</string>
+    <string name="onboarding_biometric_title">با یک لمس باز کنید</string>
+    <string name="onboarding_biometric_subtitle">Photok را با اثر انگشت خود باز کنید، بدون نیاز به تایپ گذرواژه.</string>
+    <string name="onboarding_biometric_enable">فعال کردن باز کردن با بیومتریک</string>
+    <string name="onboarding_not_now">حالا نه</string>
+    <string name="onboarding_recovery_phrase_use_12_words">به‌جای آن از ۱۲ کلمه استفاده کنید</string>
+    <string name="onboarding_recovery_phrase_use_24_words">به‌جای آن از ۲۴ کلمه استفاده کنید</string>
+    <string name="onboarding_add_photos_title">اولین عکس‌های خود را ایمن کنید</string>
+    <string name="onboarding_add_photos_subtitle">هر چیزی که وارد می‌کنید بلافاصله رمزنگاری می‌شود. هر وقت خواستید موارد بیشتری اضافه کنید.</string>
+    <string name="onboarding_add_photos_import">وارد کردن عکس‌ها</string>
+    <string name="onboarding_done_title">همه چیز آماده است</string>
+    <string name="onboarding_done_subtitle">گاوصندوق شما مهر و موم شده است. هر چیزی که اضافه می‌کنید، مستقیماً روی این تلفن رمزنگاری می‌شود.</string>
+    <string name="onboarding_done_open_vault">باز کردن گاوصندوق من</string>
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">عبارت بازیابی</string>
+    <string name="recovery_phrase_title">عبارت بازیابی شما</string>
+    <string name="recovery_phrase_description">این کلمات را به ترتیب بنویسید و در جایی امن نگه دارید. می‌توانید از این عبارت برای بازیابی دسترسی به گاوصندوق خود استفاده کنید.</string>
+    <string name="recovery_phrase_save_warning">لطفاً عبارت بازیابی خود را ذخیره کنید</string>
+    <string name="recovery_phrase_create_new_confirm">ساختن عبارت جدید، عبارت فعلی شما را برای همیشه جایگزین می‌کند. عبارت فعلی دیگر برای بازیابی گاوصندوق شما کار نخواهد کرد.</string>
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">گذرواژه را فراموش کردم</string>
+    <string name="recovery_phrase_restore_button">بازیابی</string>
+    <string name="recovery_phrase_restore_option_open_file">بارگذاری از فایل</string>
+    <string name="recovery_phrase_restore_option_scan_qr">اسکن کد QR</string>
+    <string name="recovery_phrase_restore_option_paste">چسباندن از کلیپ‌بورد</string>
+    <string name="recovery_phrase_restore_unlocked">باز شد</string>
+    <string name="recovery_phrase_restore_error_generic">گاوصندوق بازیابی نشد. لطفاً عبارت خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="recovery_phrase_restore_error_invalid">عبارت بازیابی نامعتبر است. لطفاً کلمات را دوباره بررسی کنید.</string>
+    <string name="recovery_phrase_restore_error_invalid_qr">کد QR حاوی عبارت بازیابی معتبری نیست.</string>
+    <string name="recovery_phrase_restore_source_qr">اسکن‌شده از کد QR</string>
+    <string name="recovery_phrase_restore_source_file">بارگذاری‌شده از %1$s</string>
+    <string name="recovery_phrase_restore_source_clipboard">چسبانده‌شده از کلیپ‌بورد</string>
+    <string name="recovery_phrase_restore_subtitle">کلمات عبارت بازیابی خود را برای باز کردن گاوصندوق وارد کنید.</string>
+    <string name="recovery_phrase_restore_option_type">تایپ کلمات</string>
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">عبارت</string>
+    <string name="recovery_key_card_scan_label">کد QR</string>
+    <string name="recovery_key_card_unlocked_label">گاوصندوق باز شد</string>
+    <string name="recovery_key_card_word_count">%1$d کلمه</string>
+    <string name="recovery_key_card_hint_show_words">برای نمایش به‌صورت کلمات، روی کارت ضربه بزنید</string>
+    <string name="recovery_key_card_hint_show_qr">برای نمایش به‌صورت کد QR، روی کارت ضربه بزنید</string>
+    <string name="recovery_key_card_screenshot_hint">می‌توانید از کد QR نیز اسکرین‌شات بگیرید</string>
+    <string name="recovery_key_card_opening_vault">در حال باز کردن گاوصندوق شما</string>
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">ذخیره در گالری</string>
+    <string name="recovery_phrase_qr_save_as_image">ذخیره به‌صورت تصویر</string>
+    <string name="recovery_phrase_more_options">گزینه‌های بیشتر</string>
+    <string name="recovery_phrase_share_as_image">اشتراک‌گذاری به‌صورت تصویر</string>
+    <string name="recovery_phrase_save_as_text_file">ذخیره به‌صورت فایل متنی</string>
+    <string name="recovery_phrase_copy_to_clipboard">کپی به کلیپ‌بورد</string>
+    <string name="recovery_phrase_new_12_words">عبارت جدید با ۱۲ کلمه</string>
+    <string name="recovery_phrase_new_24_words">عبارت جدید با ۲۴ کلمه</string>
+    <string name="recovery_phrase_saved_photos_title">در گالری ذخیره شد</string>
+    <string name="recovery_phrase_saved_photos_description">آن را در Pictures/Photok ببینید. اگر گالری شما در فضای ابری پشتیبان‌گیری می‌کند، تصویر نیز بارگذاری می‌شود</string>
+    <string name="recovery_phrase_saved_to_file">در %1$s ذخیره شد</string>
+    <string name="recovery_phrase_saved_as_file">به‌صورت فایل ذخیره شد</string>
+    <string name="recovery_phrase_saved_file_description">آن را در پوشه‌ای که انتخاب کردید پیدا کنید</string>
+    <string name="recovery_phrase_shared_with">با %1$s به اشتراک گذاشته شد</string>
+    <string name="recovery_phrase_shared">به اشتراک گذاشته شد</string>
+    <string name="recovery_phrase_shared_description">مطمئن شوید که به مقصد ارسال رسیده است</string>
+    <string name="recovery_phrase_copied_title">در کلیپ‌بورد کپی شد</string>
+    <string name="recovery_phrase_copied_description">آن را در جایی امن خارج از این تلفن بچسبانید</string>
+    <string name="recovery_phrase_screenshot_title">اسکرین‌شات گرفته شد</string>
+    <string name="recovery_phrase_screenshot_description">آن را در آلبوم اسکرین‌شات‌های خود ببینید</string>
+</resources>
