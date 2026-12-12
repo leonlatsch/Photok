@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">تمام فائلیں</string>
     <string name="gallery_albums_label">البمز</string>
     <string name="gallery_albums_placeholder">اپنا پہلا البم بنائیں</string>
+    <string name="albums_empty_title">اپنے سیف کو ترتیب دیں</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">اپنی تصاویر اور ویڈیوز کو البمز میں رکھیں تاکہ انہیں جلدی ڈھونڈ سکیں۔</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">البم بنائیں</string>
     <string name="gallery_albums_rename_title">البم کا نام بدلیں</string>
     <string name="gallery_albums_create_placeholder">گھر کا کام ;)</string>

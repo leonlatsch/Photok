@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Semua file</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Buat album pertamamu</string>
+    <string name="albums_empty_title">Rapikan brankasmu</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Kelompokkan foto dan videomu ke dalam album agar lebih cepat ditemukan.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Buat Album</string>
     <string name="gallery_albums_rename_title">Ganti Nama Album</string>
     <string name="gallery_albums_create_placeholder">Koleksi pribadi ;)</string>

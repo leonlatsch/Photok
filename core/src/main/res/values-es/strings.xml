@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Todos los archivos</string>
     <string name="gallery_albums_label">Álbumes</string>
     <string name="gallery_albums_placeholder">Crea tu primer álbum</string>
+    <string name="albums_empty_title">Pon orden en tu baúl</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Organiza tus fotos y vídeos en álbumes para encontrarlos más rápido.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Crear álbum</string>
     <string name="gallery_albums_rename_title">Renombrar álbum</string>
     <string name="gallery_albums_create_placeholder">Tarea ;)</string> 

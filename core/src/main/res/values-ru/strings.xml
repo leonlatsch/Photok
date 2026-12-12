@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Все файлы</string>
     <string name="gallery_albums_label">Альбомы</string>
     <string name="gallery_albums_placeholder">Создайте ваш первый альбом</string>
+    <string name="albums_empty_title">Наведите порядок в сейфе</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Распределите фото и видео по альбомам, чтобы быстрее их находить.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Создать альбом</string>
     <string name="gallery_albums_rename_title">Переименовать альбом</string>
     <string name="gallery_albums_create_placeholder">Домашнее ;)</string>

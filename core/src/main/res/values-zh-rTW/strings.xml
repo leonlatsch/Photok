@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">所有檔案</string> <!-- TODO: machine translated | EN: All files -->
     <string name="gallery_albums_label">相簿</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">建立你的第一個相簿</string> <!-- TODO: machine translated | EN: Create your first album -->
+    <string name="albums_empty_title">整理你的保險箱</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">把照片和影片歸入相簿，找起來更快。</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">建立相簿</string> <!-- TODO: machine translated | EN: Create Album -->
     <string name="gallery_albums_rename_title">重新命名相簿</string> <!-- TODO: machine translated | EN: Rename Album -->
     <string name="gallery_albums_create_placeholder">作業 ;)</string> <!-- TODO: machine translated | EN: Homework ;) -->
