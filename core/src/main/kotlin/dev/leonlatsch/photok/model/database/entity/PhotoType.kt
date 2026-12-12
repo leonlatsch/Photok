@@ -32,7 +32,8 @@ enum class PhotoType(
     MOV(7, "video/quicktime"),
     WEBP(8, "image/webp"),
     MKV(9, "video/x-matroska"),
-    HEIC(10, "image/heic");
+    HEIC(10, "image/heic"),
+    JXL(11, "image/jxl");
 
     val isVideo: Boolean
         get() = when (value) {
@@ -54,6 +55,24 @@ enum class PhotoType(
             WEBP.mimeType -> WEBP
             MKV.mimeType -> MKV
             HEIC.mimeType -> HEIC
+            JXL.mimeType -> JXL
+            else -> UNDEFINED
+        }
+
+        fun fromFileName(fileName: String?): PhotoType = when (
+            fileName?.substringAfterLast('.', missingDelimiterValue = "")?.lowercase()
+        ) {
+            "png" -> PNG
+            "jpg", "jpeg" -> JPEG
+            "gif" -> GIF
+            "mp4" -> MP4
+            "mpeg", "mpg" -> MPEG
+            "webm" -> WEBM
+            "mov" -> MOV
+            "webp" -> WEBP
+            "mkv" -> MKV
+            "heic", "heif" -> HEIC
+            "jxl" -> JXL
             else -> UNDEFINED
         }
     }
