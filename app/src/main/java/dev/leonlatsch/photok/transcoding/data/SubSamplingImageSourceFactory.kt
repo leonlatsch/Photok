@@ -32,11 +32,17 @@ class SubSamplingImageSourceFactory @Inject constructor(
     )
 
     private fun decryptIntoMemory(photo: Photo): Buffer {
-        val bytes = vaultFileStorage.openEncryptedInput(photo.internalFileName)
-            ?.use { it.readBytes() }
+        val input = vaultFileStorage.openEncryptedInput(photo.internalFileName)
             ?: throw IOException("Could not open ${photo.internalFileName}")
 
-        return Buffer().write(bytes)
+        return input.use {
+            try {
+                Buffer().readFrom(it)
+            } catch (e: OutOfMemoryError) {
+                // Telephoto only handles IOException; anything else crashes the app.
+                throw IOException("${photo.internalFileName} is too large to decrypt into memory", e)
+            }
+        }
     }
 }
 

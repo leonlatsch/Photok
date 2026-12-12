@@ -16,6 +16,8 @@
 
 package dev.leonlatsch.photok.transcoding.compose
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -56,13 +58,40 @@ fun SubSampledImage(
 ) {
     val sourceFactory = LocalSubSamplingImageSourceFactory.current
     val image = remember(photo) { VaultPhotoImageSource(photo, sourceFactory) }
+    val imageState = rememberZoomableImageState(zoomableState)
 
-    ZoomableImage(
-        image = image,
-        contentDescription = photo.fileName,
-        state = rememberZoomableImageState(zoomableState),
-        onClick = { onClick() },
-        modifier = modifier.fillMaxSize(),
+    Box(modifier = modifier.fillMaxSize()) {
+        if (!imageState.isImageDisplayedInFullQuality) {
+            Thumbnail(photo = photo)
+        }
+
+        ZoomableImage(
+            image = image,
+            contentDescription = photo.fileName,
+            state = imageState,
+            onClick = { onClick() },
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@Composable
+private fun Thumbnail(photo: Photo) {
+    val requestData = remember(photo) {
+        EncryptedImageRequestData.Thumbnail(
+            uuid = photo.uuid,
+            type = photo.type,
+        )
+    }
+
+    Image(
+        painter = rememberEncryptedImagePainter(
+            data = requestData,
+            placeholder = android.R.color.black,
+            placeholderMemoryCacheKey = requestData.memoryCacheKey,
+        ),
+        contentDescription = null,
+        modifier = Modifier.fillMaxSize(),
     )
 }
 
@@ -73,24 +102,10 @@ private class VaultPhotoImageSource(
 
     @Composable
     override fun resolve(canvasSize: Flow<Size>): ZoomableImageSource.ResolveResult {
-        val thumbnailRequestData = remember {
-            EncryptedImageRequestData.Thumbnail(
-                uuid = photo.uuid,
-                type = photo.type,
-            )
-        }
-
-        val thumbnail = rememberEncryptedImagePainter(
-            data = thumbnailRequestData,
-            placeholder = android.R.color.black,
-            placeholderMemoryCacheKey = thumbnailRequestData.memoryCacheKey,
-        )
-
         val source = remember { sourceFactory.create(photo) }
 
         return ZoomableImageSource.ResolveResult(
             delegate = ZoomableImageSource.SubSamplingDelegate(source),
-            placeholder = thumbnail,
         )
     }
 }
