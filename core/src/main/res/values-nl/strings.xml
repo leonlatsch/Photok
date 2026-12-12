@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Alle bestanden</string>
     <string name="gallery_albums_label">Albums</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">Maak je eerste album aan</string> <!-- TODO: machine translated | EN: Create your first album -->
+    <string name="albums_empty_title">Breng orde in je kluis</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Sorteer je foto\'s en video\'s in albums om ze sneller terug te vinden.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Album aanmaken</string> <!-- TODO: machine translated | EN: Create Album -->
     <string name="gallery_albums_rename_title">Album hernoemen</string> <!-- TODO: machine translated | EN: Rename Album -->
     <string name="gallery_albums_create_placeholder">Huiswerk ;)</string> <!-- TODO: machine translated | EN: Homework ;) -->
