@@ -114,6 +114,10 @@
                 <action android:name="android.provider.Telephony.SECRET_CODE" />
                 <data android:scheme="android_secret_code" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.telephony.action.SECRET_CODE" />
+                <data android:scheme="android_secret_code" />
+            </intent-filter>
         </receiver>
 
         <!-- Enables per-app language settings on API < 33 by persisting the selected locale -->
