@@ -1,0 +1,9 @@
+- Sub-sampling PNG, JPEG dan HEIC: Saat zoom, hanya area terlihat yang didekode dalam resolusi penuh, foto besar tetap tajam
+- Foto hingga 200 MP tampil lebih andal
+- Pemutaran video HDR
+- Tampilan kosong interaktif untuk galeri dan album
+- Bahasa baru: Persia dan Tionghoa Tradisional (Taiwan)
+- Perbaikan cadangan tidak lengkap dan file hilang saat impor/ekspor
+- Perbaikan crash pada gambar sangat tinggi
+- Ikon aplikasi sedikit lebih besar, seperti iOS
+- Perbaikan bug dan peningkatan

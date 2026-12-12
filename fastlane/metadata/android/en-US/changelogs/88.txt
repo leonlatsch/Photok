@@ -1,0 +1,9 @@
+- Sub-sampling for PNG, JPEG and HEIC: Zooming decodes only the visible area at full resolution, so large photos stay sharp
+- Large photos up to 200MP show more reliably
+- HDR video playback
+- Interactive empty states for gallery and albums
+- New translations: Persian and Traditional Chinese (Taiwan)
+- Fixed potentially incomplete backups and files lost during import or export
+- Fixed a crash with very tall images
+- Slightly larger app icon to match iOS
+- Bug fixes and improvements
