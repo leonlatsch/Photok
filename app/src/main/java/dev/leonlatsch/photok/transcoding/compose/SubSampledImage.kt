@@ -57,7 +57,7 @@ fun SubSampledImage(
     modifier: Modifier = Modifier,
 ) {
     val sourceFactory = LocalSubSamplingImageSourceFactory.current
-    val image = remember(photo) { VaultPhotoImageSource(photo, sourceFactory) }
+    val image = remember(photo) { SubSampledImageSource(photo, sourceFactory) }
     val imageState = rememberZoomableImageState(zoomableState)
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -95,7 +95,7 @@ private fun Thumbnail(photo: Photo) {
     )
 }
 
-private class VaultPhotoImageSource(
+private class SubSampledImageSource(
     private val photo: Photo,
     private val sourceFactory: SubSamplingImageSourceFactory,
 ) : ZoomableImageSource {
