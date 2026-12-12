@@ -38,8 +38,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -296,7 +296,13 @@ fun ImageViewerScreen(
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
-            modifier = Modifier.alpha(if (drawTransitionImage) 0f else 1f),
+            // Video uses a SurfaceView for HDR, which ignores the alpha of a graphics layer but follows its scale.
+            modifier = Modifier.graphicsLayer {
+                val visibility = if (drawTransitionImage) 0f else 1f
+                alpha = visibility
+                scaleX = visibility
+                scaleY = visibility
+            },
         ) { pageIndex ->
             val item = uiState.items[pageIndex]
 

@@ -78,7 +78,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
-import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
+import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
 import coil.compose.AsyncImagePainter
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
@@ -221,7 +221,7 @@ fun BoxScope.ImageViewerVideoPage(
 
     ContentFrame(
         player = if (isCurrentItem) player else null,
-        surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
+        surfaceType = SURFACE_TYPE_SURFACE_VIEW,
         shutter = {
             Box(
                 contentAlignment = Alignment.Center,
