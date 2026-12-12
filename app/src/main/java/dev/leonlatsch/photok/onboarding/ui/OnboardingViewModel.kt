@@ -79,10 +79,6 @@ class OnboardingViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), config.values)
 
     private val resumed = config.systemOnboardingStep != null
-    private var passwordStrengthScore: Int? = null
-    private var biometricEnabledVia: BiometricEnableSource? = null
-    private var recoveryPhrase: OnboardingUiEvent.RecoveryPhraseConfirmed? = null
-    private var importClicked = false
 
     private val navigationEventsChannel = Channel<OnboardingNavigationEvent>(Channel.UNLIMITED)
     val navigationEvents = navigationEventsChannel.receiveAsFlow()
@@ -94,23 +90,31 @@ class OnboardingViewModel @Inject constructor(
             }
 
             is OnboardingUiEvent.PasswordSet -> {
-                passwordStrengthScore = event.strengthScore
+                config.systemOnboardingPasswordStrengthScore = event.strengthScore
             }
 
             OnboardingUiEvent.BiometricEnableButtonClicked -> {
-                biometricEnabledVia = BiometricEnableSource.Button
+                config.systemOnboardingBiometricEnabledVia = "button"
             }
 
             OnboardingUiEvent.BiometricGlyphClicked -> {
-                biometricEnabledVia = BiometricEnableSource.Glyph
+                config.systemOnboardingBiometricEnabledVia = "glyph"
             }
 
             is OnboardingUiEvent.RecoveryPhraseConfirmed -> {
-                recoveryPhrase = event
+                config.systemOnboardingRecoveryPhraseSavedTo = when (event.savedTo) {
+                    is RecoveryPhraseSavedTo.Photos -> "photos"
+                    is RecoveryPhraseSavedTo.File -> "file"
+                    is RecoveryPhraseSavedTo.Shared -> "shared"
+                    is RecoveryPhraseSavedTo.Clipboard -> "clipboard"
+                    is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
+                    null -> "none"
+                }
+                config.systemOnboardingRecoveryPhraseWordCount = event.wordCount.words
             }
 
             OnboardingUiEvent.ImportClicked -> {
-                importClicked = true
+                config.systemOnboardingImportClicked = true
             }
 
             is OnboardingUiEvent.SetupTestVault -> setupTestVault()
@@ -141,32 +145,21 @@ class OnboardingViewModel @Inject constructor(
 
     private fun finishedParams(): Map<String, String> = mapOf(
         "resumed" to resumed.toString(),
-        "passwordStrengthScore" to (passwordStrengthScore?.toString() ?: "unknown"),
-        "biometricEnabledVia" to when (biometricEnabledVia) {
-            BiometricEnableSource.Button -> "button"
-            BiometricEnableSource.Glyph -> "glyph"
-            null -> "none"
-        },
-        "recoveryPhraseSavedTo" to when (recoveryPhrase?.savedTo) {
-            is RecoveryPhraseSavedTo.Photos -> "photos"
-            is RecoveryPhraseSavedTo.File -> "file"
-            is RecoveryPhraseSavedTo.Shared -> "shared"
-            is RecoveryPhraseSavedTo.Clipboard -> "clipboard"
-            is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
-            null -> if (recoveryPhrase == null) "unknown" else "none"
-        },
-        "recoveryPhraseWordCount" to (recoveryPhrase?.wordCount?.words?.toString() ?: "unknown"),
-        "importClicked" to importClicked.toString(),
+        "passwordStrengthScore" to (config.systemOnboardingPasswordStrengthScore?.toString() ?: "unknown"),
+        "biometricEnabledVia" to (config.systemOnboardingBiometricEnabledVia ?: "none"),
+        "recoveryPhraseSavedTo" to (config.systemOnboardingRecoveryPhraseSavedTo ?: "unknown"),
+        "recoveryPhraseWordCount" to (config.systemOnboardingRecoveryPhraseWordCount?.toString() ?: "unknown"),
+        "importClicked" to config.systemOnboardingImportClicked.toString(),
     )
 
     private fun finish() {
         config.systemFirstStart = false
         config.systemOnboardingStep = null
+        config.systemOnboardingPasswordStrengthScore = null
+        config.systemOnboardingBiometricEnabledVia = null
+        config.systemOnboardingRecoveryPhraseSavedTo = null
+        config.systemOnboardingRecoveryPhraseWordCount = null
+        config.systemOnboardingImportClicked = false
         navigationEventsChannel.trySend(OnboardingNavigationEvent.Finished)
     }
-}
-
-private enum class BiometricEnableSource {
-    Button,
-    Glyph,
 }
