@@ -344,18 +344,17 @@
     <string name="news_change_kind_new">Новое</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Улучшено</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Исправлено</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Совершенно новый облик</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok полностью обновил внешний вид — как в Photok для iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">Совершенно новая иконка приложения</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">Интерактивная фотомозаика</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">Полностью новые экраны приветствия и разблокировки</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">Фото и видео плавно увеличиваются из галереи в просмотр</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">Настройки стали аккуратнее</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">Новая структура с разделами «Основные», «Расширенные» и «Поддержка», а также новая страница «Благодарности».</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">Откуда эта резервная копия</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">Перед восстановлением видно, на какой платформе была создана резервная копия.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Выбор перетаскиванием</string> <!-- TODO: machine translated | EN: Drag to Select -->
-    <string name="release_change_summary_3">Нажмите и удерживайте фото, затем проведите пальцем, чтобы выбрать сразу несколько.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
+    <string name="release_highlight_title">Качество без компромиссов</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">Твои самые большие фото и видео теперь выглядят так, как должны.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">Чёткое увеличение для PNG, JPEG и HEIC: в полном разрешении загружается только видимая часть</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">Большие фото до 200 МП открываются надёжно</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">HDR-видео воспроизводятся с полной яркостью и цветом</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">Новые языки</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok теперь доступен на персидском и традиционном китайском (Тайвань).</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">Более надёжные резервные копии</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">Резервное копирование, импорт и экспорт теперь работают надёжнее.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">Интерактивные пустые экраны</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">Пустые галереи и альбомы теперь показывают стопку фотокарточек, которые можно нажимать и отбрасывать.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Добро пожаловать в</string> <!-- TODO: machine translated | EN: Welcome to -->

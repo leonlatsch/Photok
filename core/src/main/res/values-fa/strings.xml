@@ -342,18 +342,17 @@
     <string name="news_change_kind_new">جدید</string>
     <string name="news_change_kind_improved">بهبودیافته</string>
     <string name="news_change_kind_fixed">رفع‌شده</string>
-    <string name="release_highlight_title">ظاهری تازه و نو</string>
-    <string name="release_highlight_summary">Photok ظاهری کاملاً تازه پیدا کرد، هماهنگ با Photok برای iOS.</string>
-    <string name="release_highlight_point_1">آیکون کاملاً جدید برنامه</string>
-    <string name="release_highlight_point_2">موزاییک تعاملی عکس‌ها</string>
-    <string name="release_highlight_point_3">صفحات خوش‌آمدگویی و باز کردن کاملاً جدید</string>
-    <string name="release_highlight_point_4">عکس‌ها و ویدیوها به‌نرمی از گالری به نمایشگر بزرگ‌نمایی می‌شوند</string>
-    <string name="release_change_title_1">تنظیمات مرتب‌تر</string>
-    <string name="release_change_summary_1">ساختار جدید با بخش‌های عمومی، پیشرفته و پشتیبانی و صفحهٔ جدید تقدیرها.</string>
-    <string name="release_change_title_2">ببینید پشتیبان از کجا آمده</string>
-    <string name="release_change_summary_2">قبل از بازیابی، ببینید پشتیبان روی کدام پلتفرم ساخته شده است.</string>
-    <string name="release_change_title_3">برای انتخاب بکشید</string>
-    <string name="release_change_summary_3">روی یک عکس انگشت خود را نگه دارید و بکشید تا چند مورد را یکجا انتخاب کنید.</string>
+    <string name="release_highlight_title">کیفیت بدون مصالحه</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">بزرگ‌ترین عکس‌ها و ویدیوهای شما اکنون همان‌طور که باید نمایش داده می‌شوند.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">بزرگ‌نمایی واضح برای PNG، JPEG و HEIC: فقط بخش قابل مشاهده با وضوح کامل بارگذاری می‌شود</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">عکس‌های بزرگ تا ۲۰۰ مگاپیکسل به‌طور قابل اعتماد باز می‌شوند</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">ویدیوهای HDR با روشنایی و رنگ کامل پخش می‌شوند</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">زبان‌های جدید</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok اکنون به زبان فارسی و چینی سنتی (تایوان) در دسترس است.</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">پشتیبان‌گیری قابل اعتمادتر</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">پشتیبان‌گیری، وارد کردن و صادر کردن اکنون پایدارتر هستند.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">صفحه‌های خالی تعاملی</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">گالری‌ها و آلبوم‌های خالی اکنون دسته‌ای از کارت‌های عکس نشان می‌دهند که می‌توانید لمسشان کنید و پرتابشان کنید.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">خوش آمدید به</string>
