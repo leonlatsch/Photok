@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.backup.domain
 
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.entity.Photo
 import java.util.zip.ZipOutputStream
 
@@ -30,9 +31,9 @@ interface BackupStrategy {
     suspend fun writePhotoToBackup(
         photo: Photo,
         zipOutputStream: ZipOutputStream,
-    ): Result<Unit>
+    ): ZipEntryResult
 
     suspend fun createMetaFileInBackup(
         zipOutputStream: ZipOutputStream
-    ): Result<Unit>
+    ): ZipEntryResult
 }
