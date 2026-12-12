@@ -32,6 +32,10 @@ class SubSamplingImageSourceFactory @Inject constructor(
     )
 
     private fun decryptIntoMemory(photo: Photo): Buffer {
+        if (photo.size > availableHeapBytes() - HEAP_RESERVE_BYTES) {
+            throw IOException("${photo.internalFileName} is too large to decrypt into memory")
+        }
+
         val input = vaultFileStorage.openEncryptedInput(photo.internalFileName)
             ?: throw IOException("Could not open ${photo.internalFileName}")
 
@@ -43,6 +47,15 @@ class SubSamplingImageSourceFactory @Inject constructor(
                 throw IOException("${photo.internalFileName} is too large to decrypt into memory", e)
             }
         }
+    }
+
+    private fun availableHeapBytes(): Long {
+        val runtime = Runtime.getRuntime()
+        return runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory())
+    }
+
+    private companion object {
+        const val HEAP_RESERVE_BYTES = 48L * 1024 * 1024
     }
 }
 
