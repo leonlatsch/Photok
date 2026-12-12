@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import androidx.media3.common.Player.COMMAND_SET_SPEED_AND_PITCH
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
@@ -95,6 +96,11 @@ fun ImageViewerScreen(
         val player = remember {
             ExoPlayer.Builder(context)
                 .setMediaSourceFactory(viewModel.mediaSourceFactory)
+                .setLoadControl(
+                    DefaultLoadControl.Builder()
+                        .setTargetBufferBytes(VIDEO_BUFFER_BYTES)
+                        .build()
+                )
                 .build()
         }
 
@@ -377,3 +383,9 @@ private fun ControlsPreview() {
         }
     }
 }
+
+/**
+ * ExoPlayer's default budget is ~140MB of Java heap, which leaves no room to decrypt a large image
+ * on the neighbouring page into memory. The video is read from local storage, so a small buffer is enough.
+ */
+private const val VIDEO_BUFFER_BYTES = 16 * 1024 * 1024

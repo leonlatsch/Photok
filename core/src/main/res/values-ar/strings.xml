@@ -343,18 +343,17 @@
     <string name="news_change_kind_new">جديد</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">محسّن</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">تم الإصلاح</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">مظهر جديد ومنعش</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">حصل Photok على تجديد كامل للمظهر، بما يتوافق مع Photok على iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">أيقونة تطبيق جديدة كليًا</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">فسيفساء صور تفاعلية</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">شاشات ترحيب وفتح قفل جديدة كليًا</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">تتكبّر الصور ومقاطع الفيديو بسلاسة من المعرض إلى العارض</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">إعدادات أكثر ترتيبًا</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">هيكل جديد بأقسام عام ومتقدم ودعم، وصفحة شكر وتقدير جديدة.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">اعرف مصدر النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">اعرف المنصة التي أُنشئت عليها النسخة الاحتياطية قبل استعادتها.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">اسحب للتحديد</string> <!-- TODO: machine translated | EN: Drag to Select -->
-    <string name="release_change_summary_3">اضغط مطولاً على صورة واسحب إصبعك لتحديد عدة صور مرة واحدة.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
+    <string name="release_highlight_title">جودة بلا تنازلات</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">تظهر الآن أكبر صورك ومقاطع الفيديو كما ينبغي.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">تكبير واضح لصور PNG وJPEG وHEIC: يتم تحميل الجزء المرئي فقط بدقة كاملة</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">تُفتح الصور الكبيرة حتى 200 ميغابكسل بشكل موثوق</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">تُشغَّل مقاطع فيديو HDR بكامل سطوعها وألوانها</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">لغات جديدة</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">أصبح Photok متاحًا الآن باللغة الفارسية والصينية التقليدية (تايوان).</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">نسخ احتياطية أكثر موثوقية</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">أصبح النسخ الاحتياطي والاستيراد والتصدير أكثر متانة الآن.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">شاشات فارغة تفاعلية</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">تعرض المعارض والألبومات الفارغة الآن مجموعة من بطاقات الصور يمكنك لمسها ورميها.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">مرحباً بك في</string> <!-- TODO: machine translated | EN: Welcome to -->

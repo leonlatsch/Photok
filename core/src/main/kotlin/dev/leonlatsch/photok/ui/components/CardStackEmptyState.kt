@@ -31,14 +31,14 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -104,11 +104,19 @@ fun CardStackEmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .widthIn(max = 420.dp)
-            .padding(Dimens.spacingXxLarge),
+            .padding(horizontal = Dimens.spacingXxLarge),
     ) {
-        CardStack(style = style)
-
-        Spacer(modifier = Modifier.height(Dimens.spacingXLarge + Dimens.spacingSmall))
+        BoxWithConstraints(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.weight(1f, fill = false),
+        ) {
+            if (maxHeight >= CARD_STACK_HEIGHT + CARD_STACK_SPACING) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    CardStack(style = style)
+                    Spacer(modifier = Modifier.height(CARD_STACK_SPACING))
+                }
+            }
+        }
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -157,6 +165,9 @@ private val FAN_OFFSETS = listOf(
     DpOffset(46.dp, 8.dp),
     DpOffset(0.dp, 0.dp),
 )
+private val CARD_STACK_WIDTH = 200.dp
+private val CARD_STACK_HEIGHT = 150.dp
+private val CARD_STACK_SPACING = Dimens.spacingXLarge + Dimens.spacingSmall
 private val THROW_DISTANCE = 70.dp
 private val FLOAT_DISTANCE = 6.dp
 
@@ -227,7 +238,7 @@ private fun CardStack(style: CardStackStyle) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(width = 200.dp, height = 150.dp)
+            .size(width = CARD_STACK_WIDTH, height = CARD_STACK_HEIGHT)
             .graphicsLayer {
                 translationY = -FLOAT_DISTANCE.toPx() * floatProgress
             }
@@ -317,11 +328,14 @@ private fun CardStack(style: CardStackStyle) {
 }
 
 @Composable
-private fun GlassFrame(
+private fun CardFrame(
     cornerRadius: Dp,
     content: @Composable () -> Unit,
 ) {
-    val shape = RoundedCornerShape(cornerRadius)
+    val padding = 4.dp
+
+    val shape = RoundedCornerShape(cornerRadius + padding)
+
     Box(
         modifier = Modifier
             .dropShadow(
@@ -332,8 +346,7 @@ private fun GlassFrame(
                     offset = DpOffset(0.dp, 6.dp),
                 ),
             )
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f), shape)
-            .border(width = 1.dp, brush = GLASS_BORDER, shape = shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest, shape)
             .padding(4.dp)
     ) {
         content()
@@ -342,25 +355,29 @@ private fun GlassFrame(
 
 @Composable
 private fun PhotoCard(@DrawableRes photo: Int) {
-    GlassFrame(cornerRadius = 16.dp) {
+    val cornerRadius = 12.dp
+
+    CardFrame(cornerRadius = cornerRadius) {
         Image(
             painter = painterResource(photo),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(width = 100.dp, height = 128.dp)
-                .clip(RoundedCornerShape(12.dp)),
+                .clip(RoundedCornerShape(cornerRadius)),
         )
     }
 }
 
 @Composable
 private fun AlbumCard(@DrawableRes photo: Int) {
-    GlassFrame(cornerRadius = 16.dp) {
+    val cornerRadius = 12.dp
+
+    CardFrame(cornerRadius = cornerRadius) {
         Box(
             modifier = Modifier
                 .size(112.dp)
-                .clip(RoundedCornerShape(12.dp)),
+                .clip(RoundedCornerShape(cornerRadius)),
         ) {
             Image(
                 painter = painterResource(photo),

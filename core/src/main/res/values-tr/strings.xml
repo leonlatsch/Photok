@@ -343,18 +343,17 @@
     <string name="news_change_kind_new">Yeni</string> 
     <string name="news_change_kind_improved">Geliştirildi</string>
     <string name="news_change_kind_fixed">Düzeltildi</string> 
-    <string name="release_highlight_title">Yepyeni Bir Görünüm</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok, iOS için Photok ile uyumlu, baştan sona yenilenmiş bir görünüme kavuştu.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">Yepyeni bir uygulama simgesi</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">Etkileşimli bir fotoğraf mozaiği</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">Tamamen yenilenen karşılama ve kilit açma ekranları</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">Fotoğraflar ve videolar galeriden görüntüleyiciye akıcı şekilde yakınlaşıyor</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">Daha Düzenli Ayarlar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">Genel, Gelişmiş ve Destek bölümleriyle yeni bir yapı ve yeni bir Teşekkürler sayfası.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">Yedeğin Nereden Geldiğini Gör</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">Geri yüklemeden önce bir yedeğin hangi platformda oluşturulduğunu gör.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Seçmek için Sürükle</string> <!-- TODO: machine translated | EN: Drag to Select -->
-    <string name="release_change_summary_3">Bir fotoğrafa uzun basın ve parmağınızı kaydırarak birçoğunu aynı anda seçin.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
+    <string name="release_highlight_title">Ödünsüz kalite</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">En büyük fotoğrafların ve videoların artık olması gerektiği gibi görünüyor.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">PNG, JPEG ve HEIC için net yakınlaştırma: yalnızca görünen alan tam çözünürlükte yüklenir</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">200 MP\'ye kadar büyük fotoğraflar güvenilir şekilde açılır</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">HDR videolar tam parlaklık ve renkle oynatılır</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">Yeni diller</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok artık Farsça ve Geleneksel Çince (Tayvan) dillerinde kullanılabilir.</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">Daha güvenilir yedekler</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">Yedekleme, içe aktarma ve dışa aktarma artık daha sağlam.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">Etkileşimli boş ekranlar</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">Boş galeriler ve albümler artık dokunup fırlatabileceğin bir fotoğraf kartı destesi gösteriyor.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Hoşgeldiniz</string>

@@ -344,18 +344,17 @@
     <string name="news_change_kind_new">نیا</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">بہتر</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">درست کیا گیا</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">ایک تازہ نیا انداز</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok کو مکمل طور پر نیا روپ ملا ہے، جو iOS کے لیے Photok سے میل کھاتا ہے۔</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">بالکل نیا ایپ آئیکن</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">ایک انٹرایکٹو فوٹو موزیک</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">بالکل نئی خوش آمدید اور ان لاک اسکرینیں</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">تصاویر اور ویڈیوز گیلری سے ویور میں ہمواری سے زوم ہوتی ہیں</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">زیادہ منظم سیٹنگز</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">عمومی، ایڈوانسڈ اور سپورٹ حصوں کے ساتھ نیا ڈھانچہ اور ایک نیا اعترافات صفحہ۔</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">دیکھیں بیک اپ کہاں سے آیا</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">بحال کرنے سے پہلے دیکھیں کہ بیک اپ کس پلیٹ فارم پر بنایا گیا تھا۔</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">منتخب کرنے کے لیے گھسیٹیں</string> <!-- TODO: machine translated | EN: Drag to Select -->
-    <string name="release_change_summary_3">کسی تصویر کو دیر تک دبائیں اور انگلی سرکا کر ایک ساتھ کئی منتخب کریں۔</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
+    <string name="release_highlight_title">سمجھوتے کے بغیر معیار</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">آپ کی سب سے بڑی تصاویر اور ویڈیوز اب ویسی ہی نظر آتی ہیں جیسی ہونی چاہئیں۔</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">PNG، JPEG اور HEIC کے لیے واضح زوم: صرف نظر آنے والا حصہ مکمل ریزولوشن میں لوڈ ہوتا ہے</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">200 MP تک کی بڑی تصاویر قابلِ اعتماد طریقے سے کھلتی ہیں</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">HDR ویڈیوز پوری چمک اور رنگ کے ساتھ چلتی ہیں</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">نئی زبانیں</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok اب فارسی اور روایتی چینی (تائیوان) میں دستیاب ہے۔</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">زیادہ قابلِ اعتماد بیک اپس</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">بیک اپ، امپورٹ اور ایکسپورٹ اب زیادہ مضبوط ہیں۔</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">انٹرایکٹو خالی اسکرینز</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">خالی گیلریاں اور البمز اب تصویری کارڈز کا ایک ڈھیر دکھاتے ہیں جنہیں آپ چھو کر پھینک سکتے ہیں۔</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">خوش آمدید</string>
