@@ -63,11 +63,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -323,11 +324,13 @@ private fun GlassFrame(
     val shape = RoundedCornerShape(cornerRadius)
     Box(
         modifier = Modifier
-            .shadow(
-                elevation = 8.dp,
+            .dropShadow(
                 shape = shape,
-                ambientColor = Color.Black.copy(alpha = 0.18f),
-                spotColor = Color.Black.copy(alpha = 0.18f),
+                shadow = Shadow(
+                    radius = 12.dp,
+                    color = Color.Black.copy(alpha = 0.18f),
+                    offset = DpOffset(0.dp, 6.dp),
+                ),
             )
             .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f), shape)
             .border(width = 1.dp, brush = GLASS_BORDER, shape = shape)
@@ -339,25 +342,25 @@ private fun GlassFrame(
 
 @Composable
 private fun PhotoCard(@DrawableRes photo: Int) {
-    GlassFrame(cornerRadius = 22.dp) {
+    GlassFrame(cornerRadius = 16.dp) {
         Image(
             painter = painterResource(photo),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(width = 100.dp, height = 128.dp)
-                .clip(RoundedCornerShape(18.dp)),
+                .clip(RoundedCornerShape(12.dp)),
         )
     }
 }
 
 @Composable
 private fun AlbumCard(@DrawableRes photo: Int) {
-    GlassFrame(cornerRadius = 20.dp) {
+    GlassFrame(cornerRadius = 16.dp) {
         Box(
             modifier = Modifier
                 .size(112.dp)
-                .clip(RoundedCornerShape(16.dp)),
+                .clip(RoundedCornerShape(12.dp)),
         ) {
             Image(
                 painter = painterResource(photo),
