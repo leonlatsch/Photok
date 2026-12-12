@@ -31,6 +31,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
@@ -113,11 +114,15 @@ fun ImageViewerScreen(
             }
         }
 
-        val pagerState = rememberPagerState { uiState.items.size }
+        val itemsLoaded = uiState.items.isNotEmpty()
+        val pagerState = key(itemsLoaded) {
+            val initialPage = uiState.items.indexOfFirst { it.photo.uuid == photoUuid }
+            rememberPagerState(initialPage = initialPage.coerceAtLeast(0)) { uiState.items.size }
+        }
         var anchoredPhotoUuid by rememberSaveable(photoUuid) { mutableStateOf(photoUuid) }
         var pagerInitialized by rememberSaveable(photoUuid) { mutableStateOf(false) }
 
-        val currentItem by remember {
+        val currentItem by remember(pagerState) {
             derivedStateOf {
                 uiState.items.find { it.photo.uuid == anchoredPhotoUuid }
                     ?: uiState.items.getOrNull(pagerState.settledPage)

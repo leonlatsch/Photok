@@ -84,8 +84,11 @@ import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiEvent
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiState
+import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.transcoding.compose.SubSampledImage
 import dev.leonlatsch.photok.transcoding.compose.model.EncryptedImageRequestData
 import dev.leonlatsch.photok.transcoding.compose.rememberEncryptedImagePainter
+import dev.leonlatsch.photok.transcoding.compose.supportsSubSampling
 import dev.leonlatsch.photok.ui.theme.Dimens
 import me.saket.telephoto.zoomable.EnabledZoomGestures
 import me.saket.telephoto.zoomable.ZoomSpec
@@ -107,6 +110,33 @@ fun BoxScope.ImageViewerImagePage(
     val zoomableState = rememberZoomableState(zoomSpec = ZoomSpec(maxZoomFactor = 4f))
     ReportZoomed(zoomableState, onZoomedChange)
 
+    if (photo.type.supportsSubSampling) {
+        SubSampledImage(
+            photo = photo,
+            zoomableState = zoomableState,
+            onClick = { handleUiEvent(ImageViewerUiEvent.ToggleShowControls) },
+            modifier = modifier,
+        )
+    } else {
+        CoilImage(
+            photo = photo,
+            zoomableState = zoomableState,
+            onClick = { handleUiEvent(ImageViewerUiEvent.ToggleShowControls) },
+            modifier = modifier,
+        )
+    }
+
+    TopGradient(visible = uiState.inputs.showControls)
+    BottomGradient(visible = uiState.inputs.showControls)
+}
+
+@Composable
+private fun CoilImage(
+    photo: Photo,
+    zoomableState: ZoomableState,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val requestData = remember(photo) {
         EncryptedImageRequestData.VaultFile(
             internalFileName = photo.internalFileName,
@@ -126,11 +156,7 @@ fun BoxScope.ImageViewerImagePage(
         modifier = modifier
             .fillMaxSize()
             .zoomable(
-                onClick = {
-                    handleUiEvent(
-                        ImageViewerUiEvent.ToggleShowControls
-                    )
-                },
+                onClick = { onClick() },
                 state = zoomableState,
                 gestures = EnabledZoomGestures.ZoomAndPan,
             ),
@@ -158,9 +184,6 @@ fun BoxScope.ImageViewerImagePage(
             modifier = Modifier.fillMaxSize(),
         )
     }
-
-    TopGradient(visible = uiState.inputs.showControls)
-    BottomGradient(visible = uiState.inputs.showControls)
 }
 
 @Composable
