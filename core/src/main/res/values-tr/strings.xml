@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Tüm Dosyalar</string>
     <string name="gallery_albums_label">Albümler</string>
     <string name="gallery_albums_placeholder">İlk albümünüzü oluşturun</string>
+    <string name="albums_empty_title">Kasanı düzenle</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Fotoğraflarını ve videolarını albümlerde topla, daha hızlı bul.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Albüm Oluştur</string>
     <string name="gallery_albums_rename_title">Albümü Yeniden Adlandır</string>
     <string name="gallery_albums_create_placeholder">Belgeseller ;)</string>

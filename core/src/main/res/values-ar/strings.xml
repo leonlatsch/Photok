@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">كل الملفات </string>
     <string name="gallery_albums_label">ألبومات</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">أنشئ أول ألبوم لك</string> <!-- TODO: machine translated | EN: Create your first album -->
+    <string name="albums_empty_title">رتّب خزنتك</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">نظّم صورك ومقاطع الفيديو في ألبومات لتجدها بسرعة أكبر.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">إنشاء ألبوم</string> <!-- TODO: machine translated | EN: Create Album -->
     <string name="gallery_albums_rename_title">إعادة تسمية الألبوم</string> <!-- TODO: machine translated | EN: Rename Album -->
     <string name="gallery_albums_create_placeholder">واجب منزلي ;)</string> <!-- TODO: machine translated | EN: Homework ;) -->

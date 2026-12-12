@@ -29,14 +29,12 @@ import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.model.io.ThumbnailFiles
 import dev.leonlatsch.photok.other.extensions.empty
-import dev.leonlatsch.photok.other.extensions.lazyClose
 import dev.leonlatsch.photok.other.getMetadataFor
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.sort.domain.Sort
 import dev.leonlatsch.photok.transcoding.compose.model.EncryptedImageRequestData
 import dev.leonlatsch.photok.transcoding.di.EncryptedImageMemoryCache
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
@@ -45,7 +43,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.util.UUID
 import javax.inject.Inject
-import kotlin.coroutines.resume
 
 
 /**
@@ -144,8 +141,7 @@ class PhotoRepository @Inject constructor(
             size = metaData.size ?: 0,
         )
 
-        val created = safeCreatePhoto(photo, inputStream, sourceUri)
-        inputStream?.lazyClose()
+        val created = inputStream.use { safeCreatePhoto(photo, it, sourceUri) }
 
         if (!created) {
             return String.empty
@@ -183,8 +179,7 @@ class PhotoRepository @Inject constructor(
             return String.empty
         }
 
-        val created = safeCreatePhoto(photo, inputStream, file)
-        inputStream.lazyClose()
+        val created = inputStream.use { safeCreatePhoto(photo, it, file) }
 
         return if (created) photo.uuid else String.empty
     }
@@ -228,16 +223,13 @@ class PhotoRepository @Inject constructor(
      * Create the internal file for a photo.
      */
     fun createPhotoFile(photo: Photo, source: InputStream?): Long {
+        source ?: return -1L
+
         try {
             val encryptedDestination = vaultFileStorage.openEncryptedOutput(photo.internalFileName)
+                ?: return -1L
 
-            source ?: return -1L
-            encryptedDestination ?: return -1L
-
-            val fileLen = source.copyTo(encryptedDestination)
-            encryptedDestination.lazyClose()
-
-            return fileLen
+            return encryptedDestination.use { source.copyTo(it) }
         } catch (e: IOException) {
             Timber.e("Error while writing file: $e")
             return -1L
@@ -299,26 +291,21 @@ class PhotoRepository @Inject constructor(
      */
     suspend fun exportPhoto(photo: Photo, target: Uri): Boolean = withContext(Dispatchers.IO) {
         try {
-            val inputStream =
-                vaultFileStorage.openEncryptedInput(photo.internalFileName)
-            inputStream ?: return@withContext false
+            val inputStream = vaultFileStorage.openEncryptedInput(photo.internalFileName)
+                ?: return@withContext false
 
-            val outputStream = createExternalOutputStream(photo, target)
-            outputStream ?: return@withContext false
+            inputStream.use { input ->
+                val outputStream = createExternalOutputStream(photo, target)
+                    ?: return@withContext false
 
-            val wrote = suspendCancellableCoroutine { continuation ->
-                val wrote = inputStream.copyTo(outputStream)
-                continuation.resume(wrote)
+                outputStream.use { output -> input.copyTo(output) }
             }
 
-            outputStream.lazyClose()
-
-            var deleted = true
             if (config.deleteExportedFiles) {
-                deleted = safeDeletePhoto(photo)
+                safeDeletePhoto(photo)
+            } else {
+                true
             }
-
-            wrote != -1L && deleted
         } catch (e: IOException) {
             Timber.d("Error exporting file: ${photo.fileName} $e")
             false
