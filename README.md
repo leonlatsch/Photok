@@ -76,6 +76,7 @@ Photok is available in the following languages.
 ![German](https://img.shields.io/badge/German-blue)
 ![Indonesian](https://img.shields.io/badge/Indonesian-blue)
 ![Italian](https://img.shields.io/badge/Italian-blue)
+![Persian](https://img.shields.io/badge/Persian-blue)
 ![Portuguese (Brazil)](https://img.shields.io/badge/Portuguese%20(Brazil)-blue)
 ![Russian](https://img.shields.io/badge/Russian-blue)
 ![Spanish](https://img.shields.io/badge/Spanish-blue)
