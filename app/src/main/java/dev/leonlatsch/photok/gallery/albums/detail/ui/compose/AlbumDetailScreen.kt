@@ -126,21 +126,27 @@ private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
                         exit = fadeOut(),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            var showSortMenu by remember { mutableStateOf(false) }
+                            AnimatedVisibility(
+                                visible = uiState.photos.isNotEmpty(),
+                                enter = fadeIn(),
+                                exit = fadeOut(),
+                            ) {
+                                var showSortMenu by remember { mutableStateOf(false) }
 
-                            SortingMenuIconButton(
-                                config = SortConfig.Album,
-                                sort = uiState.sort,
-                                onClick = { showSortMenu = true }
-                            )
+                                SortingMenuIconButton(
+                                    config = SortConfig.Album,
+                                    sort = uiState.sort,
+                                    onClick = { showSortMenu = true }
+                                )
 
-                            SortingMenu(
-                                config = SortConfig.Album,
-                                expanded = showSortMenu,
-                                onDismissRequest = { showSortMenu = false },
-                                sort = uiState.sort,
-                                onSortChanged = { viewModel.handleUiEvent(AlbumDetailUiEvent.SortChanged(it)) },
-                            )
+                                SortingMenu(
+                                    config = SortConfig.Album,
+                                    expanded = showSortMenu,
+                                    onDismissRequest = { showSortMenu = false },
+                                    sort = uiState.sort,
+                                    onSortChanged = { viewModel.handleUiEvent(AlbumDetailUiEvent.SortChanged(it)) },
+                                )
+                            }
 
                             IconButton(onClick = { showMore = true }) {
                                 Icon(
