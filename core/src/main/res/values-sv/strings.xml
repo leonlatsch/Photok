@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Alla filer</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Skapa ditt första album</string>
+    <string name="albums_empty_title">Skapa ordning i ditt valv</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Sortera dina foton och videor i album så hittar du dem snabbare.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Skapa album</string>
     <string name="gallery_albums_rename_title">Byt namn på album</string>
     <string name="gallery_albums_create_placeholder">Läxor ;)</string>

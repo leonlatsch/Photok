@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Alle Dateien</string>
     <string name="gallery_albums_label">Alben</string>
     <string name="gallery_albums_placeholder">Erstelle dein erstes Album</string>
+    <string name="albums_empty_title">Bring Ordnung in deinen Safe</string>
+    <string name="albums_empty_subtitle">Sortiere deine Fotos und Videos in Alben, um sie schneller wiederzufinden.</string>
     <string name="gallery_albums_create_title">Album erstellen</string>
     <string name="gallery_albums_rename_title">Album Umbenennen</string>
     <string name="gallery_albums_create_placeholder">Hausaufgaben ;)</string>
