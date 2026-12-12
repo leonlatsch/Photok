@@ -79,7 +79,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
-import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import coil.compose.AsyncImagePainter
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
@@ -210,7 +209,6 @@ private fun ReportZoomed(
 fun BoxScope.ImageViewerVideoPage(
     item: ImageViewerItem.Video,
     isCurrentItem: Boolean,
-    videoSurface: VideoSurface,
     exoPlayerState: ExoPlayerState,
     player: Player,
     uiState: ImageViewerUiState,
@@ -223,10 +221,7 @@ fun BoxScope.ImageViewerVideoPage(
 
     ContentFrame(
         player = if (isCurrentItem) player else null,
-        surfaceType = when (videoSurface) {
-            VideoSurface.Texture -> SURFACE_TYPE_TEXTURE_VIEW
-            VideoSurface.Surface -> SURFACE_TYPE_SURFACE_VIEW
-        },
+        surfaceType = SURFACE_TYPE_SURFACE_VIEW,
         shutter = {
             Box(
                 contentAlignment = Alignment.Center,
@@ -563,9 +558,3 @@ fun Long.toVideoTime(): String {
         else -> String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
     }
 }
-
-/**
- * A [VideoSurface.Surface] keeps HDR video, but it ignores the alpha that hides the pager during
- * the shared element transition, so it is only used while no transition runs.
- */
-enum class VideoSurface { Texture, Surface }

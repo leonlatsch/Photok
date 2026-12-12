@@ -17,7 +17,6 @@
 package dev.leonlatsch.photok.imageviewer.ui.compose
 
 import android.view.WindowManager
-import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.background
@@ -39,8 +38,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -66,11 +65,8 @@ import dev.leonlatsch.photok.ui.findWindow
 import dev.leonlatsch.photok.ui.systembars.NavigationBarBackground
 import dev.leonlatsch.photok.ui.systembars.StatusBarBackground
 import dev.leonlatsch.photok.ui.theme.AppTheme
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -297,53 +293,16 @@ fun ImageViewerScreen(
             ?.takeIf { anchoredPhotoUuid !in zoomedPhotoUuids }
         val drawTransitionImage = transitionThumbnail != null && isNavigating
 
-        var videoSurface by remember { mutableStateOf(VideoSurface.Texture) }
-        var closing by remember { mutableStateOf(false) }
-
-        LaunchedEffect(isNavigating) {
-            if (!isNavigating && !closing) {
-                videoSurface = VideoSurface.Surface
-            }
-        }
-
-        LaunchedEffect(closing) {
-            if (!closing) {
-                return@LaunchedEffect
-            }
-
-            if (currentItem is ImageViewerItem.Video && videoSurface == VideoSurface.Surface) {
-                val firstFrameRendered = CompletableDeferred<Unit>()
-                val listener = object : Player.Listener {
-                    override fun onRenderedFirstFrame() {
-                        firstFrameRendered.complete(Unit)
-                    }
-                }
-
-                player.addListener(listener)
-                videoSurface = VideoSurface.Texture
-
-                if (!player.isPlaying) {
-                    player.seekTo((player.currentPosition - 1).coerceAtLeast(0))
-                }
-
-                withTimeoutOrNull(300.milliseconds) {
-                    firstFrameRendered.await()
-                }
-
-                player.removeListener(listener)
-            }
-
-            navigator.goBack()
-        }
-
-        BackHandler(enabled = !closing && currentItem is ImageViewerItem.Video) {
-            closing = true
-        }
-
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
-            modifier = Modifier.alpha(if (drawTransitionImage) 0f else 1f),
+            // Video uses a SurfaceView for HDR, which ignores the alpha of a graphics layer but follows its scale.
+            modifier = Modifier.graphicsLayer {
+                val visibility = if (drawTransitionImage) 0f else 1f
+                alpha = visibility
+                scaleX = visibility
+                scaleY = visibility
+            },
         ) { pageIndex ->
             val item = uiState.items[pageIndex]
 
@@ -359,7 +318,6 @@ fun ImageViewerScreen(
                     is ImageViewerItem.Video -> ImageViewerVideoPage(
                         item = item,
                         isCurrentItem = item.photo.uuid == currentItem?.photo?.uuid,
-                        videoSurface = videoSurface,
                         exoPlayerState = exoPlayerState,
                         player = player,
                         uiState = uiState,
@@ -383,7 +341,7 @@ fun ImageViewerScreen(
             currentItem = currentItem,
             handleUiEvent = handleUiEvent,
             uiState = uiState,
-            onBack = { closing = true },
+            onBack = navigator::goBack,
         )
 
         StatusBarBackground(Color.Black)
