@@ -22,6 +22,7 @@ import coil.decode.VideoFrameDecoder
 import coil.memory.MemoryCache
 import coil.request.CachePolicy
 import coil.util.DebugLogger
+import com.awxkee.jxlcoder.coil.JxlDecoder
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -63,6 +64,7 @@ object ImageLoadingModule {
             add(encryptedImageFetcherFactory)
             add(encryptedImageKeyer)
             add(sessionBoundMemoryCacheInterceptor)
+            add(JxlDecoder.Factory())
         }
         .diskCachePolicy(CachePolicy.DISABLED)
         .diskCache(null)
@@ -78,7 +80,10 @@ object ImageLoadingModule {
     fun provideDefaultImageLoader(
         @ApplicationContext context: Context,
     ): ImageLoader = ImageLoader.Builder(context)
-        .components { add(VideoFrameDecoder.Factory()) }
+        .components {
+            add(VideoFrameDecoder.Factory())
+            add(JxlDecoder.Factory())
+        }
         .diskCachePolicy(CachePolicy.DISABLED)
         .diskCache(null)
         .memoryCachePolicy(CachePolicy.DISABLED)

@@ -38,6 +38,8 @@ class PhotoImportProxyImpl @Inject constructor(
 
             val mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension)
             val type = PhotoType.fromMimeType(mimeType)
+                .takeUnless { it == PhotoType.UNDEFINED }
+                ?: PhotoType.fromFileName(file.name)
             if (type == PhotoType.UNDEFINED) {
                 return@withContext Result.failure(
                     IllegalArgumentException("Unsupported file type: ${file.extension}")
