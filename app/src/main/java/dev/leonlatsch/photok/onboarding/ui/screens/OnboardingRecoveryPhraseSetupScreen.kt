@@ -49,6 +49,7 @@ import dev.leonlatsch.photok.encryption.domain.models.RecoveryPhrase
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.onboarding.ui.OnboardingCardWindowInsets
 import dev.leonlatsch.photok.onboarding.ui.OnboardingRoute
+import dev.leonlatsch.photok.onboarding.ui.OnboardingUiEvent
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingNexButtonBar
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingPageSubtitle
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingPageTitle
@@ -69,7 +70,9 @@ private const val IMAGE_FILE_NAME = "photok-recovery-phrase.jpg"
 
 
 @Composable
-fun OnboardingRecoveryPhraseSetupScreen() {
+fun OnboardingRecoveryPhraseSetupScreen(
+    handleOnboardingUiEvent: (OnboardingUiEvent) -> Unit,
+) {
     val viewModel: OnboardingRecoveryPhraseViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navigator = LocalNavigator.current
@@ -90,7 +93,15 @@ fun OnboardingRecoveryPhraseSetupScreen() {
 
     ObserveAsEvents(viewModel.navigationEvents) { event ->
         when (event) {
-            OnboardingRecoveryPhraseNavigationEvent.Continue -> navigator.navigate(OnboardingRoute.AddFirstPhotos)
+            is OnboardingRecoveryPhraseNavigationEvent.Continue -> {
+                handleOnboardingUiEvent(
+                    OnboardingUiEvent.RecoveryPhraseConfirmed(
+                        savedTo = event.savedTo,
+                        wordCount = event.wordCount,
+                    )
+                )
+                navigator.navigate(OnboardingRoute.AddFirstPhotos)
+            }
             OnboardingRecoveryPhraseNavigationEvent.PickImageFileLocation -> saveImageFileLauncher.launch(
                 IMAGE_FILE_NAME
             )

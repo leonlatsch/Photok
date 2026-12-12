@@ -29,8 +29,6 @@ import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.other.extensions.areBiometricsAvailable
 import dev.leonlatsch.photok.settings.data.Config
-import dev.leonlatsch.photok.telemetry.domain.Signal
-import dev.leonlatsch.photok.telemetry.domain.TelemetryService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -62,7 +60,6 @@ class SetupViewModel @Inject constructor(
     private val config: Config,
     private val vaultService: VaultService,
     private val sessionRepository: SessionRepository,
-    private val telemetryService: TelemetryService,
 ) : ViewModel() {
 
     private val inputs = MutableStateFlow(
@@ -129,10 +126,7 @@ class SetupViewModel @Inject constructor(
 
         inputs.update { it.copy(loading = true) }
 
-        telemetryService.signal(
-            Signal.OnboardingPasswordContinueClicked,
-            mapOf("strengthScore" to uiState.value.passwordStrength?.score.toString()),
-        )
+        val passwordStrengthScore = uiState.value.passwordStrength?.score
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -151,10 +145,10 @@ class SetupViewModel @Inject constructor(
 
                         if (activity.areBiometricsAvailable()) {
                             config.systemOnboardingStep = OnboardingRoute.BiometricUnlock.stepKey()
-                            navigationEventsChannel.trySend(SetupNavigationEvent.SetupBiometricUnlock)
+                            navigationEventsChannel.trySend(SetupNavigationEvent.SetupBiometricUnlock(passwordStrengthScore))
                         } else {
                             config.systemOnboardingStep = OnboardingRoute.RecoveryPhraseSetup.stepKey()
-                            navigationEventsChannel.trySend(SetupNavigationEvent.SetupRecoveryPhrase)
+                            navigationEventsChannel.trySend(SetupNavigationEvent.SetupRecoveryPhrase(passwordStrengthScore))
                         }
 
                         inputs.update { it.copy(loading = false) }

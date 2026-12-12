@@ -54,6 +54,7 @@ import dev.leonlatsch.photok.encryption.domain.models.PasswordStrength
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.onboarding.ui.OnboardingCardWindowInsets
 import dev.leonlatsch.photok.onboarding.ui.OnboardingRoute
+import dev.leonlatsch.photok.onboarding.ui.OnboardingUiEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupNavigationEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupUiEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupUiState
@@ -74,6 +75,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun OnboardingSetupPasswordScreen(
+    handleOnboardingUiEvent: (OnboardingUiEvent) -> Unit,
     viewModel: SetupViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -85,12 +87,14 @@ fun OnboardingSetupPasswordScreen(
 
     ObserveAsEvents(viewModel.navigationEvents) { event ->
         when (event) {
-            SetupNavigationEvent.SetupRecoveryPhrase -> {
+            is SetupNavigationEvent.SetupRecoveryPhrase -> {
+                handleOnboardingUiEvent(OnboardingUiEvent.PasswordSet(event.passwordStrengthScore))
                 activity?.hideKeyboard()
                 navigator.navigate(OnboardingRoute.RecoveryPhraseSetup)
             }
 
-            SetupNavigationEvent.SetupBiometricUnlock -> {
+            is SetupNavigationEvent.SetupBiometricUnlock -> {
+                handleOnboardingUiEvent(OnboardingUiEvent.PasswordSet(event.passwordStrengthScore))
                 activity?.hideKeyboard()
                 navigator.navigate(OnboardingRoute.BiometricUnlock)
             }

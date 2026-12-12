@@ -16,7 +16,9 @@
 
 package dev.leonlatsch.photok.onboarding.ui
 
+import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.pro.navigation.ProRoute
+import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedTo
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.telemetry.domain.Signal
 import dev.leonlatsch.photok.telemetry.domain.TelemetryService
@@ -106,6 +108,97 @@ class OnboardingViewModelTest {
         assertFalse(config.systemFirstStart)
         assertNull(config.systemOnboardingStep)
         verify { telemetryService.signal(Signal.OnboardingFinished, any()) }
+    }
+
+    @Test
+    fun `finish sends the collected decisions`() = runTest {
+        config.systemOnboardingStep = null
+        val viewModel = createViewModel()
+
+        viewModel.handleUiEvent(OnboardingUiEvent.PasswordSet(strengthScore = 3))
+        viewModel.handleUiEvent(OnboardingUiEvent.BiometricGlyphClicked)
+        viewModel.handleUiEvent(
+            OnboardingUiEvent.RecoveryPhraseConfirmed(
+                savedTo = RecoveryPhraseSavedTo.Clipboard,
+                wordCount = Bip39WordCount.TwentyFour,
+            )
+        )
+        viewModel.handleUiEvent(OnboardingUiEvent.ImportClicked)
+        viewModel.handleUiEvent(OnboardingUiEvent.Finish)
+
+        verify {
+            telemetryService.signal(
+                Signal.OnboardingFinished,
+                mapOf(
+                    "resumed" to "false",
+                    "passwordStrengthScore" to "3",
+                    "biometricEnabledVia" to "glyph",
+                    "recoveryPhraseSavedTo" to "clipboard",
+                    "recoveryPhraseWordCount" to "24",
+                    "importClicked" to "true",
+                ),
+            )
+        }
+    }
+
+    @Test
+    fun `finish after resume sends the decisions collected before the restart`() = runTest {
+        config.systemOnboardingStep = null
+        val firstViewModel = createViewModel()
+        firstViewModel.handleUiEvent(OnboardingUiEvent.PasswordSet(strengthScore = 2))
+        firstViewModel.handleUiEvent(OnboardingUiEvent.BiometricEnableButtonClicked)
+        firstViewModel.handleUiEvent(
+            OnboardingUiEvent.RecoveryPhraseConfirmed(
+                savedTo = null,
+                wordCount = Bip39WordCount.Twelve,
+            )
+        )
+        firstViewModel.handleUiEvent(OnboardingUiEvent.StepChanged(OnboardingRoute.AddFirstPhotos))
+
+        val resumedViewModel = createViewModel()
+        resumedViewModel.handleUiEvent(OnboardingUiEvent.ImportClicked)
+        resumedViewModel.handleUiEvent(OnboardingUiEvent.Finish)
+
+        verify {
+            telemetryService.signal(
+                Signal.OnboardingFinished,
+                mapOf(
+                    "resumed" to "true",
+                    "passwordStrengthScore" to "2",
+                    "biometricEnabledVia" to "button",
+                    "recoveryPhraseSavedTo" to "none",
+                    "recoveryPhraseWordCount" to "12",
+                    "importClicked" to "true",
+                ),
+            )
+        }
+        assertNull(config.systemOnboardingPasswordStrengthScore)
+        assertNull(config.systemOnboardingBiometricEnabledVia)
+        assertNull(config.systemOnboardingRecoveryPhraseSavedTo)
+        assertNull(config.systemOnboardingRecoveryPhraseWordCount)
+        assertFalse(config.systemOnboardingImportClicked)
+    }
+
+    @Test
+    fun `finish after resume marks missing decisions as unknown`() = runTest {
+        config.systemOnboardingStep = OnboardingRoute.Done.stepKey()
+        val viewModel = createViewModel()
+
+        viewModel.handleUiEvent(OnboardingUiEvent.Finish)
+
+        verify {
+            telemetryService.signal(
+                Signal.OnboardingFinished,
+                mapOf(
+                    "resumed" to "true",
+                    "passwordStrengthScore" to "unknown",
+                    "biometricEnabledVia" to "none",
+                    "recoveryPhraseSavedTo" to "unknown",
+                    "recoveryPhraseWordCount" to "unknown",
+                    "importClicked" to "false",
+                ),
+            )
+        }
     }
 
     private fun createViewModel() = OnboardingViewModel(
