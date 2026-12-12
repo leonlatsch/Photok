@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.imageviewer.ui.compose
 
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.background
@@ -65,8 +66,11 @@ import dev.leonlatsch.photok.ui.findWindow
 import dev.leonlatsch.photok.ui.systembars.NavigationBarBackground
 import dev.leonlatsch.photok.ui.systembars.StatusBarBackground
 import dev.leonlatsch.photok.ui.theme.AppTheme
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(UnstableApi::class)
 @Composable
@@ -293,6 +297,49 @@ fun ImageViewerScreen(
             ?.takeIf { anchoredPhotoUuid !in zoomedPhotoUuids }
         val drawTransitionImage = transitionThumbnail != null && isNavigating
 
+        var videoSurface by remember { mutableStateOf(VideoSurface.Texture) }
+        var closing by remember { mutableStateOf(false) }
+
+        LaunchedEffect(isNavigating) {
+            if (!isNavigating && !closing) {
+                videoSurface = VideoSurface.Surface
+            }
+        }
+
+        LaunchedEffect(closing) {
+            if (!closing) {
+                return@LaunchedEffect
+            }
+
+            if (currentItem is ImageViewerItem.Video && videoSurface == VideoSurface.Surface) {
+                val firstFrameRendered = CompletableDeferred<Unit>()
+                val listener = object : Player.Listener {
+                    override fun onRenderedFirstFrame() {
+                        firstFrameRendered.complete(Unit)
+                    }
+                }
+
+                player.addListener(listener)
+                videoSurface = VideoSurface.Texture
+
+                if (!player.isPlaying) {
+                    player.seekTo((player.currentPosition - 1).coerceAtLeast(0))
+                }
+
+                withTimeoutOrNull(300.milliseconds) {
+                    firstFrameRendered.await()
+                }
+
+                player.removeListener(listener)
+            }
+
+            navigator.goBack()
+        }
+
+        BackHandler(enabled = !closing && currentItem is ImageViewerItem.Video) {
+            closing = true
+        }
+
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
@@ -312,6 +359,7 @@ fun ImageViewerScreen(
                     is ImageViewerItem.Video -> ImageViewerVideoPage(
                         item = item,
                         isCurrentItem = item.photo.uuid == currentItem?.photo?.uuid,
+                        videoSurface = videoSurface,
                         exoPlayerState = exoPlayerState,
                         player = player,
                         uiState = uiState,
@@ -335,7 +383,7 @@ fun ImageViewerScreen(
             currentItem = currentItem,
             handleUiEvent = handleUiEvent,
             uiState = uiState,
-            onBack = navigator::goBack,
+            onBack = { closing = true },
         )
 
         StatusBarBackground(Color.Black)
