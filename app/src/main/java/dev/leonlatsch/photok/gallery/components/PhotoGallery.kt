@@ -80,6 +80,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
+import dev.leonlatsch.photok.imageviewer.ui.compose.RenamePhotoDialog
 import dev.leonlatsch.photok.imageviewer.ui.compose.photoSharedElement
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
@@ -87,11 +89,14 @@ import dev.leonlatsch.photok.pro.paywall.ui.components.ProGalleryBanner
 import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.transcoding.compose.model.EncryptedImageRequestData
 import dev.leonlatsch.photok.transcoding.compose.rememberEncryptedImagePainter
+import dev.leonlatsch.photok.ui.ObserveAsEvents
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
 import dev.leonlatsch.photok.ui.components.MagicFab
 import dev.leonlatsch.photok.ui.components.MultiSelectionMenu
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 private const val PORTRAIT_COLUMN_COUNT = 3
 private const val LANDSCAPE_COLUMN_COUNT = 6
@@ -104,6 +109,9 @@ fun PhotoGallery(
     multiSelectionState: MultiSelectionState,
     onOpenPhoto: (PhotoTile) -> Unit,
     onExport: (Uri?) -> Unit,
+    onRename: (String, String) -> Unit,
+    renameErrors: Flow<ImageViewerRenameError>,
+    renameSuccesses: Flow<Unit>,
     onDelete: () -> Unit,
     onImportChoice: (ImportChoice) -> Unit,
     additionalMultiSelectionActions: @Composable (ColumnScope.() -> Unit),
@@ -156,6 +164,10 @@ fun PhotoGallery(
             albumName = albumName,
         )
 
+        var showRenameDialog by remember {
+            mutableStateOf(false)
+        }
+
         var showDeleteConfirmationDialog by remember {
             mutableStateOf(false)
         }
@@ -185,6 +197,26 @@ fun PhotoGallery(
                 multiSelectionState.cancelSelection()
             }
         )
+
+        RenamePhotoDialog(
+            show = showRenameDialog,
+            suggestedBaseName = "",
+            renameErrors = renameErrors,
+            onConfirm = { baseName ->
+                run {
+                    val photo = multiSelectionState.selectedItems.value[0]
+                    onRename(photo, baseName)
+                }
+            },
+            onDismissRequest = {
+                showRenameDialog = false
+            }
+        )
+
+        ObserveAsEvents(renameSuccesses) {
+            showRenameDialog = false
+            multiSelectionState.cancelSelection()
+        }
 
         ConfirmationDialog(
             show = showExportConfirmationDialog,
@@ -222,6 +254,21 @@ fun PhotoGallery(
                     multiSelectionState.dismissMore()
                 },
             )
+            if (multiSelectionState.selectedItems.value.size == 1) {
+                DropdownMenuItem(
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_edit),
+                            contentDescription = null,
+                        )
+                    },
+                    text = { Text(stringResource(R.string.common_rename)) },
+                    onClick = {
+                        showRenameDialog = true
+                        multiSelectionState.dismissMore()
+                    },
+                )
+            }
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
@@ -481,7 +528,7 @@ private fun GalleryPhotoTile(
             visible = multiSelectionActive && selected,
             enter = scaleIn(),
             exit = scaleOut(),
-            ) {
+        ) {
             Icon(
                 painter = painterResource(R.drawable.ic_check_circle),
                 contentDescription = null,
@@ -516,6 +563,11 @@ private fun PhotoGridPreview() {
                     allItems = listOf("1", "2", "3"),
                 ),
                 onOpenPhoto = {},
+                onRename = {
+                    photo, newName -> run {}
+                },
+                renameErrors = flowOf(),
+                renameSuccesses = flowOf(),
                 onDelete = {},
                 onExport = {},
                 onImportChoice = {},
@@ -548,6 +600,11 @@ private fun PhotoGridPreviewWithSelection() {
                     selectItem("3")
                 },
                 onOpenPhoto = {},
+                onRename = {
+                    photo, newName -> run {}
+                },
+                renameErrors = flowOf(),
+                renameSuccesses = flowOf(),
                 onDelete = {},
                 onExport = {},
                 onImportChoice = {},

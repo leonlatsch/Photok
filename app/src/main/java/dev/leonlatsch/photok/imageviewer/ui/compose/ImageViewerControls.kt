@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.gallery.components.AlbumPickerDialog
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
+import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiEvent
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiState
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
@@ -77,6 +78,7 @@ import dev.leonlatsch.photok.ui.components.ConfirmationDialog
 import dev.leonlatsch.photok.ui.components.RoundedDropdownMenu
 import dev.leonlatsch.photok.ui.theme.Dimens
 import dev.leonlatsch.photok.uicomponnets.Dialogs
+import kotlinx.coroutines.flow.Flow
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -85,6 +87,7 @@ fun ImageViewerControls(
     currentItem: ImageViewerItem?,
     uiState: ImageViewerUiState,
     handleUiEvent: (ImageViewerUiEvent) -> Unit,
+    renameErrors: Flow<ImageViewerRenameError>,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -308,6 +311,25 @@ fun ImageViewerControls(
                 handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
             },
         )
+
+        RenamePhotoDialog(
+            show = uiState.inputs.currentDialog == ImageViewerUiState.Dialog.Rename,
+            suggestedBaseName = uiState.inputs.renameSuggestedBaseName,
+            renameErrors = renameErrors,
+            onDismissRequest = {
+                handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
+            },
+            onConfirm = { baseName ->
+                currentItem?.let {
+                    handleUiEvent(
+                        ImageViewerUiEvent.ConfirmRename(
+                            item = it,
+                            baseName = baseName,
+                        )
+                    )
+                }
+            },
+        )
     }
 }
 
@@ -507,13 +529,16 @@ private fun MoreMenu(
         )
     }
 
-    currentItem?.let {
+    currentItem?.let { item ->
         ImageDetailsSheet(
             visible = uiState.inputs.currentDialog == ImageViewerUiState.Dialog.DetailsSheet,
             onDismissRequest = {
                 handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
             },
-            photo = it.photo
+            photo = item.photo,
+            onRename = {
+                handleUiEvent(ImageViewerUiEvent.ShowRename(item))
+            },
         )
     }
 }

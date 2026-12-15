@@ -133,6 +133,8 @@ fun GalleryScreen(
                 GalleryContent(
                     uiState = contentUiState,
                     handleUiEvent = { viewModel.handleUiEvent(it) },
+                    renameErrors = viewModel.renameErrorEvents,
+                    renameSuccesses = viewModel.renameSuccessEvents,
                     multiSelectionState = multiSelectionState,
                     modifier = modifier,
                     contentPadding = mainMenuPadding,
