@@ -47,6 +47,7 @@ import javax.inject.Singleton
 
 private const val THUMBNAIL_SIZE = 720
 private const val THUMBNAIL_QUALITY = 80
+private const val THUMBNAIL_MAX_ASPECT_RATIO = 4
 
 private const val MAX_PARALLEL_CREATIONS_FROM_VAULT = 2
 private const val LOCK_STRIPES = 64
@@ -147,9 +148,24 @@ class ThumbnailGenerator @Inject constructor(
 
     private suspend fun decode(loader: ImageLoader, request: ImageRequest): Result<Bitmap> =
         when (val result = loader.execute(request)) {
-            is SuccessResult -> runCatching { result.drawable.toBitmap() }
+            is SuccessResult -> runCatching { result.drawable.toBitmap().cropToMaxAspectRatio() }
             is ErrorResult -> Result.failure(result.throwable)
         }
+
+    private fun Bitmap.cropToMaxAspectRatio(): Bitmap {
+        val maxLongSide = minOf(width, height) * THUMBNAIL_MAX_ASPECT_RATIO
+        if (width <= maxLongSide && height <= maxLongSide) return this
+
+        val croppedWidth = minOf(width, maxLongSide)
+        val croppedHeight = minOf(height, maxLongSide)
+        return Bitmap.createBitmap(
+            this,
+            (width - croppedWidth) / 2,
+            (height - croppedHeight) / 2,
+            croppedWidth,
+            croppedHeight,
+        )
+    }
 
     private suspend fun write(uuid: String, bitmap: Bitmap) = withContext(Dispatchers.IO) {
         val tmpPath = ThumbnailFiles.tmpPath(uuid)

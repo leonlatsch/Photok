@@ -39,12 +39,6 @@ enum class Signal {
     PaywallPurchaseFailed,
     PaywallDismissed,
 
-    // Onboarding funnel
-    OnboardingWelcomeGetStartedClicked,
-    OnboardingPasswordContinueClicked,
-    OnboardingBiometricEnableClicked,
-    OnboardingRecoveryPhraseContinueClicked,
-    OnboardingAddPhotosImportClicked,
     OnboardingFinished,
 }
 

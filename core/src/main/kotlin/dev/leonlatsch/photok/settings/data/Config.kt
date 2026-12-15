@@ -73,6 +73,29 @@ class Config(context: Context) {
         set(value) = putString(SYSTEM_ONBOARDING_STEP, value)
 
     /**
+     * Telemetry values collected during the onboarding, kept so a resumed onboarding still reports them.
+     */
+    var systemOnboardingPasswordStrengthScore: Int?
+        get() = getIntOrNull(SYSTEM_ONBOARDING_PASSWORD_STRENGTH_SCORE)
+        set(value) = putIntOrNull(SYSTEM_ONBOARDING_PASSWORD_STRENGTH_SCORE, value)
+
+    var systemOnboardingBiometricEnabledVia: String?
+        get() = getString(SYSTEM_ONBOARDING_BIOMETRIC_ENABLED_VIA, null)
+        set(value) = putString(SYSTEM_ONBOARDING_BIOMETRIC_ENABLED_VIA, value)
+
+    var systemOnboardingRecoveryPhraseSavedTo: String?
+        get() = getString(SYSTEM_ONBOARDING_RECOVERY_PHRASE_SAVED_TO, null)
+        set(value) = putString(SYSTEM_ONBOARDING_RECOVERY_PHRASE_SAVED_TO, value)
+
+    var systemOnboardingRecoveryPhraseWordCount: Int?
+        get() = getIntOrNull(SYSTEM_ONBOARDING_RECOVERY_PHRASE_WORD_COUNT)
+        set(value) = putIntOrNull(SYSTEM_ONBOARDING_RECOVERY_PHRASE_WORD_COUNT, value)
+
+    var systemOnboardingImportClicked: Boolean
+        get() = getBoolean(SYSTEM_ONBOARDING_IMPORT_CLICKED, SYSTEM_ONBOARDING_IMPORT_CLICKED_DEFAULT)
+        set(value) = putBoolean(SYSTEM_ONBOARDING_IMPORT_CLICKED, value)
+
+    /**
      * True if a recovery phrase was created for an existing vault and has not been shown to the user yet.
      */
     var systemShowRecoveryPhraseSheet: Boolean
@@ -313,6 +336,12 @@ class Config(context: Context) {
         const val SYSTEM_FIRST_START_DEFAULT = true
 
         const val SYSTEM_ONBOARDING_STEP = "system^onboardingStep"
+        const val SYSTEM_ONBOARDING_PASSWORD_STRENGTH_SCORE = "system^onboardingPasswordStrengthScore"
+        const val SYSTEM_ONBOARDING_BIOMETRIC_ENABLED_VIA = "system^onboardingBiometricEnabledVia"
+        const val SYSTEM_ONBOARDING_RECOVERY_PHRASE_SAVED_TO = "system^onboardingRecoveryPhraseSavedTo"
+        const val SYSTEM_ONBOARDING_RECOVERY_PHRASE_WORD_COUNT = "system^onboardingRecoveryPhraseWordCount"
+        const val SYSTEM_ONBOARDING_IMPORT_CLICKED = "system^onboardingImportClicked"
+        const val SYSTEM_ONBOARDING_IMPORT_CLICKED_DEFAULT = false
 
         const val SYSTEM_SHOW_RECOVERY_PHRASE_SHEET = "system^showRecoveryPhraseSheet"
         const val SYSTEM_SHOW_RECOVERY_PHRASE_SHEET_DEFAULT = false

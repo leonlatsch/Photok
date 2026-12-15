@@ -74,6 +74,7 @@ import dev.leonlatsch.photok.model.repositories.ImportSource
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.onboarding.ui.AddFirstPhotosViewModel
 import dev.leonlatsch.photok.onboarding.ui.OnboardingCardWindowInsets
+import dev.leonlatsch.photok.onboarding.ui.OnboardingUiEvent
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingNexButtonBar
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingPageSubtitle
 import dev.leonlatsch.photok.onboarding.ui.components.OnboardingPageTitle
@@ -88,12 +89,14 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
-fun OnboardingAddFirstPhotosScreen() {
+fun OnboardingAddFirstPhotosScreen(
+    handleOnboardingUiEvent: (OnboardingUiEvent) -> Unit,
+) {
     val viewModel: AddFirstPhotosViewModel = hiltViewModel()
 
     OnboardingAddFirstPhotosContent(
         nextRoute = viewModel::nextRoute,
-        onImportClicked = viewModel::onImportClicked,
+        onImportClicked = { handleOnboardingUiEvent(OnboardingUiEvent.ImportClicked) },
     )
 }
 

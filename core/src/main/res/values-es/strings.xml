@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Todos los archivos</string>
     <string name="gallery_albums_label">Álbumes</string>
     <string name="gallery_albums_placeholder">Crea tu primer álbum</string>
+    <string name="albums_empty_title">Pon orden en tu baúl</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Organiza tus fotos y vídeos en álbumes para encontrarlos más rápido.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Crear álbum</string>
     <string name="gallery_albums_rename_title">Renombrar álbum</string>
     <string name="gallery_albums_create_placeholder">Tarea ;)</string> 
@@ -346,18 +348,17 @@
     <string name="news_change_kind_new">Nuevo</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">Mejorado</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">Corregido</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">Un look totalmente nuevo</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok tiene un diseño completamente renovado, a juego con Photok para iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">Un icono de app totalmente nuevo</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">Un mosaico de fotos interactivo</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">Nuevas pantallas de bienvenida y desbloqueo</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">Las fotos y los vídeos se amplían con fluidez de la galería al visor</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">Ajustes más ordenados</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">Una nueva estructura con las secciones General, Avanzado y Soporte y una nueva página de Agradecimientos.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">Mira de dónde viene una copia</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">Consulta en qué plataforma se creó una copia de seguridad antes de restaurarla.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Correcciones y mejoras</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">Muchos pequeños arreglos y pulidos en toda la app.</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_highlight_title">Calidad sin concesiones</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">Tus fotos y vídeos más grandes ahora se ven como deben.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">Zoom nítido para PNG, JPEG y HEIC: solo se carga la parte visible a resolución completa</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">Las fotos grandes de hasta 200 MP se abren de forma fiable</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">Los vídeos HDR se reproducen con todo su brillo y color</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">Nuevos idiomas</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok ya está disponible en persa y en chino tradicional (Taiwán).</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">Copias de seguridad más fiables</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">Las copias de seguridad, importaciones y exportaciones ahora son más robustas.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">Pantallas vacías interactivas</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">Las galerías y álbumes vacíos ahora muestran una pila de fotos que puedes tocar y lanzar.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Bienvenido a</string>

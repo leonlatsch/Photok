@@ -14,27 +14,11 @@
  *   limitations under the License.
  */
 
-package dev.leonlatsch.photok.other.extensions
+package dev.leonlatsch.photok.transcoding.compose
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import java.io.InputStream
-import java.io.OutputStream
-import javax.crypto.CipherInputStream
+import androidx.compose.runtime.staticCompositionLocalOf
+import dev.leonlatsch.photok.transcoding.data.SubSamplingImageSourceFactory
 
-/**
- * Schedule a InputStream to be closed by the [Dispatchers.IO]
- * For use in suspend fun.
- */
-fun InputStream.lazyClose() = GlobalScope.launch(Dispatchers.IO) {
-    close()
-}
-
-/**
- * Schedule a OutputStream to be closed by the [Dispatchers.IO].
- * For use in suspend fun.
- */
-fun OutputStream.lazyClose() = GlobalScope.launch(Dispatchers.IO) {
-    close()
+val LocalSubSamplingImageSourceFactory = staticCompositionLocalOf<SubSamplingImageSourceFactory> {
+    error("LocalSubSamplingImageSourceFactory not provided")
 }

@@ -21,6 +21,7 @@ import com.google.gson.Gson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.leonlatsch.photok.backup.data.BackupMetaData
 import dev.leonlatsch.photok.io.IO
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.entity.Photo
 import timber.log.Timber
 import java.io.ByteArrayInputStream
@@ -37,7 +38,7 @@ class BackupStrategyImpl @Inject constructor(
     override suspend fun writePhotoToBackup(
         photo: Photo,
         zipOutputStream: ZipOutputStream
-    ): Result<Unit> {
+    ): ZipEntryResult {
         val fileNames = listOf(
             photo.internalFileName,
             photo.internalVideoPreviewFileName,
@@ -50,28 +51,31 @@ class BackupStrategyImpl @Inject constructor(
                 context.openFileInput(fileName)
             } catch (e: Exception) {
                 Timber.e(e, "Could not open internal file $fileName")
-                return Result.failure(e)
+                return ZipEntryResult.InputFailed(e)
             }
 
-            io.zip.writeZipEntry(fileName, inputStream, zipOutputStream)
-                .onFailure { return Result.failure(it) }
+            when (val result = io.zip.writeZipEntry(fileName, inputStream, zipOutputStream)) {
+                ZipEntryResult.Written -> Unit
+                is ZipEntryResult.InputFailed -> return result
+                is ZipEntryResult.OutputFailed -> return result
+            }
         }
 
-        return Result.success(Unit)
+        return ZipEntryResult.Written
     }
 
-    override suspend fun createMetaFileInBackup(zipOutputStream: ZipOutputStream): Result<Unit> {
-        return try {
-            val backupMetaData = dumpDatabaseUseCase(BackupMetaData.CURRENT_BACKUP_VERSION)
-            val metaBytes = gson.toJson(backupMetaData).toByteArray()
-
-            io.zip.writeZipEntry(
-                BackupMetaData.FILE_NAME,
-                ByteArrayInputStream(metaBytes),
-                zipOutputStream,
-            )
+    override suspend fun createMetaFileInBackup(zipOutputStream: ZipOutputStream): ZipEntryResult {
+        val metaBytes = try {
+            gson.toJson(dumpDatabaseUseCase(BackupMetaData.CURRENT_BACKUP_VERSION)).toByteArray()
         } catch (e: Exception) {
-            Result.failure(e)
+            Timber.e(e, "Could not dump the database for the backup")
+            return ZipEntryResult.InputFailed(e)
         }
+
+        return io.zip.writeZipEntry(
+            BackupMetaData.FILE_NAME,
+            ByteArrayInputStream(metaBytes),
+            zipOutputStream,
+        )
     }
 }

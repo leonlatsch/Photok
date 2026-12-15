@@ -1,0 +1,9 @@
+- Subamostragem para PNG, JPEG e HEIC: no zoom, só a área visível é decodificada em resolução total e fotos grandes ficam nítidas
+- Fotos de até 200 MP exibidas de forma mais confiável
+- Reprodução de vídeos HDR
+- Estados vazios interativos na galeria e álbuns
+- Novos idiomas: persa e chinês tradicional (Taiwan)
+- Corrigidos backups incompletos e arquivos perdidos ao importar/exportar
+- Corrigido travamento com imagens muito altas
+- Ícone um pouco maior, como no iOS
+- Correções e melhorias

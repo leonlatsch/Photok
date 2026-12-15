@@ -29,6 +29,9 @@ data class OnboardingRecoveryPhraseUiState(
 )
 
 sealed interface OnboardingRecoveryPhraseNavigationEvent {
-    data object Continue : OnboardingRecoveryPhraseNavigationEvent
+    data class Continue(
+        val savedTo: RecoveryPhraseSavedTo?,
+        val wordCount: Bip39WordCount,
+    ) : OnboardingRecoveryPhraseNavigationEvent
     data object PickImageFileLocation : OnboardingRecoveryPhraseNavigationEvent
 }

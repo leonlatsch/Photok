@@ -17,26 +17,33 @@
 package dev.leonlatsch.photok.backup.domain
 
 import android.content.Context
+import android.net.Uri
 import androidx.room.Room
 import com.google.gson.GsonBuilder
 import dev.leonlatsch.photok.backup.data.BackupMetaData
 import dev.leonlatsch.photok.backup.data.ReadBackupMetadataUseCase
 import dev.leonlatsch.photok.backup.data.toBackup
+import dev.leonlatsch.photok.backup.ui.BackupViewModel
+import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.crypto.CbcCryptoEngine
 import dev.leonlatsch.photok.encryption.domain.crypto.KeyGen
 import dev.leonlatsch.photok.encryption.domain.models.Algorithm
 import dev.leonlatsch.photok.encryption.domain.models.Kdf
+import dev.leonlatsch.photok.encryption.domain.models.VaultProtection
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionParams
+import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.io.IO
 import dev.leonlatsch.photok.io.VaultFileStorage
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.PhotokDatabase
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.model.database.entity.internalFileName
 import dev.leonlatsch.photok.model.database.entity.internalVideoPreviewFileName
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
+import dev.leonlatsch.photok.uicomponnets.base.processdialogs.ProcessState
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -54,7 +61,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
@@ -142,6 +151,43 @@ class BackupRoundTripTest {
                 plaintext.getValue(photo.uuid),
                 bytes,
             )
+        }
+    }
+
+    @Test
+    fun `a backup written to a real file restores the files it was created from`() = runTest {
+        val file = File(context.cacheDir, "backup.zip").apply { delete() }
+        val viewModel = backupViewModel(Uri.fromFile(file))
+
+        viewModel.preProcess()
+        for (item in viewModel.items) {
+            viewModel.processItem(item)
+            viewModel.current++
+        }
+        viewModel.postProcess()
+
+        assertEquals(ProcessState.FINISHED, viewModel.processState)
+        assertFalse(viewModel.failuresOccurred)
+
+        val entryNames = ZipFile(file).use { zip -> zip.entries().toList().map { it.name } }
+        assertEquals(
+            listOf(BackupMetaData.FILE_NAME) +
+                photos.map { it.internalFileName } +
+                video.internalVideoPreviewFileName,
+            entryNames.sortedBy { it != BackupMetaData.FILE_NAME },
+        )
+
+        val result = restoreBackup(file.readBytes(), RestoreDuplicates.Skip(emptySet()))
+
+        assertEquals(2, result.filesRestored)
+        assertEquals(emptyList<FailedFile>(), result.failedFiles)
+
+        val targetStorage = vaultFileStorage(targetSession)
+        for (photo in photos) {
+            val bytes = targetStorage.openEncryptedInput(photo.internalFileName)!!
+                .use { it.readBytes() }
+
+            assertArrayEquals(plaintext.getValue(photo.uuid), bytes)
         }
     }
 
@@ -287,9 +333,9 @@ class BackupRoundTripTest {
         val out = ByteArrayOutputStream()
 
         ZipOutputStream(out).use { zip ->
-            backupStrategy.createMetaFileInBackup(zip).getOrThrow()
+            assertEquals(ZipEntryResult.Written, backupStrategy.createMetaFileInBackup(zip))
             for (photo in photos) {
-                backupStrategy.writePhotoToBackup(photo, zip).getOrThrow()
+                assertEquals(ZipEntryResult.Written, backupStrategy.writePhotoToBackup(photo, zip))
             }
         }
 
@@ -333,6 +379,25 @@ class BackupRoundTripTest {
         cryptoEngine = cryptoEngine,
         app = RuntimeEnvironment.getApplication(),
     )
+
+    private fun backupViewModel(uri: Uri) = BackupViewModel(
+        app = RuntimeEnvironment.getApplication(),
+        photoRepository = mockk { coEvery { findAllPhotosByImportDateDesc() } returns photos },
+        io = io,
+        defaultBackupStrategy = backupStrategy,
+        legacyBackupStrategy = mockk(),
+        vaultProtectionRepository = mockk<VaultProtectionRepository> {
+            coEvery { getProtection(VaultProtectionType.Password) } returns VaultProtection(
+                id = "protection",
+                type = VaultProtectionType.Password,
+                wrappedVMK = ByteArray(32),
+                params = metaData().params,
+            )
+        },
+    ).apply {
+        this.uri = uri
+        strategyName = BackupStrategy.Name.Default
+    }
 
     private fun photoRepository() = mockk<PhotoRepository> {
         coEvery { insert(any()) } answers {

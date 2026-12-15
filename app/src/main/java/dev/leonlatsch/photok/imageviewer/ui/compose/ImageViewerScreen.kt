@@ -31,14 +31,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -49,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import androidx.media3.common.Player.COMMAND_SET_SPEED_AND_PITCH
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
@@ -95,6 +97,11 @@ fun ImageViewerScreen(
         val player = remember {
             ExoPlayer.Builder(context)
                 .setMediaSourceFactory(viewModel.mediaSourceFactory)
+                .setLoadControl(
+                    DefaultLoadControl.Builder()
+                        .setTargetBufferBytes(VIDEO_BUFFER_BYTES)
+                        .build()
+                )
                 .build()
         }
 
@@ -114,11 +121,15 @@ fun ImageViewerScreen(
             }
         }
 
-        val pagerState = rememberPagerState { uiState.items.size }
+        val itemsLoaded = uiState.items.isNotEmpty()
+        val pagerState = key(itemsLoaded) {
+            val initialPage = uiState.items.indexOfFirst { it.photo.uuid == photoUuid }
+            rememberPagerState(initialPage = initialPage.coerceAtLeast(0)) { uiState.items.size }
+        }
         var anchoredPhotoUuid by rememberSaveable(photoUuid) { mutableStateOf(photoUuid) }
         var pagerInitialized by rememberSaveable(photoUuid) { mutableStateOf(false) }
 
-        val currentItem by remember {
+        val currentItem by remember(pagerState) {
             derivedStateOf {
                 uiState.items.find { it.photo.uuid == anchoredPhotoUuid }
                     ?: uiState.items.getOrNull(pagerState.settledPage)
@@ -292,7 +303,13 @@ fun ImageViewerScreen(
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
-            modifier = Modifier.alpha(if (drawTransitionImage) 0f else 1f),
+            // Video uses a SurfaceView for HDR, which ignores the alpha of a graphics layer but follows its scale.
+            modifier = Modifier.graphicsLayer {
+                val visibility = if (drawTransitionImage) 0f else 1f
+                alpha = visibility
+                scaleX = visibility
+                scaleY = visibility
+            },
         ) { pageIndex ->
             val item = uiState.items[pageIndex]
 
@@ -369,3 +386,9 @@ private fun ControlsPreview() {
         }
     }
 }
+
+/**
+ * ExoPlayer's default budget is ~140MB of Java heap, which leaves no room to decrypt a large image
+ * on the neighbouring page into memory. The video is read from local storage, so a small buffer is enough.
+ */
+private const val VIDEO_BUFFER_BYTES = 16 * 1024 * 1024

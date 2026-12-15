@@ -25,9 +25,9 @@ import dev.leonlatsch.photok.backup.domain.LegacyBackupStrategyImpl
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.io.IO
+import dev.leonlatsch.photok.io.ZipEntryResult
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
-import dev.leonlatsch.photok.other.extensions.lazyClose
 import dev.leonlatsch.photok.uicomponnets.base.processdialogs.BaseProcessViewModel
 import dev.leonlatsch.photok.uicomponnets.base.processdialogs.ProcessState
 import timber.log.Timber
@@ -91,12 +91,19 @@ class BackupViewModel @Inject constructor(
             return
         }
 
-        strategy.createMetaFileInBackup(zip)
-            .onFailure {
-                Timber.e(it, "Error writing meta file to backup")
+        when (val result = strategy.createMetaFileInBackup(zip)) {
+            ZipEntryResult.Written -> Unit
+            is ZipEntryResult.InputFailed -> {
+                Timber.e(result.error, "Could not create the meta file for the backup")
                 fail()
                 return
             }
+            is ZipEntryResult.OutputFailed -> {
+                Timber.e(result.error, "Could not write the meta file to the backup")
+                fail()
+                return
+            }
+        }
 
         super.preProcess()
     }
@@ -104,15 +111,21 @@ class BackupViewModel @Inject constructor(
     override suspend fun processItem(item: Photo) {
         val zip = zipOutputStream ?: return
 
-        strategy.writePhotoToBackup(item, zip)
-            .onFailure {
-                Timber.e(it, "Error writing photo to backup")
+        when (val result = strategy.writePhotoToBackup(item, zip)) {
+            ZipEntryResult.Written -> Unit
+            is ZipEntryResult.InputFailed -> {
+                Timber.e(result.error, "Could not read photo ${item.uuid} for the backup")
                 failuresOccurred = true
             }
+            is ZipEntryResult.OutputFailed -> {
+                Timber.e(result.error, "Could not write to the backup file, stopping")
+                fail()
+            }
+        }
     }
 
     override suspend fun postProcess() {
-        zipOutputStream?.lazyClose()
+        zipOutputStream?.let { finishZip(it) }
 
         // meta.json is written first and lists every photo. A backup that stopped early would
         // still close into a valid looking zip, so delete it
@@ -127,6 +140,21 @@ class BackupViewModel @Inject constructor(
     override fun cancel() {
         super.cancel()
         processingJob?.cancel()
+    }
+
+    private fun finishZip(zip: ZipOutputStream) {
+        try {
+            zip.close()
+        } catch (e: Exception) {
+            Timber.e(e, "Could not finish the backup file")
+            fail()
+            return
+        }
+
+        if (processState != ProcessState.ABORTED && !io.zip.hasEndOfCentralDirectory(uri)) {
+            Timber.e("Backup file has no central directory after closing")
+            fail()
+        }
     }
 
     private fun fail() {
