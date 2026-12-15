@@ -25,6 +25,7 @@ import androidx.room.RawQuery
 import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteQuery
 import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.sort.domain.Sort
 import kotlinx.coroutines.flow.Flow
 
@@ -69,9 +70,9 @@ interface PhotoDao {
 
     @Query(
         "SELECT COUNT(*) FROM photo " +
-        "WHERE fileName = :fileName COLLATE NOCASE AND photo_uuid != :uuid"
+        "WHERE fileName = :fileName COLLATE NOCASE AND photo_uuid != :uuid AND type = :matchType"
     )
-    suspend fun countByFileNameIgnoreCase(fileName: String, uuid: String): Int
+    suspend fun countByFileNameIgnoreCase(fileName: String, uuid: String, matchType: PhotoType): Int
 
     fun observeAllSorted(sort: Sort): Flow<List<Photo>> {
         val query = SimpleSQLiteQuery("SELECT * FROM photo ORDER BY ${sort.field.columnName} ${sort.order.sql}")

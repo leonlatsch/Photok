@@ -51,3 +51,10 @@ val PhotoType.fileExtension: String
         PhotoType.HEIC -> "heic"
         PhotoType.UNDEFINED -> ""
     }
+
+val PhotoType.dotFileExtension: String
+    get() = if (this.fileExtension.isEmpty()) {
+        ""
+    } else {
+        "." + this.fileExtension
+    }

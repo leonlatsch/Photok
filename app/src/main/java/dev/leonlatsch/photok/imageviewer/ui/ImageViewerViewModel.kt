@@ -32,6 +32,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.model.repositories.PhotoRenameResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
@@ -189,7 +190,12 @@ class ImageViewerViewModel @AssistedInject constructor(
             }
 
             is ImageViewerUiEvent.ShowRename -> viewModelScope.launch {
-                val suggestedBaseName = photoRepository.suggestUniqueBaseName()
+                val photoType = if (event.item?.photo != null) {
+                    event.item.photo.type
+                } else {
+                    PhotoType.UNDEFINED
+                }
+                val suggestedBaseName = photoRepository.suggestUniqueBaseName(photoType)
                 inputs.update {
                     it.copy(
                         currentDialog = ImageViewerUiState.Dialog.Rename,

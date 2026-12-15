@@ -26,7 +26,7 @@ import dev.leonlatsch.photok.model.database.dao.AlbumDao
 import dev.leonlatsch.photok.model.database.dao.PhotoDao
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
-import dev.leonlatsch.photok.model.database.entity.fileExtension
+import dev.leonlatsch.photok.model.database.entity.dotFileExtension
 import dev.leonlatsch.photok.model.domain.PhotoNameValidator
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.model.io.ThumbnailFiles
@@ -131,11 +131,11 @@ class PhotoRepository @Inject constructor(
             return PhotoRenameResult.InvalidName
         }
 
-        val extension = photo.type.fileExtension
-        val newFileName = (if (extension.isEmpty()) base else "$base.$extension")
+        val extension = photo.type.dotFileExtension
+        val newFileName = (base + extension)
             .take(Photo.MAX_FILENAME_LENGTH)
 
-        if (photoDao.countByFileNameIgnoreCase(newFileName, photo.uuid) > 0) {
+        if (photoDao.countByFileNameIgnoreCase(newFileName, photo.uuid, photo.type) > 0) {
             return PhotoRenameResult.DuplicateName
         }
 
@@ -143,10 +143,13 @@ class PhotoRepository @Inject constructor(
         return PhotoRenameResult.Success
     }
 
-    suspend fun suggestUniqueBaseName(): String {
+    suspend fun suggestUniqueBaseName(photoType: PhotoType): String {
+        val extension = photoType.dotFileExtension
         while (true) {
             val candidate = randomBaseName()
-            if (photoDao.countByFileNameIgnoreCase(candidate, "") == 0) return candidate
+            if (photoDao.countByFileNameIgnoreCase(candidate + extension, "", photoType) == 0) {
+                return candidate
+            }
         }
     }
 

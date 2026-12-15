@@ -75,20 +75,20 @@ class PhotoRepositoryRenameTest {
 
     @Test
     fun `rename returns Success and persists lowercased name with extension`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any()) } returns 0
+        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 0
 
         val result = repository.rename(photo, baseName = "NEW_Photo")
 
         assertEquals(PhotoRenameResult.Success, result)
         coVerifySequence {
-            photoDao.countByFileNameIgnoreCase("new_photo.png", photo.uuid)
+            photoDao.countByFileNameIgnoreCase("new_photo.png", photo.uuid, photo.type)
             photoDao.updateFileName(photo.uuid, "new_photo.png")
         }
     }
 
     @Test
     fun `rename trims surrounding whitespace`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any()) } returns 0
+        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 0
 
         repository.rename(photo, baseName = "  new_photo  ")
 
@@ -101,14 +101,14 @@ class PhotoRepositoryRenameTest {
 
         assertEquals(PhotoRenameResult.InvalidName, result)
         coVerify(exactly = 0) {
-            photoDao.countByFileNameIgnoreCase(any(), any())
+            photoDao.countByFileNameIgnoreCase(any(), any(), any())
             photoDao.updateFileName(any(), any())
         }
     }
 
     @Test
     fun `rename returns DuplicateName when name already exists`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any()) } returns 1
+        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 1
 
         val result = repository.rename(photo, baseName = "new_photo")
 
