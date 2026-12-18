@@ -20,6 +20,9 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
       - name: Set up Ruby + Fastlane
         uses: ruby/setup-ruby@v1
         with:

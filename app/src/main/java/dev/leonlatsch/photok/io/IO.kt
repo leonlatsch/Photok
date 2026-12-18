@@ -136,32 +136,48 @@ class IO @Inject constructor(
             input: InputStream,
             zipOutputStream: ZipOutputStream,
             onBytesCopied: (Long) -> Unit = {},
-        ): Result<Unit> = withContext(Dispatchers.IO) {
-            try {
-                zipOutputStream.putNextEntry(ZipEntry(filename))
-
-                input.use { input ->
-                    val buffer = ByteArray(COPY_BUFFER_SIZE)
-                    var read = input.read(buffer)
-
-                    while (read >= 0) {
-                        ensureActive()
-
-                        zipOutputStream.write(buffer, 0, read)
-                        onBytesCopied(read.toLong())
-
-                        read = input.read(buffer)
-                    }
+        ): ZipEntryResult = withContext(Dispatchers.IO) {
+            input.use { input ->
+                try {
+                    zipOutputStream.putNextEntry(ZipEntry(filename))
+                } catch (e: Exception) {
+                    Timber.e(e, "Error starting zip entry $filename")
+                    return@withContext ZipEntryResult.OutputFailed(e)
                 }
 
-                zipOutputStream.closeEntry()
+                val buffer = ByteArray(COPY_BUFFER_SIZE)
+                var read: Int
 
-                Result.success(Unit)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Timber.e(e, "Error writing zip entry for $filename")
-                Result.failure(e)
+                do {
+                    ensureActive()
+
+                    read = try {
+                        input.read(buffer)
+                    } catch (e: Exception) {
+                        Timber.e(e, "Error reading the source of zip entry $filename")
+                        return@withContext ZipEntryResult.InputFailed(e)
+                    }
+
+                    if (read > 0) {
+                        try {
+                            zipOutputStream.write(buffer, 0, read)
+                        } catch (e: Exception) {
+                            Timber.e(e, "Error writing zip entry $filename")
+                            return@withContext ZipEntryResult.OutputFailed(e)
+                        }
+
+                        onBytesCopied(read.toLong())
+                    }
+                } while (read >= 0)
+
+                try {
+                    zipOutputStream.closeEntry()
+                } catch (e: Exception) {
+                    Timber.e(e, "Error closing zip entry $filename")
+                    return@withContext ZipEntryResult.OutputFailed(e)
+                }
+
+                ZipEntryResult.Written
             }
         }
     }

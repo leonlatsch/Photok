@@ -17,12 +17,19 @@
 package dev.leonlatsch.photok.onboarding.ui
 
 import androidx.navigation3.runtime.NavKey
+import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
+import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedTo
 
 sealed interface OnboardingUiEvent {
     data class StepChanged(val route: NavKey) : OnboardingUiEvent
-    data object GetStartedClicked : OnboardingUiEvent
+    data class PasswordSet(val strengthScore: Int?) : OnboardingUiEvent
     data object BiometricEnableButtonClicked : OnboardingUiEvent
     data object BiometricGlyphClicked : OnboardingUiEvent
+    data class RecoveryPhraseConfirmed(
+        val savedTo: RecoveryPhraseSavedTo?,
+        val wordCount: Bip39WordCount,
+    ) : OnboardingUiEvent
+    data object ImportClicked : OnboardingUiEvent
     data object SetupTestVault : OnboardingUiEvent
     data object Finish : OnboardingUiEvent
 }

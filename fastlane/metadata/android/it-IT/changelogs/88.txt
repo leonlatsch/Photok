@@ -1,0 +1,9 @@
+- Sottocampionamento per PNG, JPEG e HEIC: con lo zoom solo l'area visibile è decodificata a piena risoluzione, le foto grandi restano nitide
+- Foto fino a 200 MP mostrate in modo più affidabile
+- Riproduzione video HDR
+- Stati vuoti interattivi per galleria e album
+- Nuove lingue: persiano e cinese tradizionale (Taiwan)
+- Corretti backup incompleti e file persi in import/export
+- Corretto un crash con immagini molto alte
+- Icona un po' più grande, come su iOS
+- Correzioni e miglioramenti

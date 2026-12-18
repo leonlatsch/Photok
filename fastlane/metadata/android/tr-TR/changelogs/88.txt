@@ -1,0 +1,9 @@
+- PNG, JPEG ve HEIC için alt örnekleme: Yakınlaştırırken yalnızca görünen alan tam çözünürlükte çözülür, fotoğraflar net kalır
+- 200 MP'ye kadar fotoğraflar daha güvenilir gösteriliyor
+- HDR video oynatma
+- Galeri ve albümler için etkileşimli boş ekranlar
+- Yeni diller: Farsça ve Geleneksel Çince (Tayvan)
+- Eksik yedekler ve içe/dışa aktarmada kaybolan dosyalar düzeltildi
+- Çok uzun görsellerde çökme düzeltildi
+- iOS gibi biraz daha büyük uygulama simgesi
+- Hata düzeltmeleri ve iyileştirmeler

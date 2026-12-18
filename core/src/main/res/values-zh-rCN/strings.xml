@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">所有文件</string>
     <string name="gallery_albums_label">相簿</string>
     <string name="gallery_albums_placeholder">创建你的首个相簿</string>
+    <string name="albums_empty_title">整理你的库</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">把照片和视频归入相簿，找起来更快。</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">创建相簿</string>
     <string name="gallery_albums_rename_title">重命名相簿</string>
     <string name="gallery_albums_create_placeholder">家庭作业 ;)</string>
@@ -342,18 +344,17 @@
     <string name="news_change_kind_new">新增</string> <!-- TODO: machine translated | EN: New -->
     <string name="news_change_kind_improved">改进</string> <!-- TODO: machine translated | EN: Improved -->
     <string name="news_change_kind_fixed">修复</string> <!-- TODO: machine translated | EN: Fixed -->
-    <string name="release_highlight_title">焕然一新的外观</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok 进行了全面的视觉焕新，与 iOS 版 Photok 保持一致。</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">全新的应用图标</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">交互式照片马赛克</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">全新的欢迎和解锁界面</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">照片和视频从图库流畅地放大到查看器</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">更整洁的设置</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">全新结构，包含通用、高级和支持三个部分，以及新的致谢页面。</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">查看备份的来源</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">恢复前即可查看备份是在哪个平台上创建的。</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">错误修复与改进</string> <!-- TODO: machine translated | EN: Bug Fixes and Improvements -->
-    <string name="release_change_summary_3">整个应用中的许多小修复和打磨。</string> <!-- TODO: machine translated | EN: Lots of small fixes and polish across the app. -->
+    <string name="release_highlight_title">品质，毫不妥协</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">你最大的照片和视频现在都能完美呈现。</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">PNG、JPEG 和 HEIC 清晰缩放：仅以全分辨率加载可见区域</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">最高 2 亿像素的大照片可稳定打开</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">HDR 视频以完整亮度和色彩播放</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">新语言</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok 现已支持波斯语和繁体中文（台湾）。</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">更可靠的备份</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">备份、导入和导出现在更加稳定。</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">可互动的空状态</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">空的图库和相册现在会显示一叠照片卡片，你可以点击并甩开它们。</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">欢迎来到</string>

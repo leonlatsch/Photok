@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">All files</string>
     <string name="gallery_albums_label">Albums</string>
     <string name="gallery_albums_placeholder">Create your first album</string>
+    <string name="albums_empty_title">Bring order to your safe</string>
+    <string name="albums_empty_subtitle">Group your photos and videos into albums to find them faster.</string>
     <string name="gallery_albums_create_title">Create Album</string>
     <string name="gallery_albums_rename_title">Rename Album</string>
     <string name="gallery_albums_create_placeholder">Homework ;)</string>
@@ -344,18 +346,17 @@
     <string name="news_change_kind_new">New</string>
     <string name="news_change_kind_improved">Improved</string>
     <string name="news_change_kind_fixed">Fixed</string>
-    <string name="release_highlight_title">A Fresh New Look</string>
-    <string name="release_highlight_summary">Photok got a complete visual refresh, matching Photok for iOS.</string>
-    <string name="release_highlight_point_1">A brand new app icon</string>
-    <string name="release_highlight_point_2">An interactive photo mosaic</string>
-    <string name="release_highlight_point_3">All-new welcome and unlock screens</string>
-    <string name="release_highlight_point_4">Photos and videos zoom smoothly from the gallery into the viewer</string>
-    <string name="release_change_title_1">Tidier Settings</string>
-    <string name="release_change_summary_1">A new structure with General, Advanced and Support sections and a new Acknowledgements page.</string>
-    <string name="release_change_title_2">See Where a Backup Came From</string>
-    <string name="release_change_summary_2">See which platform a backup was created on before restoring it.</string>
-    <string name="release_change_title_3">Bug Fixes and Improvements</string>
-    <string name="release_change_summary_3">Lots of small fixes and polish across the app.</string>
+    <string name="release_highlight_title">Uncompromising Quality</string>
+    <string name="release_highlight_summary">Your biggest photos and videos now look the way they should.</string>
+    <string name="release_highlight_point_1">Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution</string>
+    <string name="release_highlight_point_2">Large photos up to 200 MP open reliably</string>
+    <string name="release_highlight_point_3">HDR videos play in full brightness and color</string>
+    <string name="release_change_title_1">New Languages</string>
+    <string name="release_change_summary_1">Photok is now available in Persian and Traditional Chinese (Taiwan).</string>
+    <string name="release_change_title_2">More Reliable Backups</string>
+    <string name="release_change_summary_2">Backups, imports and exports are now more robust.</string>
+    <string name="release_change_title_3">Interactive Empty States</string>
+    <string name="release_change_summary_3">Empty galleries and albums now show a stack of photo cards you can tap and toss around.</string>
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Welcome to</string>

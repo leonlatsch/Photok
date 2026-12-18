@@ -115,7 +115,6 @@ fun OnboardingWelcomeScreen(
             }
 
             OnboardingNexButtonBar(text = stringResource(R.string.onboarding_welcome_get_started)) {
-                handleUiEvent(OnboardingUiEvent.GetStartedClicked)
                 navigator.navigate(OnboardingRoute.SetupPassword)
             }
         }
