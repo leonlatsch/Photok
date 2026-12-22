@@ -432,7 +432,8 @@
     <string name="onboarding_welcome_feature_hidden">Tersembunyi dari galerimu dan aplikasi lain</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Tanpa akun, tanpa cloud. Datamu tidak pernah meninggalkan ponsel ini</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Kata sandimu</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Ingat kata sandimu dan simpan dengan aman. Kata sandi tidak bisa diatur ulang.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Jika kamu lupa kata sandi, hanya frasa pemulihanmu yang bisa membuka kunci brankasmu. Kamu akan mendapatkannya sebentar lagi.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Minimal %1$d karakter</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Konfirmasi kata sandi</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Buka kunci dengan sentuhan</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Buka kunci Photok dengan sidik jarimu tanpa mengetik kata sandi.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

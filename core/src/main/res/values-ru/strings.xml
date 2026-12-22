@@ -432,7 +432,8 @@
     <string name="onboarding_welcome_feature_hidden">Скрыты от галереи и других приложений</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Без аккаунта и облака. Ваши данные не покидают этот телефон</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Ваш пароль</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Запомните пароль и храните его в надёжном месте. Сбросить его нельзя.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Если вы забудете пароль, разблокировать сейф сможет только фраза восстановления. Вы получите её совсем скоро.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Минимум символов: %1$d</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Подтвердите пароль</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Разблокировка касанием</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Разблокируйте Photok отпечатком пальца вместо ввода пароля.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

@@ -432,7 +432,8 @@
     <string name="onboarding_welcome_feature_hidden">مخفية عن معرض الصور والتطبيقات الأخرى</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">بلا حساب وبلا سحابة. بياناتك لا تغادر هذا الهاتف أبدًا</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">كلمة المرور الخاصة بك</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">تذكّر كلمة المرور واحفظها في مكان آمن. لا يمكن إعادة تعيينها.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">إذا نسيت كلمة المرور، فلن يمكن فتح خزنتك إلا بعبارة الاسترداد. ستحصل عليها بعد قليل.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">%1$d أحرف على الأقل</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">أكّد كلمة المرور</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">افتح بلمسة</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">افتح Photok ببصمة إصبعك بدلًا من كتابة كلمة المرور.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

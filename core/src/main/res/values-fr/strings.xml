@@ -433,7 +433,8 @@
     <string name="onboarding_welcome_feature_hidden">Cachées de votre galerie et des autres applis</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Pas de compte, pas de cloud. Vos données ne quittent jamais ce téléphone</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Votre mot de passe</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Retenez votre mot de passe et gardez-le en sécurité. Il ne peut pas être réinitialisé.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Si vous oubliez votre mot de passe, seule votre phrase de récupération pourra déverrouiller votre coffre-fort. Vous la recevrez dans un instant.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Au moins %1$d caractères</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Confirmer le mot de passe</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Déverrouillez d\'un geste</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Déverrouillez Photok avec votre empreinte au lieu de saisir votre mot de passe.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

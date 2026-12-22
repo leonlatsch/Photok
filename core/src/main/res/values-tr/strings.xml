@@ -433,7 +433,8 @@
     <string name="onboarding_welcome_feature_hidden">Galerinden ve diğer uygulamalardan gizlenir</string>
     <string name="onboarding_welcome_feature_offline">Hesap yok, bulut yok. Verilerin bu telefondan asla çıkmaz</string>
     <string name="onboarding_password_title">Şifren</string>
-    <string name="onboarding_password_subtitle">Şifreni unutma ve güvenli bir yerde sakla. Daha sonra sıfırlanamaz.</string>
+    <string name="onboarding_password_subtitle">Şifreni unutursan kasanın kilidini yalnızca kurtarma kelimelerin açabilir. Onları birazdan alacaksın.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">En az %1$d karakter</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Şifreyi onayla</string>
     <string name="onboarding_biometric_title">Tek dokunuşla kilidi aç</string>
     <string name="onboarding_biometric_subtitle">Şifreni yazmak yerine parmak izinle Photok\'un kilidini aç.</string>

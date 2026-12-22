@@ -433,7 +433,8 @@
     <string name="onboarding_welcome_feature_hidden">Dolt för ditt galleri och andra appar</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Inget konto, inget moln. Dina data lämnar aldrig den här telefonen</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Ditt lösenord</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Kom ihåg ditt lösenord och förvara det säkert. Det kan inte återställas.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Om du glömmer ditt lösenord kan bara din återställningsfras låsa upp ditt valv. Du får den strax.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Minst %1$d tecken</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Bekräfta lösenord</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Lås upp med en beröring</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Lås upp Photok med fingeravtryck i stället för att skriva ditt lösenord.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

@@ -430,7 +430,8 @@
     <string name="onboarding_welcome_feature_hidden">Verborgen voor je galerij en andere apps</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Geen account, geen cloud. Je gegevens verlaten deze telefoon nooit</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Je wachtwoord</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Onthoud je wachtwoord en bewaar het goed. Het kan niet worden hersteld.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Als je je wachtwoord vergeet, kan alleen je herstelzin je kluis ontgrendelen. Je krijgt hem zo meteen.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Minimaal %1$d tekens</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Bevestig wachtwoord</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Ontgrendel met één aanraking</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Ontgrendel Photok met je vingerafdruk in plaats van je wachtwoord te typen.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

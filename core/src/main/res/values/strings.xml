@@ -435,7 +435,8 @@
     <string name="onboarding_welcome_feature_hidden">Hidden from your gallery and other apps</string>
     <string name="onboarding_welcome_feature_offline">No account, no cloud. Your data never leaves this phone</string>
     <string name="onboarding_password_title">Your password</string>
-    <string name="onboarding_password_subtitle">Remember your password and keep it safe. It cannot be reset.</string>
+    <string name="onboarding_password_subtitle">If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment.</string>
+    <string name="onboarding_password_min_length">At least %1$d characters</string>
     <string name="onboarding_password_confirm_label">Confirm password</string>
     <string name="onboarding_biometric_title">Unlock with a touch</string>
     <string name="onboarding_biometric_subtitle">Unlock Photok with your fingerprint instead of typing your password.</string>
