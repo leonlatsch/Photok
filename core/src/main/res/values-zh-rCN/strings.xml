@@ -432,7 +432,8 @@
     <string name="onboarding_welcome_feature_hidden">对图库和其他应用隐藏</string>
     <string name="onboarding_welcome_feature_offline">无需账户，没有云端。你的数据永远不会离开这部手机</string>
     <string name="onboarding_password_title">你的密码</string>
-    <string name="onboarding_password_subtitle">记住你的密码并妥善保管。密码无法重置。</string>
+    <string name="onboarding_password_subtitle">如果忘记密码，只有恢复口令才能解锁你的保险库。你稍后就会获得它。</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">至少 %1$d 个字符</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">确认密码</string>
     <string name="onboarding_biometric_title">轻触即可解锁</string>
     <string name="onboarding_biometric_subtitle">用指纹解锁 Photok，无需输入密码。</string>

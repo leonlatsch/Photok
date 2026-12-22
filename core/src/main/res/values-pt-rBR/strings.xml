@@ -435,7 +435,8 @@
     <string name="onboarding_welcome_feature_hidden">Escondidas da sua galeria e de outros apps</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Sem conta, sem nuvem. Seus dados nunca saem deste celular</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Sua senha</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Lembre da sua senha e guarde-a bem. Ela não pode ser redefinida.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Se você esquecer sua senha, só a sua frase de recuperação poderá desbloquear seu cofre. Você vai recebê-la em instantes.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Pelo menos %1$d caracteres</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Confirmar senha</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Desbloqueie com um toque</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Desbloqueie o Photok com sua digital em vez de digitar a senha.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

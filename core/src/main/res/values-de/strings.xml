@@ -436,7 +436,8 @@
     <string name="onboarding_welcome_feature_hidden">Versteckt vor deiner Galerie und anderen Apps</string>
     <string name="onboarding_welcome_feature_offline">Kein Konto, keine Cloud. Deine Daten verlassen nie dieses Handy</string>
     <string name="onboarding_password_title">Dein Passwort</string>
-    <string name="onboarding_password_subtitle">Merk dir dein Passwort und bewahre es sicher auf. Es kann nicht zurückgesetzt werden.</string>
+    <string name="onboarding_password_subtitle">Wenn du dein Passwort vergisst, können nur deine Wiederherstellungswörter deinen Safe entsperren. Du bekommst sie gleich.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Mindestens %1$d Zeichen</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Passwort bestätigen</string>
     <string name="onboarding_biometric_title">Per Fingerabdruck entsperren</string>
     <string name="onboarding_biometric_subtitle">Entsperre Photok mit deinem Fingerabdruck, statt dein Passwort einzugeben.</string>

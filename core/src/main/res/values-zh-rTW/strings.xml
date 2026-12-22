@@ -433,7 +433,8 @@
     <string name="onboarding_welcome_feature_hidden">不會出現在你的相簿和其他應用程式中</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">無須帳號，不經雲端。你的資料永遠不會離開這支手機</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">你的密碼</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">記住你的密碼並妥善保管。密碼無法重設。</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">如果忘記密碼，只有復原短語才能解鎖你的保險箱。你稍後就會取得它。</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">至少 %1$d 個字元</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">確認密碼</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">輕觸即可解鎖</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">使用指紋解鎖 Photok，不必輸入密碼。</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->

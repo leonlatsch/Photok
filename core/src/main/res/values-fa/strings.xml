@@ -431,7 +431,8 @@
     <string name="onboarding_welcome_feature_hidden">از گالری و سایر برنامه‌ها مخفی است</string>
     <string name="onboarding_welcome_feature_offline">بدون حساب، بدون فضای ابری. داده‌های شما هرگز از این تلفن خارج نمی‌شوند</string>
     <string name="onboarding_password_title">گذرواژهٔ شما</string>
-    <string name="onboarding_password_subtitle">گذرواژهٔ خود را به یاد بسپارید و آن را ایمن نگه دارید. قابل بازنشانی نیست.</string>
+    <string name="onboarding_password_subtitle">اگر گذرواژهٔ خود را فراموش کنید، فقط عبارت بازیابی می‌تواند گاوصندوق شما را باز کند. تا لحظاتی دیگر آن را دریافت می‌کنید.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">حداقل %1$d نویسه</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">تأیید گذرواژه</string>
     <string name="onboarding_biometric_title">با یک لمس باز کنید</string>
     <string name="onboarding_biometric_subtitle">Photok را با اثر انگشت خود باز کنید، بدون نیاز به تایپ گذرواژه.</string>
