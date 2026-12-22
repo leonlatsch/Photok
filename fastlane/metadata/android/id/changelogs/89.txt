@@ -1,0 +1,4 @@
+- Petunjuk kata sandi lebih jelas saat penyiapan
+- Penyiapan frasa pemulihan lebih aman
+- Terjemahan Tionghoa Sederhana ditingkatkan
+- Perbaikan bug dan peningkatan
