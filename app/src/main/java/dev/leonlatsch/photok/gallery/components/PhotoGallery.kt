@@ -77,13 +77,12 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.imageviewer.ui.compose.photoSharedElement
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.pro.paywall.ui.components.ProGalleryBanner
+import dev.leonlatsch.photok.pro.paywall.ui.components.isProGalleryBannerVisible
 import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.transcoding.compose.model.EncryptedImageRequestData
 import dev.leonlatsch.photok.transcoding.compose.rememberEncryptedImagePainter
@@ -266,8 +265,6 @@ private fun PhotoGrid(
     gridState: LazyGridState,
     modifier: Modifier = Modifier,
 ) {
-    val isPreview = LocalInspectionMode.current
-
     val columnCount = when (LocalConfiguration.current.orientation) {
         Configuration.ORIENTATION_PORTRAIT -> PORTRAIT_COLUMN_COUNT
         Configuration.ORIENTATION_LANDSCAPE -> LANDSCAPE_COLUMN_COUNT
@@ -276,8 +273,7 @@ private fun PhotoGrid(
 
     val haptic = LocalHapticFeedback.current
 
-    val proBannerViewModel: ProGalleryBannerViewModel? = if (isPreview) null else hiltViewModel()
-    val showProBanner = proBannerViewModel?.uiState?.collectAsStateWithLifecycle()?.value == true
+    val showProBanner = isProGalleryBannerVisible() && photos.isNotEmpty()
 
     LaunchedEffect(showProBanner) {
         val wasAtTop = gridState.firstVisibleItemIndex <= 1 &&
@@ -309,7 +305,7 @@ private fun PhotoGrid(
         state = gridState,
         contentPadding = contentPadding,
     ) {
-        if (isPreview || showProBanner) {
+        if (showProBanner) {
             item(
                 key = PRO_BANNER_KEY,
                 span = {
@@ -317,9 +313,6 @@ private fun PhotoGrid(
                 }
             ) {
                 ProGalleryBanner(
-                    onDismiss = {
-                        proBannerViewModel?.handleUiEvent(ProGalleryBannerUiEvent.OnDismiss)
-                    },
                     modifier = Modifier
                         .padding(10.dp)
                         .animateItem()

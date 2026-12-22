@@ -20,9 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
+fun isProGalleryBannerVisible(): Boolean = false
+
+@Composable
 fun ProGalleryBanner(
     modifier: Modifier = Modifier,
-    onDismiss: () -> Unit,
 ) {
     // Impl in pro module
 }
