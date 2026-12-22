@@ -499,7 +499,7 @@
     <string name="recovery_phrase_shared_with">%1$s ile paylaşıldı</string>
     <string name="recovery_phrase_shared">Paylaşıldı</string>
     <string name="recovery_phrase_shared_description">Gönderdiğin yere ulaştığından emin ol</string>
-    <string name="recovery_phrase_copied_description">Bu telefonun dışında güvenli bir yere yapıştır</string>
+    <string name="recovery_phrase_copied_title">Panoya kopyalandı</string>
     <string name="recovery_phrase_screenshot_title">Ekran görüntüsü alındı</string>
     <string name="recovery_phrase_screenshot_description">Ekran görüntüleri albümünde bulabilirsin</string>
 </resources>

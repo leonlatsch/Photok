@@ -171,7 +171,9 @@ private fun OnboardingRecoveryPhraseSetupContent(
                         onCopyToClipboard = {
                             phrase ?: return@MoreSaveOptionsMenu
                             handleUiEvent(OnboardingRecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
-                            Toast.makeText(context, R.string.recovery_phrase_copied_description, Toast.LENGTH_LONG).show()
+                            if (!AndroidFeatures.systemClipboardConfirmation()) {
+                                Toast.makeText(context, R.string.recovery_phrase_copied_title, Toast.LENGTH_SHORT).show()
+                            }
                         },
                     ) { closeMenu ->
                         if (uiState.wordCount == Bip39WordCount.Twelve) {

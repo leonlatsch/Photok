@@ -499,7 +499,7 @@
     <string name="recovery_phrase_shared_with">已透過 %1$s 分享</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">已分享</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">請確認它已送達你傳送的地方</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_description">將它貼到這支手機以外的安全地方</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_copied_title">已複製到剪貼簿</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_screenshot_title">已擷取螢幕畫面</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">可在你的「螢幕截圖」相簿中找到</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 </resources>

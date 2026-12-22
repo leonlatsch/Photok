@@ -498,7 +498,7 @@
     <string name="recovery_phrase_shared_with">已分享到 %1$s</string>
     <string name="recovery_phrase_shared">已分享</string>
     <string name="recovery_phrase_shared_description">确认它已送达你发送的地方</string>
-    <string name="recovery_phrase_copied_description">把它粘贴到这部手机以外的安全之处</string>
+    <string name="recovery_phrase_copied_title">已复制到剪贴板</string>
     <string name="recovery_phrase_screenshot_title">已截屏</string>
     <string name="recovery_phrase_screenshot_description">在你的“截屏”相册中查找</string>
 </resources>

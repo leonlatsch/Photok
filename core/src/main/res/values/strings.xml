@@ -501,7 +501,7 @@
     <string name="recovery_phrase_shared_with">Shared with %1$s</string>
     <string name="recovery_phrase_shared">Shared</string>
     <string name="recovery_phrase_shared_description">Make sure it arrived where you sent it</string>
-    <string name="recovery_phrase_copied_description">Paste it somewhere safe outside this phone</string>
+    <string name="recovery_phrase_copied_title">Copied to clipboard</string>
     <string name="recovery_phrase_screenshot_title">Screenshot taken</string>
     <string name="recovery_phrase_screenshot_description">Look for it in your Screenshots album</string>
 </resources>

@@ -498,7 +498,7 @@
     <string name="recovery_phrase_shared_with">Dibagikan dengan %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Dibagikan</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Pastikan sudah sampai di tempat tujuan</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_description">Tempel di tempat aman di luar ponsel ini</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_copied_title">Disalin ke papan klip</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_screenshot_title">Tangkapan layar diambil</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Cari di album Tangkapan Layar</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 </resources>

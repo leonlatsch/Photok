@@ -499,7 +499,7 @@
     <string name="recovery_phrase_shared_with">Delad med %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Delad</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Kontrollera att den kom fram dit du skickade den</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_description">Klistra in den på ett säkert ställe utanför den här telefonen</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_copied_title">Kopierad till urklipp</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_screenshot_title">Skärmdump tagen</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Leta efter den i albumet Skärmdumpar</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 </resources>

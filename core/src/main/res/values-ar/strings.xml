@@ -498,7 +498,7 @@
     <string name="recovery_phrase_shared_with">تمت المشاركة مع %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">تمت المشاركة</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">تأكّد من وصولها إلى حيث أرسلتها</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_description">الصقها في مكان آمن خارج هذا الهاتف</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_copied_title">نُسخت إلى الحافظة</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_screenshot_title">تم التقاط لقطة الشاشة</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">ابحث عنها في ألبوم لقطات الشاشة</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 </resources>

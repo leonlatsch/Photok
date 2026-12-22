@@ -39,6 +39,7 @@ enum class Signal {
     PaywallPurchaseFailed,
     PaywallDismissed,
 
+    OnboardingPasswordCreated,
     OnboardingFinished,
 }
 

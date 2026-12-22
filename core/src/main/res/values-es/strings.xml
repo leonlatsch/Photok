@@ -499,7 +499,7 @@
     <string name="recovery_phrase_shared_with">Compartida con %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Compartida</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Comprueba que llegó a donde la enviaste</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_description">Pégala en un lugar seguro fuera de este teléfono</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_copied_title">Copiada al portapapeles</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_screenshot_title">Captura de pantalla hecha</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Búscala en tu álbum de capturas de pantalla</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
 </resources>
