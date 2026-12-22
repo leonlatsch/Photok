@@ -129,6 +129,8 @@ class PhotoRepository @Inject constructor(
         val metaData = app.contentResolver.getMetadataFor(sourceUri)
 
         val type = PhotoType.fromMimeType(metaData.mimeType)
+            .takeUnless { it == PhotoType.UNDEFINED }
+            ?: PhotoType.fromFileName(metaData.fileName)
         if (type == PhotoType.UNDEFINED) return String.empty
 
 

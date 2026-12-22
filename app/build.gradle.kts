@@ -222,6 +222,7 @@ dependencies {
     implementation("io.coil-kt:coil-compose:$coilVersion")
     implementation("io.coil-kt:coil-gif:$coilVersion")
     implementation("io.coil-kt:coil-video:$coilVersion")
+    implementation("io.github.awxkee:jxl-coder-coil:2.3.0.1")
 
     // Exoplayer
     implementation("androidx.media3:media3-exoplayer:1.11.1")
