@@ -496,7 +496,6 @@
     <string name="recovery_phrase_shared_with">Gedeeld met %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Gedeeld</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Controleer of het is aangekomen waar je het naartoe hebt gestuurd</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_title">Gekopieerd naar klembord</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_copied_description">Plak het op een veilige plek buiten deze telefoon</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">Screenshot gemaakt</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Je vindt het in je album Screenshots</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->

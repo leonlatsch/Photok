@@ -106,7 +106,6 @@ class OnboardingViewModel @Inject constructor(
                     is RecoveryPhraseSavedTo.Photos -> "photos"
                     is RecoveryPhraseSavedTo.File -> "file"
                     is RecoveryPhraseSavedTo.Shared -> "shared"
-                    is RecoveryPhraseSavedTo.Clipboard -> "clipboard"
                     is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
                     null -> "none"
                 }

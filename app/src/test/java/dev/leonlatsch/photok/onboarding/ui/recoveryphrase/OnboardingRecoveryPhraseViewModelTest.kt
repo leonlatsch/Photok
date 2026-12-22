@@ -16,11 +16,13 @@
 
 package dev.leonlatsch.photok.onboarding.ui.recoveryphrase
 
+import androidx.compose.ui.platform.Clipboard
 import dev.leonlatsch.photok.encryption.domain.RecoveryPhraseStore
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
+import dev.leonlatsch.photok.encryption.domain.models.RecoveryPhrase
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseExporter
@@ -101,6 +103,25 @@ class OnboardingRecoveryPhraseViewModelTest {
         assertEquals(
             RecoveryPhraseSavedTo.Screenshot,
             viewModel.uiState.first { it.savedTo != null }.savedTo,
+        )
+    }
+
+    @Test
+    fun `copying to the clipboard does not count as saved`() = runTest {
+        val viewModel = createViewModel()
+        val clipboard = mockk<Clipboard>()
+        val phrase = RecoveryPhrase(List(12) { "word" })
+
+        viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
+        viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.Continue)
+
+        coVerify { exporter.copyToClipboard(clipboard, phrase) }
+        assertEquals(
+            OnboardingRecoveryPhraseNavigationEvent.Continue(
+                savedTo = null,
+                wordCount = Bip39WordCount.Twelve,
+            ),
+            viewModel.navigationEvents.first(),
         )
     }
 

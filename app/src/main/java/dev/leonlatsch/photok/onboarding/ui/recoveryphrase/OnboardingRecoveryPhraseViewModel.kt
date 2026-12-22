@@ -140,7 +140,7 @@ class OnboardingRecoveryPhraseViewModel @Inject constructor(
             }
 
             is OnboardingRecoveryPhraseUiEvent.CopyToClipboard -> viewModelScope.launch {
-                savedTo.value = exporter.copyToClipboard(event.clipboard, event.phrase)
+                exporter.copyToClipboard(event.clipboard, event.phrase)
             }
 
             is OnboardingRecoveryPhraseUiEvent.UpdateWordCount -> {

@@ -501,7 +501,6 @@
     <string name="recovery_phrase_shared_with">Compartilhado com %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Compartilhado</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Confira se chegou onde você enviou</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_title">Copiado para a área de transferência</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_copied_description">Cole em um lugar seguro fora deste celular</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">Captura de tela feita</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Procure no seu álbum de capturas de tela</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->

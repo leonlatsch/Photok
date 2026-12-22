@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.onboarding.ui.screens
 
 import android.app.Activity
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -170,6 +171,7 @@ private fun OnboardingRecoveryPhraseSetupContent(
                         onCopyToClipboard = {
                             phrase ?: return@MoreSaveOptionsMenu
                             handleUiEvent(OnboardingRecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
+                            Toast.makeText(context, R.string.recovery_phrase_copied_description, Toast.LENGTH_LONG).show()
                         },
                     ) { closeMenu ->
                         if (uiState.wordCount == Bip39WordCount.Twelve) {
