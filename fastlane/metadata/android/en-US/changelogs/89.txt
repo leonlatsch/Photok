@@ -1,0 +1,4 @@
+- Clearer password hints during setup
+- Safer recovery phrase setup
+- Improved Simplified Chinese translation
+- Bug fixes and improvements
