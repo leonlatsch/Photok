@@ -499,7 +499,6 @@
     <string name="recovery_phrase_shared_with">Condivisa con %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">Condivisa</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Controlla che sia arrivata a destinazione</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_title">Copiata negli appunti</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_copied_description">Incollala in un posto sicuro fuori da questo telefono</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">Screenshot acquisito</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Lo trovi nell\'album Screenshot</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->

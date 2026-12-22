@@ -502,7 +502,6 @@
     <string name="recovery_phrase_shared_with">Mit %1$s geteilt</string>
     <string name="recovery_phrase_shared">Geteilt</string>
     <string name="recovery_phrase_shared_description">Prüfe, ob alles dort angekommen ist, wohin du es geschickt hast</string>
-    <string name="recovery_phrase_copied_title">In Zwischenablage kopiert</string>
     <string name="recovery_phrase_copied_description">Füge sie an einem sicheren Ort außerhalb dieses Handys ein</string>
     <string name="recovery_phrase_screenshot_title">Screenshot erstellt</string>
     <string name="recovery_phrase_screenshot_description">Du findest ihn in deinem Screenshots-Album</string>

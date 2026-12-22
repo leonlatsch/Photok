@@ -119,7 +119,7 @@ class OnboardingViewModelTest {
         viewModel.handleUiEvent(OnboardingUiEvent.BiometricGlyphClicked)
         viewModel.handleUiEvent(
             OnboardingUiEvent.RecoveryPhraseConfirmed(
-                savedTo = RecoveryPhraseSavedTo.Clipboard,
+                savedTo = RecoveryPhraseSavedTo.Photos,
                 wordCount = Bip39WordCount.TwentyFour,
             )
         )
@@ -133,7 +133,7 @@ class OnboardingViewModelTest {
                     "resumed" to "false",
                     "passwordStrengthScore" to "3",
                     "biometricEnabledVia" to "glyph",
-                    "recoveryPhraseSavedTo" to "clipboard",
+                    "recoveryPhraseSavedTo" to "photos",
                     "recoveryPhraseWordCount" to "24",
                     "importClicked" to "true",
                 ),

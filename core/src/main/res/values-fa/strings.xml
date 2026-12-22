@@ -497,7 +497,6 @@
     <string name="recovery_phrase_shared_with">با %1$s به اشتراک گذاشته شد</string>
     <string name="recovery_phrase_shared">به اشتراک گذاشته شد</string>
     <string name="recovery_phrase_shared_description">مطمئن شوید که به مقصد ارسال رسیده است</string>
-    <string name="recovery_phrase_copied_title">در کلیپ‌بورد کپی شد</string>
     <string name="recovery_phrase_copied_description">آن را در جایی امن خارج از این تلفن بچسبانید</string>
     <string name="recovery_phrase_screenshot_title">اسکرین‌شات گرفته شد</string>
     <string name="recovery_phrase_screenshot_description">آن را در آلبوم اسکرین‌شات‌های خود ببینید</string>

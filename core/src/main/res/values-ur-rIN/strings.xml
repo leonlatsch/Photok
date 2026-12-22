@@ -498,7 +498,6 @@
     <string name="recovery_phrase_shared_with">%1$s کے ساتھ شیئر ہو گئی</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
     <string name="recovery_phrase_shared">شیئر ہو گئی</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">یقینی بنائیں کہ یہ وہاں پہنچ گئی جہاں آپ نے بھیجی تھی</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
-    <string name="recovery_phrase_copied_title">کلپ بورڈ پر کاپی ہو گئی</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
     <string name="recovery_phrase_copied_description">اسے اس فون کے باہر کسی محفوظ جگہ پیسٹ کریں</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">اسکرین شاٹ لے لیا گیا</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">اسے اپنے اسکرین شاٹس البم میں دیکھیں</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->

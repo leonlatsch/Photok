@@ -178,6 +178,7 @@ fun RecoveryPhraseSheet(
                 onCopyToClipboard = {
                     phrase ?: return@MoreSaveOptionsMenu
                     viewModel.handleUiEvent(RecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
+                    Toast.makeText(context, R.string.recovery_phrase_copied_description, Toast.LENGTH_LONG).show()
                 },
             ) { closeMenu ->
                 DropdownMenuItem(

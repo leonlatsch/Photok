@@ -164,8 +164,7 @@ class RecoveryPhraseViewModel @Inject constructor(
             }
 
             is RecoveryPhraseUiEvent.CopyToClipboard -> viewModelScope.launch {
-                val saved = exporter.copyToClipboard(event.clipboard, event.phrase)
-                inputs.update { it.copy(savedTo = saved) }
+                exporter.copyToClipboard(event.clipboard, event.phrase)
             }
 
             is RecoveryPhraseUiEvent.CreateNewPhrase -> {
