@@ -17,6 +17,8 @@
 package dev.leonlatsch.photok.encryption.integration
 
 import dev.leonlatsch.photok.encryption.domain.ChangePasswordUseCase
+import dev.leonlatsch.photok.encryption.domain.NewPasswordMatchesPoisonPinException
+import dev.leonlatsch.photok.encryption.domain.PoisonPinService
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultService
@@ -64,6 +66,7 @@ class VaultLifecycleTest {
 
     private val mockProtectionRepository = mockk<VaultProtectionRepository>()
     private val mockSessionRepository = mockk<SessionRepository>()
+    private val mockPoisonPinService = mockk<PoisonPinService>()
     private val vaultService = VaultService(
         vaultProtectionRepository = mockProtectionRepository,
         passwordProtectionHandler = handler,
@@ -75,6 +78,7 @@ class VaultLifecycleTest {
         vaultService = vaultService,
         sessionRepository = mockSessionRepository,
         config = mockConfig,
+        poisonPinService = mockPoisonPinService,
     )
 
     private val password = "correct-horse-battery-staple"
@@ -86,6 +90,7 @@ class VaultLifecycleTest {
     fun setup() {
         every { mockConfig.legacyPasswordHash } returns null
         every { mockConfig.legacyUserSalt } returns null
+        coEvery { mockPoisonPinService.matches(any()) } returns false
     }
 
     /**
@@ -146,6 +151,29 @@ class VaultLifecycleTest {
 
         val oldPasswordResult = runCatching { handler.unlock(UnlockRequest.Password(password), newProtection) }
         assertTrue("Old password must no longer unlock the vault", oldPasswordResult.isFailure)
+    }
+
+    /**
+     * A new password that matches the configured emergency PIN must be rejected so the user
+     * cannot accidentally turn the emergency PIN into a normal unlock password.
+     */
+    @Test
+    fun `change password rejects new password matching emergency PIN`() = runTest {
+        val newPassword = "1234"
+        val initialProtection = handler.create(CreateRequest.Password.NewVault(password))
+        val initialVmk = handler.unlock(UnlockRequest.Password(password), initialProtection)
+
+        coEvery { mockProtectionRepository.getProtection(VaultProtectionType.Password) } returns initialProtection
+        coEvery { mockSessionRepository.get() } returns VaultSession(initialVmk)
+        coEvery { mockPoisonPinService.matches(newPassword) } returns true
+
+        val result = changePasswordUseCase(newPassword)
+
+        assertTrue(
+            "Password change must fail with NewPasswordMatchesPoisonPinException",
+            result.exceptionOrNull() is NewPasswordMatchesPoisonPinException,
+        )
+        coVerify(exactly = 0) { mockProtectionRepository.createProtection(any()) }
     }
 
     /**

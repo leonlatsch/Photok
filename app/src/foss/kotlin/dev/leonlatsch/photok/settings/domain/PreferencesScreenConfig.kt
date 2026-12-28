@@ -37,6 +37,7 @@ val PrefsScreenConfig = PreferenceScreenConfig(
             summary = null,
             preferences = listOf(
                 AppPreferences.ChangePassword,
+                AppPreferences.PoisonPin,
                 AppPreferences.RecoveryPhrase,
                 AppPreferences.Biometric,
                 AppPreferences.LockTimeout,

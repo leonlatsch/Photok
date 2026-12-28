@@ -56,6 +56,7 @@ fun PasswordField(
     error: String? = null,
     isError: Boolean = error != null,
     imeAction: ImeAction = ImeAction.Done,
+    keyboardType: KeyboardType = KeyboardType.Password,
     onDone: (() -> Unit)? = null,
 ) {
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -67,10 +68,10 @@ fun PasswordField(
             label = { Text(label) },
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
-                keyboardType = if (passwordVisible) {
+                keyboardType = if (passwordVisible && keyboardType == KeyboardType.Password) {
                     KeyboardType.PasswordVisible
                 } else {
-                    KeyboardType.Password
+                    keyboardType
                 },
                 imeAction = imeAction,
             ),

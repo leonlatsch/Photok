@@ -148,6 +148,27 @@ class Config(context: Context) {
         set(value) = putString(SECURITY_PANIC_LOCK, value)
 
     /**
+     * Base64-encoded salt for the emergency (poison pill) PIN verifier. Null if none is set.
+     */
+    var securityPoisonPinSalt: String?
+        get() = getString(SECURITY_POISON_PIN_SALT, null)
+        set(value) = putString(SECURITY_POISON_PIN_SALT, value)
+
+    /**
+     * Base64-encoded SHA-256 verifier derived from the emergency PIN. Null if none is set.
+     */
+    var securityPoisonPinVerifier: String?
+        get() = getString(SECURITY_POISON_PIN_VERIFIER, null)
+        set(value) = putString(SECURITY_POISON_PIN_VERIFIER, value)
+
+    /**
+     * PBKDF2 iteration count used for the stored emergency PIN verifier.
+     */
+    var securityPoisonPinKdfIterations: Int?
+        get() = getIntOrNull(SECURITY_POISON_PIN_KDF_ITERATIONS)
+        set(value) = putIntOrNull(SECURITY_POISON_PIN_KDF_ITERATIONS, value)
+
+    /**
      * Determines if files should be deleted after importing them.
      */
     var deleteImportedFiles: Boolean
@@ -233,6 +254,22 @@ class Config(context: Context) {
         set(value) = putString("user^salt", value)
 
     // --- helpers
+
+    fun setSecurityPoisonPinVerifier(salt: String, verifier: String, iterations: Int) {
+        preferences.edit {
+            putString(SECURITY_POISON_PIN_SALT, salt)
+            putString(SECURITY_POISON_PIN_VERIFIER, verifier)
+            putInt(SECURITY_POISON_PIN_KDF_ITERATIONS, iterations)
+        }
+    }
+
+    fun clearSecurityPoisonPinVerifier() {
+        preferences.edit {
+            remove(SECURITY_POISON_PIN_SALT)
+            remove(SECURITY_POISON_PIN_VERIFIER)
+            remove(SECURITY_POISON_PIN_KDF_ITERATIONS)
+        }
+    }
 
     fun getString(key: String, default: String?) = preferences.getString(key, default)
 
@@ -359,6 +396,10 @@ class Config(context: Context) {
 
         const val SECURITY_PANIC_LOCK = "security^panicLock"
         const val SECURITY_PANIC_LOCK_DEFAULT = "none"
+
+        const val SECURITY_POISON_PIN_SALT = "security^poisonPinSalt"
+        const val SECURITY_POISON_PIN_VERIFIER = "security^poisonPinVerifier"
+        const val SECURITY_POISON_PIN_KDF_ITERATIONS = "security^poisonPinKdfIterations"
 
 
         const val IMAGE_VIEWER_LOOP_VIDEO = "imageViewer^loopVideo"

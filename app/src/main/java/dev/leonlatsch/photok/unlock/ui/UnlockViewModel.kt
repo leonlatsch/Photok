@@ -23,6 +23,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.BuildConfig
 import dev.leonlatsch.photok.encryption.domain.EraseVaultDataUseCase
 import dev.leonlatsch.photok.encryption.domain.LegacyEncryption
+import dev.leonlatsch.photok.encryption.domain.PoisonPinService
+import dev.leonlatsch.photok.encryption.domain.ResetVaultUseCase
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
@@ -39,6 +41,7 @@ import dev.leonlatsch.photok.pro.intruderwarnings.domain.IntruderWarningCaptureS
 import dev.leonlatsch.photok.settings.data.Config
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,6 +72,8 @@ class UnlockViewModel @Inject constructor(
     private val passwordAttemptsUseCase: PasswordAttemptsUseCase,
     private val intruderWarningCaptureService: IntruderWarningCaptureService,
     private val eraseVaultDataUseCase: EraseVaultDataUseCase,
+    private val poisonPinService: PoisonPinService,
+    private val resetVaultUseCase: ResetVaultUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -167,6 +172,15 @@ class UnlockViewModel @Inject constructor(
                         }
                     }
                     .onFailure {
+                        val isPoisonPin = withContext(NonCancellable) {
+                            poisonPinService.matches(password)
+                        }
+
+                        if (isPoisonPin) {
+                            wipeVaultFromPoisonPin()
+                            return@onFailure
+                        }
+
                         viewModelScope.launch {
                             intruderWarningCaptureService.captureWrongPasswordAttempt()
                                 .onFailure { error ->
@@ -203,6 +217,21 @@ class UnlockViewModel @Inject constructor(
                 _uiState.update { it.copy(loading = false) }
                 navigationEventsChannel.trySend(UnlockNavigationEvent.ShowError)
             }
+        }
+    }
+
+    private suspend fun wipeVaultFromPoisonPin() {
+        withContext(NonCancellable) {
+            runCatching { resetVaultUseCase() }
+                .onFailure { Timber.e(it, "Failed to wipe vault from emergency PIN") }
+        }
+
+        _uiState.update {
+            it.copy(
+                loading = false,
+                wrongPassword = true,
+                failedPasswordAttempts = it.failedPasswordAttempts + 1,
+            )
         }
     }
 

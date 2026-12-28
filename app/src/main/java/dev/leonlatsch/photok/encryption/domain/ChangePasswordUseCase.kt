@@ -25,13 +25,21 @@ class ChangePasswordUseCase @Inject constructor(
     private val vaultService: VaultService,
     private val sessionRepository: SessionRepository,
     private val config: Config,
+    private val poisonPinService: PoisonPinService,
 ) {
     suspend operator fun invoke(newPassword: String) = runCatching {
         require(vaultService.isSetup(VaultProtectionType.Password)) { "Password protection is missing" }
 
         val session = requireNotNull(sessionRepository.get()) { "Vault is locked" }
 
+        if (poisonPinService.matches(newPassword)) {
+            throw NewPasswordMatchesPoisonPinException()
+        }
+
         vaultService.create(CreateRequest.Password.ExistingVault(newPassword, session))
         config.lastUsedUnlockMethod = VaultProtectionType.Password
     }
 }
+
+class NewPasswordMatchesPoisonPinException :
+    IllegalArgumentException("New password must not match the emergency PIN")

@@ -73,6 +73,12 @@ object AppPreferences {
         title = R.string.change_password_title,
         summary = R.string.settings_security_change_password_summary,
     )
+    val PoisonPin = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_POISON_PIN,
+        icon = R.drawable.ic_lock,
+        title = R.string.settings_security_poison_pin_title,
+        summary = R.string.settings_security_poison_pin_summary,
+    )
     val RecoveryPhrase = Preference.Simple(
         key = SettingsActionKeys.KEY_ACTION_RECOVERY_PHRASE,
         icon = R.drawable.ic_key,

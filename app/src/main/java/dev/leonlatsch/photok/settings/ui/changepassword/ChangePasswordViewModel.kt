@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.encryption.domain.ChangePasswordUseCase
+import dev.leonlatsch.photok.encryption.domain.NewPasswordMatchesPoisonPinException
 import dev.leonlatsch.photok.encryption.domain.PasswordUtils
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
@@ -42,6 +43,7 @@ data class ChangePasswordUiState(
     val oldPassword: String = "",
     val oldPasswordError: String? = null,
     val newPassword: String = "",
+    val newPasswordError: String? = null,
     val newPasswordConfirm: String = "",
     val showConfirmChangeDialog: Boolean = false,
     val done: Boolean = false,
@@ -90,7 +92,7 @@ class ChangePasswordViewModel @Inject constructor(
                 _uiState.update { it.copy(oldPassword = event.value, oldPasswordError = null) }
             is ChangePasswordUiEvent.CheckOldPassword -> checkOld()
             is ChangePasswordUiEvent.NewPasswordChanged ->
-                _uiState.update { it.copy(newPassword = event.value) }
+                _uiState.update { it.copy(newPassword = event.value, newPasswordError = null) }
             is ChangePasswordUiEvent.NewPasswordConfirmChanged ->
                 _uiState.update { it.copy(newPasswordConfirm = event.value) }
             is ChangePasswordUiEvent.UpdateShowConfirmationDialog -> _uiState.update {
@@ -129,7 +131,16 @@ class ChangePasswordViewModel @Inject constructor(
                 .onSuccess { _uiState.update { it.copy(done = true, loading = false) } }
                 .onFailure { error ->
                     Timber.e(error)
-                    _uiState.update { it.copy(loading = false) }
+                    _uiState.update {
+                        it.copy(
+                            loading = false,
+                            newPasswordError = if (error is NewPasswordMatchesPoisonPinException) {
+                                resources.getString(R.string.poison_pin_error_matches_password)
+                            } else {
+                                null
+                            },
+                        )
+                    }
                 }
         }
     }

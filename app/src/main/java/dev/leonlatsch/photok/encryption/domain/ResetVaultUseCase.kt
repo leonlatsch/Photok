@@ -31,6 +31,7 @@ class ResetVaultUseCase @Inject constructor(
     private val config: Config,
     private val sessionRepository: SessionRepository,
     private val vaultCacheStorage: VaultCacheStorage,
+    private val poisonPinService: PoisonPinService,
 ) {
     suspend operator fun invoke() {
         val allPhotos = photoRepository.findAllPhotosByImportDateDesc()
@@ -45,6 +46,7 @@ class ResetVaultUseCase @Inject constructor(
         vaultService.reset(VaultProtectionType.Password)
         vaultService.reset(VaultProtectionType.Biometric)
         vaultService.reset(VaultProtectionType.RecoveryPhrase)
+        poisonPinService.clearPin()
 
         config.legacyPasswordHash = null
         config.legacyUserSalt = null

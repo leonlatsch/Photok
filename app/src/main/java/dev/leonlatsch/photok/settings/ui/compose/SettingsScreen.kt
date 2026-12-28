@@ -113,6 +113,7 @@ import dev.leonlatsch.photok.settings.domain.models.SettingsEnum
 import dev.leonlatsch.photok.settings.domain.models.SystemDesignEnum
 import dev.leonlatsch.photok.settings.ui.SettingsActionKeys
 import dev.leonlatsch.photok.settings.ui.changepassword.ChangePasswordSheet
+import dev.leonlatsch.photok.settings.ui.poisonpin.PoisonPinSheet
 import dev.leonlatsch.photok.telemetry.ui.TelemetryExplanationSheet
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
@@ -149,6 +150,7 @@ fun SettingsCallbacks(
     var showUsageDataSheet by rememberSaveable { mutableStateOf(false) }
     var showRecoveryPhraseSheet by rememberSaveable { mutableStateOf(false) }
     var showChangePasswordSheet by rememberSaveable { mutableStateOf(false) }
+    var showPoisonPinSheet by rememberSaveable { mutableStateOf(false) }
     var showConfirmPasswordDialogForBackup by rememberSaveable { mutableStateOf(false) }
     var showConfirmPasswordDialogForReset by rememberSaveable { mutableStateOf(false) }
     var showBruteforceProtectionSheet by rememberSaveable {mutableStateOf(false) }
@@ -164,6 +166,11 @@ fun SettingsCallbacks(
 
         viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_CHANGE_PASSWORD) {
             showChangePasswordSheet = true
+            false
+        }
+
+        viewModel.registerPreferenceCallback(SettingsActionKeys.KEY_ACTION_POISON_PIN) {
+            showPoisonPinSheet = true
             false
         }
 
@@ -306,6 +313,12 @@ fun SettingsCallbacks(
     if (showChangePasswordSheet) {
         ChangePasswordSheet(
             onDismissRequest = { showChangePasswordSheet = false },
+        )
+    }
+
+    if (showPoisonPinSheet) {
+        PoisonPinSheet(
+            onDismissRequest = { showPoisonPinSheet = false },
         )
     }
 

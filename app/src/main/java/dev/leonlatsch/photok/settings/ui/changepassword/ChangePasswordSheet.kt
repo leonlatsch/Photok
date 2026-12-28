@@ -230,6 +230,7 @@ private fun NewPasswordSection(
             value = uiState.newPassword,
             onValueChange = { handleUiEvent(ChangePasswordUiEvent.NewPasswordChanged(it)) },
             label = stringResource(R.string.change_password_enter_new_password),
+            error = uiState.newPasswordError,
             imeAction = ImeAction.Next,
             modifier = Modifier.focusRequester(focusRequester),
         )
