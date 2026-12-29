@@ -17,55 +17,40 @@
 package dev.leonlatsch.photok.encryption.domain
 
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
-import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
-import dev.leonlatsch.photok.io.VaultCacheStorage
-import dev.leonlatsch.photok.model.io.ThumbnailFiles
-import dev.leonlatsch.photok.model.repositories.PhotoRepository
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.settings.data.Config
 import javax.inject.Inject
 
 class ResetVaultUseCase @Inject constructor(
-    private val photoRepository: PhotoRepository,
-    private val albumRepository: AlbumRepository,
+    private val scopeEraser: VaultScopeEraser,
     private val vaultService: VaultService,
     private val config: Config,
     private val sessionRepository: SessionRepository,
-    private val vaultCacheStorage: VaultCacheStorage,
     private val poisonPinService: PoisonPinService,
 ) {
-    suspend operator fun invoke() {
-        val allPhotos = photoRepository.findAllPhotosByImportDateDesc()
-        for (photo in allPhotos) {
-            photoRepository.deleteInternalPhotoData(photo)
+    suspend operator fun invoke(scope: VaultScope = VaultScope.PRIMARY) {
+        scopeEraser.eraseContent(scope)
+
+        if (scope == VaultScope.PRIMARY) {
+            vaultService.reset(VaultProtectionType.Password)
+            vaultService.reset(VaultProtectionType.Biometric)
+            vaultService.reset(VaultProtectionType.RecoveryPhrase)
+            poisonPinService.clearPin()
+
+            config.legacyPasswordHash = null
+            config.legacyUserSalt = null
+
+            sessionRepository.reset()
+        } else {
+            vaultService.reset(VaultProtectionType.Password, scope)
         }
-        vaultCacheStorage.deleteDir(ThumbnailFiles.DIR)
-        photoRepository.deleteAll()
-        albumRepository.deleteAll()
-        albumRepository.unlinkAll()
-
-        vaultService.reset(VaultProtectionType.Password)
-        vaultService.reset(VaultProtectionType.Biometric)
-        vaultService.reset(VaultProtectionType.RecoveryPhrase)
-        poisonPinService.clearPin()
-
-        config.legacyPasswordHash = null
-        config.legacyUserSalt = null
-
-        sessionRepository.reset()
     }
 }
 
 class EraseVaultDataUseCase @Inject constructor(
-    private val photoRepository: PhotoRepository,
-    private val albumRepository: AlbumRepository,
+    private val scopeEraser: VaultScopeEraser,
 ) {
-    suspend operator fun invoke() {
-        val allPhotos = photoRepository.findAllPhotosByImportDateDesc()
-        for (photo in allPhotos) {
-            photoRepository.deleteInternalPhotoData(photo)
-        }
-        photoRepository.deleteAll()
-        albumRepository.deleteAll()
-        albumRepository.unlinkAll()
+    suspend operator fun invoke(scope: VaultScope = VaultScope.PRIMARY) {
+        scopeEraser.eraseContent(scope)
     }
 }

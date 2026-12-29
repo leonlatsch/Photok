@@ -18,10 +18,16 @@ package dev.leonlatsch.photok.encryption.domain
 
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtection
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 
 interface VaultProtectionRepository {
     suspend fun getProtection(type: VaultProtectionType): VaultProtection?
     suspend fun createProtection(protection: VaultProtection)
     suspend fun removeProtection(type: VaultProtectionType)
     suspend fun updateProtection(protection: VaultProtection)
+
+    suspend fun getProtection(type: VaultProtectionType, scope: VaultScope): VaultProtection?
+    suspend fun createProtection(protection: VaultProtection, scope: VaultScope)
+    suspend fun removeProtection(type: VaultProtectionType, scope: VaultScope)
+    suspend fun updateProtection(protection: VaultProtection, scope: VaultScope)
 }

@@ -21,16 +21,22 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
+import dev.leonlatsch.photok.model.database.VaultDatabaseManager
+import dev.leonlatsch.photok.model.database.scoped.ScopedSortDao
 import dev.leonlatsch.photok.sort.data.SortRepositoryImpl
+import dev.leonlatsch.photok.sort.data.db.SortDao
 import dev.leonlatsch.photok.sort.domain.SortRepository
-import dev.leonlatsch.photok.model.database.PhotokDatabase
 
 @Module
 @InstallIn(SingletonComponent::class)
 class SortModule {
 
     @Provides
-    fun provideSortDao(database: PhotokDatabase) = database.getSortDao()
+    fun provideSortDao(
+        databaseManager: VaultDatabaseManager,
+        sessionRepository: SessionRepository,
+    ): SortDao = ScopedSortDao(databaseManager, sessionRepository)
 }
 
 @Module

@@ -20,29 +20,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.leonlatsch.photok.BuildConfig
-import dev.leonlatsch.photok.encryption.domain.SessionRepository
-import dev.leonlatsch.photok.encryption.domain.VaultService
-import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
-import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
-import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.pro.navigation.ProRoute
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.telemetry.domain.Signal
 import dev.leonlatsch.photok.telemetry.domain.TelemetryService
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val config: Config,
-    private val vaultService: VaultService,
-    private val sessionRepository: SessionRepository,
     private val telemetryService: TelemetryService,
 ) : ViewModel() {
 
@@ -98,29 +88,10 @@ class OnboardingViewModel @Inject constructor(
                 telemetryService.signal(Signal.OnboardingBiometricEnableClicked, mapOf("source" to "glyph"))
             }
 
-            is OnboardingUiEvent.SetupTestVault -> setupTestVault()
-
             OnboardingUiEvent.Finish -> {
                 telemetryService.signal(Signal.OnboardingFinished)
                 finish()
             }
-        }
-    }
-
-    private fun setupTestVault() {
-        if (!BuildConfig.DEBUG) {
-            return
-        }
-
-        viewModelScope.launch(Dispatchers.IO) {
-            vaultService.create(CreateRequest.Password.NewVault("abc123"))
-
-            val result = vaultService.unlock(UnlockRequest.Password("abc123"))
-            val session = result.getOrElse { return@launch }
-            sessionRepository.set(session)
-            vaultService.create(CreateRequest.RecoveryPhrase(session, Bip39WordCount.Twelve))
-
-            finish()
         }
     }
 

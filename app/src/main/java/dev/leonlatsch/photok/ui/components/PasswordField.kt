@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -77,6 +78,8 @@ fun PasswordField(
             ),
             keyboardActions = KeyboardActions(
                 onDone = { onDone?.invoke() },
+                onGo = { onDone?.invoke() },
+                onSend = { onDone?.invoke() },
             ),
             isError = isError,
             supportingText = if (error != null) {
@@ -86,10 +89,13 @@ fun PasswordField(
             shape = CircleShape,
             suffix = {
                 val icon = if (passwordVisible) R.drawable.ic_eye_closed else R.drawable.ic_eye
+                val contentDescription = stringResource(
+                    if (passwordVisible) R.string.password_hide else R.string.password_show
+                )
                 Crossfade(targetState = icon, label = "PasswordVisibility") { iconRes ->
                     Icon(
                         painter = painterResource(iconRes),
-                        contentDescription = null,
+                        contentDescription = contentDescription,
                         modifier = Modifier
                             .clip(CircleShape)
                             .size(24.dp)

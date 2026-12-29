@@ -21,8 +21,10 @@ import dev.leonlatsch.photok.backup.data.BackupMetaData.Companion.CURRENT_BACKUP
 import dev.leonlatsch.photok.backup.data.BackupMetaData.Companion.LEGACY_BACKUP_VERSION
 import dev.leonlatsch.photok.backup.data.BackupPlatform
 import dev.leonlatsch.photok.backup.data.toBackup
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
@@ -39,8 +41,14 @@ class DumpDatabaseUseCase @Inject constructor(
     private val photoRepository: PhotoRepository,
     private val albumRepository: AlbumRepository,
     private val vaultProtectionRepository: VaultProtectionRepository,
+    private val sessionRepository: SessionRepository,
 ) {
     suspend operator fun invoke(version: Int): BackupMetaData = withContext(Dispatchers.IO) {
+        val activeSession = sessionRepository.get()
+        if (activeSession != null && activeSession.scope != VaultScope.PRIMARY) {
+            error("Backup only available in primary vault")
+        }
+
         val photos = photoRepository.findAllPhotosByImportDateDesc().map { it.toBackup() }
         val albums = albumRepository.getAlbums().map { it.toBackup() }
         val albumPhotoLinks = albumRepository.getAllAlbumPhotoLinks().map { it.toBackup() }

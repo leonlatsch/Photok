@@ -18,7 +18,6 @@ package dev.leonlatsch.photok.onboarding.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.leonlatsch.photok.BuildConfig
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.onboarding.ui.OnboardingRoute
@@ -81,9 +79,6 @@ fun OnboardingWelcomeScreen(
             ) {
                 AppName(
                     fontSize = 64.sp,
-                    modifier = Modifier.clickable(BuildConfig.DEBUG) {
-                        handleUiEvent(OnboardingUiEvent.SetupTestVault)
-                    }
                 )
                 Spacer(Modifier.height(Dimens.spacingXSmall))
                 Text(

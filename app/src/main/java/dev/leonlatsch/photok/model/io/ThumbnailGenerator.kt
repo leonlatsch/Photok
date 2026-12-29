@@ -132,8 +132,11 @@ class ThumbnailGenerator @Inject constructor(
                 .build()
 
             decode(imageLoader, request).mapCatching { bitmap ->
-                write(uuid, bitmap)
-                bitmap.recycle()
+                try {
+                    write(uuid, bitmap)
+                } finally {
+                    bitmap.recycle()
+                }
             }
         }
 
@@ -158,13 +161,21 @@ class ThumbnailGenerator @Inject constructor(
 
         val croppedWidth = minOf(width, maxLongSide)
         val croppedHeight = minOf(height, maxLongSide)
-        return Bitmap.createBitmap(
-            this,
-            (width - croppedWidth) / 2,
-            (height - croppedHeight) / 2,
-            croppedWidth,
-            croppedHeight,
-        )
+        return try {
+            val cropped = Bitmap.createBitmap(
+                this,
+                (width - croppedWidth) / 2,
+                (height - croppedHeight) / 2,
+                croppedWidth,
+                croppedHeight,
+            )
+            if (cropped !== this) {
+                recycle()
+            }
+            cropped
+        } catch (e: Throwable) {
+            this
+        }
     }
 
     private suspend fun write(uuid: String, bitmap: Bitmap) = withContext(Dispatchers.IO) {
@@ -173,7 +184,11 @@ class ThumbnailGenerator @Inject constructor(
             ?: error("Could not open $tmpPath")
 
         try {
-            output.use { bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it) }
+            output.use {
+                if (!bitmap.compress(Bitmap.CompressFormat.JPEG, THUMBNAIL_QUALITY, it)) {
+                    error("Could not compress thumbnail for $uuid")
+                }
+            }
         } catch (e: Exception) {
             vaultCacheStorage.deleteEncryptedFile(tmpPath)
             throw e

@@ -21,6 +21,7 @@ import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
 import dev.leonlatsch.photok.encryption.domain.models.KekSpec
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.settings.data.Config
 import kotlinx.coroutines.CancellationException
@@ -35,20 +36,40 @@ class VaultService @Inject constructor(
     private val recoveryPhraseProtectionHandler: VaultProtectionHandler<UnlockRequest.RecoveryPhrase, CreateRequest.RecoveryPhrase>,
     private val config: Config,
 ) {
-    suspend fun unlock(request: UnlockRequest): Result<VaultSession> {
+    suspend fun unlock(
+        request: UnlockRequest,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ): Result<VaultSession> {
         val type = request.protectionType
-        var protection = vaultProtectionRepository.getProtection(type)
 
-        return runCatching {
+        return try {
+            if (scope != VaultScope.PRIMARY) {
+                require(request is UnlockRequest.Password) {
+                    "Only password unlock is supported for ${scope.key} vault"
+                }
+            }
+
+            var protection = if (scope == VaultScope.PRIMARY) {
+                vaultProtectionRepository.getProtection(type)
+            } else {
+                vaultProtectionRepository.getProtection(type, scope)
+            }
+
             val vmk = when (request) {
                 is UnlockRequest.Password -> {
                     if (protection == null) {
-                        protection = passwordProtectionHandler.migrate(request)
-                        vaultProtectionRepository.createProtection(protection)
-                        passwordProtectionHandler.onMigrationPersisted()
+                        if (scope == VaultScope.PRIMARY) {
+                            protection = passwordProtectionHandler.migrate(request)
+                            vaultProtectionRepository.createProtection(protection)
+                            passwordProtectionHandler.onMigrationPersisted()
+                        } else {
+                            requireNotNull(protection) {
+                                "No password protection configured for ${scope.key} vault"
+                            }
+                        }
                     }
 
-                    passwordProtectionHandler.unlock(request, protection)
+                    passwordProtectionHandler.unlock(request, requireNotNull(protection))
                 }
                 is UnlockRequest.Biometric -> {
                     if (protection == null) {
@@ -57,30 +78,49 @@ class VaultService @Inject constructor(
                         biometricProtectionHandler.onMigrationPersisted()
                     }
 
-                    biometricProtectionHandler.unlock(request, protection)
+                    biometricProtectionHandler.unlock(request, requireNotNull(protection))
                 }
                 is UnlockRequest.RecoveryPhrase -> {
-                    requireNotNull(protection)
-                    recoveryPhraseProtectionHandler.unlock(request, protection)
+                    recoveryPhraseProtectionHandler.unlock(request, requireNotNull(protection))
                 }
             }
 
-            config.lastUsedUnlockMethod = request.protectionType
+            if (scope == VaultScope.PRIMARY) {
+                config.lastUsedUnlockMethod = request.protectionType
+            }
 
-            VaultSession(
-                vmk = vmk,
+            Result.success(
+                VaultSession(
+                    vmk = vmk,
+                    scope = scope,
+                )
             )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
         }
     }
 
-    suspend fun upgradePasswordProtectionIfOutdated(password: String, vmk: SecretKey) {
-        val protection = vaultProtectionRepository.getProtection(VaultProtectionType.Password)
+    suspend fun upgradePasswordProtectionIfOutdated(
+        password: String,
+        vmk: SecretKey,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ) {
+        val protection = if (scope == VaultScope.PRIMARY) {
+            vaultProtectionRepository.getProtection(VaultProtectionType.Password)
+        } else {
+            vaultProtectionRepository.getProtection(VaultProtectionType.Password, scope)
+        }
         protection ?: return
 
         if (KekSpec.Password.matches(protection.params)) return
 
         try {
-            create(CreateRequest.Password.ExistingVault(password, VaultSession(vmk)))
+            create(
+                CreateRequest.Password.ExistingVault(password, VaultSession(vmk, scope)),
+                scope,
+            )
             Timber.i("Upgraded password protection to current KDF params")
         } catch (e: CancellationException) {
             throw e
@@ -89,17 +129,43 @@ class VaultService @Inject constructor(
         }
     }
 
-    suspend fun create(request: CreateRequest) {
-        val protection = when (request) {
-            is CreateRequest.Password -> passwordProtectionHandler.create(request)
-            is CreateRequest.Biometric -> biometricProtectionHandler.create(request)
-            is CreateRequest.RecoveryPhrase -> recoveryPhraseProtectionHandler.create(request)
+    suspend fun create(
+        request: CreateRequest,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ) {
+        val protection = if (scope == VaultScope.PRIMARY) {
+            when (request) {
+                is CreateRequest.Password -> passwordProtectionHandler.create(request)
+                is CreateRequest.Biometric -> biometricProtectionHandler.create(request)
+                is CreateRequest.RecoveryPhrase -> recoveryPhraseProtectionHandler.create(request)
+            }
+        } else {
+            val passwordRequest = request as? CreateRequest.Password
+                ?: throw IllegalArgumentException(
+                    "Only password protection is supported for ${scope.key} vault"
+                )
+            passwordProtectionHandler.create(passwordRequest)
         }
 
-        vaultProtectionRepository.createProtection(protection)
+        if (scope == VaultScope.PRIMARY) {
+            vaultProtectionRepository.createProtection(protection)
+        } else {
+            vaultProtectionRepository.createProtection(protection, scope)
+        }
     }
 
-    suspend fun reset(type: VaultProtectionType) {
+    suspend fun reset(
+        type: VaultProtectionType,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ) {
+        if (scope != VaultScope.PRIMARY) {
+            require(type == VaultProtectionType.Password) {
+                "Only password protection is supported for ${scope.key} vault"
+            }
+            vaultProtectionRepository.removeProtection(type, scope)
+            return
+        }
+
         vaultProtectionRepository.removeProtection(type)
 
         when (type) {
@@ -112,17 +178,35 @@ class VaultService @Inject constructor(
         }
     }
 
-    suspend fun isSetup(type: VaultProtectionType): Boolean {
-        return vaultProtectionRepository.getProtection(type) != null
+    suspend fun isSetup(
+        type: VaultProtectionType,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ): Boolean {
+        return if (scope == VaultScope.PRIMARY) {
+            vaultProtectionRepository.getProtection(type) != null
+        } else {
+            vaultProtectionRepository.getProtection(type, scope) != null
+        }
     }
 
-    suspend fun canMigrate(type: VaultProtectionType): Boolean = when (type) {
-        VaultProtectionType.Password -> passwordProtectionHandler.canMigrate()
-        VaultProtectionType.Biometric -> biometricProtectionHandler.canMigrate()
-        VaultProtectionType.RecoveryPhrase -> recoveryPhraseProtectionHandler.canMigrate()
+    suspend fun canMigrate(
+        type: VaultProtectionType,
+        scope: VaultScope = VaultScope.PRIMARY,
+    ): Boolean {
+        if (scope != VaultScope.PRIMARY) return false
+
+        return when (type) {
+            VaultProtectionType.Password -> passwordProtectionHandler.canMigrate()
+            VaultProtectionType.Biometric -> biometricProtectionHandler.canMigrate()
+            VaultProtectionType.RecoveryPhrase -> recoveryPhraseProtectionHandler.canMigrate()
+        }
     }
 
-    suspend fun canUnlock(): Boolean {
+    suspend fun canUnlock(scope: VaultScope = VaultScope.PRIMARY): Boolean {
+        if (scope != VaultScope.PRIMARY) {
+            return isSetup(VaultProtectionType.Password, scope)
+        }
+
         val protectionsAreSetup = isSetup(VaultProtectionType.Password) || isSetup(VaultProtectionType.Biometric)
         val canMigrate = passwordProtectionHandler.canMigrate() || biometricProtectionHandler.canMigrate()
 

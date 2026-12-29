@@ -28,12 +28,19 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.leonlatsch.photok.BuildConfig
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.gallery.ui.importing.SharedUrisStore
 import dev.leonlatsch.photok.model.database.DATABASE_NAME
 import dev.leonlatsch.photok.model.database.PhotokDatabase
+import dev.leonlatsch.photok.model.database.VaultDatabaseManager
+import dev.leonlatsch.photok.model.database.dao.AlbumDao
+import dev.leonlatsch.photok.model.database.dao.PhotoDao
+import dev.leonlatsch.photok.model.database.scoped.ScopedAlbumDao
+import dev.leonlatsch.photok.model.database.scoped.ScopedPhotoDao
 import dev.leonlatsch.photok.settings.data.Config
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import timber.log.Timber
 import java.util.concurrent.Executors
 import javax.inject.Singleton
@@ -71,11 +78,17 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun providePhotoDao(database: PhotokDatabase) = database.getPhotoDao()
+    fun providePhotoDao(
+        databaseManager: VaultDatabaseManager,
+        sessionRepository: SessionRepository,
+    ): PhotoDao = ScopedPhotoDao(databaseManager, sessionRepository)
 
     @Provides
     @Singleton
-    fun provideAlbumDao(database: PhotokDatabase) = database.getAlbumDao()
+    fun provideAlbumDao(
+        databaseManager: VaultDatabaseManager,
+        sessionRepository: SessionRepository,
+    ): AlbumDao = ScopedAlbumDao(databaseManager, sessionRepository)
 
     @Provides
     fun provideIntruderWarningDao(database: PhotokDatabase) = database.getIntruderWarningDao()
@@ -97,5 +110,5 @@ object AppModule {
         .create()
 
     @Provides
-    fun provideAppScope() = CoroutineScope(Dispatchers.Default)
+    fun provideAppScope() = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 }

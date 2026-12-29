@@ -40,4 +40,7 @@ interface SortDao {
 
     @Query("DELETE FROM sort WHERE album_uuid = :album OR (album_uuid IS NULL AND :album IS NULL)")
     suspend fun deleteSortFor(album: String? = null)
+
+    @Query("DELETE FROM sort")
+    suspend fun deleteAll()
 }

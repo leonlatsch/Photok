@@ -17,7 +17,9 @@
 package dev.leonlatsch.photok.sort.data
 
 import androidx.room.withTransaction
-import dev.leonlatsch.photok.model.database.PhotokDatabase
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
+import dev.leonlatsch.photok.model.database.VaultDatabaseManager
 import dev.leonlatsch.photok.sort.data.db.SortDao
 import dev.leonlatsch.photok.sort.domain.Sort
 import dev.leonlatsch.photok.sort.domain.SortRepository
@@ -29,7 +31,8 @@ import javax.inject.Inject
 
 class SortRepositoryImpl @Inject constructor(
     private val sortDao: SortDao,
-    private val database: PhotokDatabase,
+    private val databaseManager: VaultDatabaseManager,
+    private val sessionRepository: SessionRepository,
 ) : SortRepository {
 
     override fun observeSortFor(albumUuid: String?, default: Sort): Flow<Sort> {
@@ -55,9 +58,12 @@ class SortRepositoryImpl @Inject constructor(
         albumUuid: String?,
         sort: Sort
     ) = withContext(IO) {
+        val scope = sessionRepository.get()?.scope ?: VaultScope.PRIMARY
+        val database = databaseManager.databaseFor(scope)
         database.withTransaction {
-            sortDao.deleteSortFor(albumUuid)
-            sortDao.updateSortFor(sort.toData(albumUuid))
+            val scopedSortDao = database.getSortDao()
+            scopedSortDao.deleteSortFor(albumUuid)
+            scopedSortDao.updateSortFor(sort.toData(albumUuid))
         }
     }
 

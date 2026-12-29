@@ -17,13 +17,9 @@
 package dev.leonlatsch.photok.encryption.domain
 
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
-import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
-import dev.leonlatsch.photok.io.VaultCacheStorage
-import dev.leonlatsch.photok.model.io.ThumbnailFiles
-import dev.leonlatsch.photok.model.repositories.PhotoRepository
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.settings.data.Config
 import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
@@ -35,27 +31,23 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class ResetVaultUseCaseTest {
 
-    private val photoRepository = mockk<PhotoRepository>(relaxed = true)
-    private val albumRepository = mockk<AlbumRepository>(relaxed = true)
+    private val scopeEraser = mockk<VaultScopeEraser>(relaxed = true)
     private val vaultService = mockk<VaultService>(relaxed = true)
     private val config = mockk<Config>(relaxed = true)
     private val sessionRepository = mockk<SessionRepository>(relaxed = true)
-    private val vaultCacheStorage = mockk<VaultCacheStorage>(relaxed = true)
     private val poisonPinService = mockk<PoisonPinService>(relaxed = true)
 
     private val resetVaultUseCase = ResetVaultUseCase(
-        photoRepository = photoRepository,
-        albumRepository = albumRepository,
+        scopeEraser = scopeEraser,
         vaultService = vaultService,
         config = config,
         sessionRepository = sessionRepository,
-        vaultCacheStorage = vaultCacheStorage,
         poisonPinService = poisonPinService,
     )
 
     @Before
     fun setup() {
-        coEvery { photoRepository.findAllPhotosByImportDateDesc() } returns emptyList()
+        coEvery { scopeEraser.eraseContent(any()) } returns Unit
         coEvery { poisonPinService.clearPin() } returns Unit
     }
 
@@ -64,10 +56,7 @@ class ResetVaultUseCaseTest {
         resetVaultUseCase()
 
         coVerifyOrder {
-            vaultCacheStorage.deleteDir(ThumbnailFiles.DIR)
-            photoRepository.deleteAll()
-            albumRepository.deleteAll()
-            albumRepository.unlinkAll()
+            scopeEraser.eraseContent(VaultScope.PRIMARY)
             vaultService.reset(VaultProtectionType.Password)
             vaultService.reset(VaultProtectionType.Biometric)
             vaultService.reset(VaultProtectionType.RecoveryPhrase)

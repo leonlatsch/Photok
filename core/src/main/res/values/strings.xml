@@ -20,6 +20,8 @@
     <string name="common_slash">/</string>
     <string name="common_percent">%</string>
     <string name="common_password">Password</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
     <string name="common_delete">Delete</string>
     <string name="common_export">Export</string>
     <string name="common_error">There was an error. Please try again.</string>

@@ -19,27 +19,56 @@ package dev.leonlatsch.photok.encryption.data
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtection
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
+import dev.leonlatsch.photok.model.database.VaultDatabaseManager
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class VaultProtectionRepositoryImpl @Inject constructor(
-    private val dao: VaultProtectionDao,
+    private val databaseManager: VaultDatabaseManager,
 ) : VaultProtectionRepository {
 
-    override suspend fun getProtection(type: VaultProtectionType): VaultProtection? = withContext(IO) {
-        dao.getVaultProtection(type)?.toDomain()
+    override suspend fun getProtection(type: VaultProtectionType): VaultProtection? =
+        getProtection(type, VaultScope.PRIMARY)
+
+    override suspend fun getProtection(
+        type: VaultProtectionType,
+        scope: VaultScope,
+    ): VaultProtection? = withContext(IO) {
+        daoFor(scope).getVaultProtection(type)?.toDomain()
     }
 
-    override suspend fun createProtection(protection: VaultProtection) = withContext(IO) {
-        dao.insert(protection.toData())
+    override suspend fun createProtection(protection: VaultProtection) =
+        createProtection(protection, VaultScope.PRIMARY)
+
+    override suspend fun createProtection(
+        protection: VaultProtection,
+        scope: VaultScope,
+    ) = withContext(IO) {
+        daoFor(scope).insert(protection.toData())
     }
 
-    override suspend fun removeProtection(type: VaultProtectionType) = withContext(IO) {
-        dao.delete(type)
+    override suspend fun removeProtection(type: VaultProtectionType) =
+        removeProtection(type, VaultScope.PRIMARY)
+
+    override suspend fun removeProtection(
+        type: VaultProtectionType,
+        scope: VaultScope,
+    ) = withContext(IO) {
+        daoFor(scope).delete(type)
     }
 
-    override suspend fun updateProtection(protection: VaultProtection) = withContext(IO) {
-        dao.update(protection.toData())
+    override suspend fun updateProtection(protection: VaultProtection) =
+        updateProtection(protection, VaultScope.PRIMARY)
+
+    override suspend fun updateProtection(
+        protection: VaultProtection,
+        scope: VaultScope,
+    ) = withContext(IO) {
+        daoFor(scope).update(protection.toData())
     }
+
+    private fun daoFor(scope: VaultScope) =
+        databaseManager.databaseFor(scope).getVaultProtectionDao()
 }

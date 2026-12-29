@@ -28,4 +28,5 @@ data class LegacySession(
 
 data class VaultSession(
     val vmk: SecretKey,
+    val scope: VaultScope = VaultScope.PRIMARY,
 ) : Session

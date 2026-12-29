@@ -20,7 +20,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.leonlatsch.photok.BuildConfig
 import dev.leonlatsch.photok.encryption.domain.EraseVaultDataUseCase
 import dev.leonlatsch.photok.encryption.domain.LegacyEncryption
 import dev.leonlatsch.photok.encryption.domain.PoisonPinService
@@ -77,7 +76,7 @@ class UnlockViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
-        UnlockUiState(password = if (BuildConfig.DEBUG) "abc123" else "")
+        UnlockUiState(password = "")
     )
     val uiState = _uiState.asStateFlow()
 

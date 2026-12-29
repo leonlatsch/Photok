@@ -18,7 +18,6 @@ package dev.leonlatsch.photok.imageviewer.ui
 
 import android.app.Application
 import android.net.Uri
-import androidx.annotation.OptIn
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
@@ -31,6 +30,7 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
+import dev.leonlatsch.photok.io.VaultFileStorage
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
@@ -38,16 +38,17 @@ import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
 import dev.leonlatsch.photok.transcoding.data.AesCbcRandomAccessDataSource
 import dev.leonlatsch.photok.uicomponnets.bindings.ObservableViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 
 sealed interface ImageViewerUiEvent {
     data class ConfirmDelete(val item: ImageViewerItem) : ImageViewerUiEvent
@@ -92,7 +93,7 @@ data class ImageViewerUiState(
 
 const val ALBUM_UUID = "albumUuid"
 
-@OptIn(UnstableApi::class)
+@androidx.annotation.OptIn(UnstableApi::class)
 @HiltViewModel(assistedFactory = ImageViewerViewModel.Factory::class)
 class ImageViewerViewModel @AssistedInject constructor(
     @Assisted(ALBUM_UUID) private val albumUuid: String?,
@@ -102,6 +103,7 @@ class ImageViewerViewModel @AssistedInject constructor(
     private val sortRepository: SortRepository,
     private val config: Config,
     private val sessionRepository: SessionRepository,
+    private val vaultFileStorage: VaultFileStorage,
 ) : ObservableViewModel(app) {
 
     private val inputs = MutableStateFlow(ImageViewerUiState.Inputs())
@@ -180,7 +182,7 @@ class ImageViewerViewModel @AssistedInject constructor(
     }
 
     private fun createMediaItem(photo: Photo): MediaItem {
-        val uri = Uri.fromFile(app.getFileStreamPath(photo.internalFileName).canonicalFile)
+        val uri = Uri.fromFile(vaultFileStorage.fileFor(photo.internalFileName).canonicalFile)
 
         return MediaItem.Builder()
             .setMimeType(photo.type.mimeType)
@@ -198,20 +200,19 @@ class ImageViewerViewModel @AssistedInject constructor(
         ProgressiveMediaSource.Factory(factory)
     }
 
-    private fun createPhotosFlow(): Flow<List<Photo>> {
-        val sort = runBlocking {
-            sortRepository.getSortForAlbum(albumUuid) ?: SortConfig.defaultFor(albumUuid)
-        }
-
-        return if (albumUuid == null) {
-            photoRepository.observeAll(sort)
-        } else {
-            albumRepository.observeAlbumWithPhotos(
-                uuid = albumUuid,
-                sort = sort
-            ).map { it.files }
-        }
-    }
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun createPhotosFlow(): Flow<List<Photo>> =
+        sortRepository.observeSortFor(albumUuid, SortConfig.defaultFor(albumUuid))
+            .flatMapLatest { sort ->
+                if (albumUuid == null) {
+                    photoRepository.observeAll(sort)
+                } else {
+                    albumRepository.observeAlbumWithPhotos(
+                        uuid = albumUuid,
+                        sort = sort
+                    ).map { it.files }
+                }
+            }
 
     private fun createPinnedPhotoIdsFlow(): Flow<Set<String>> =
         albumUuid?.let(albumRepository::observePinnedPhotoUUIDs) ?: flowOf(emptySet())

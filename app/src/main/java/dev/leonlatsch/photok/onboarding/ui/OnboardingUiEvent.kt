@@ -23,7 +23,6 @@ sealed interface OnboardingUiEvent {
     data object GetStartedClicked : OnboardingUiEvent
     data object BiometricEnableButtonClicked : OnboardingUiEvent
     data object BiometricGlyphClicked : OnboardingUiEvent
-    data object SetupTestVault : OnboardingUiEvent
     data object Finish : OnboardingUiEvent
 }
 

@@ -21,12 +21,9 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.telemetry.domain.TelemetryEnabledByDefault
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.days
 
 
@@ -38,20 +35,18 @@ import kotlin.time.Duration.Companion.days
  */
 class Config(context: Context) {
 
-    private val coroutineScope = CoroutineScope(Dispatchers.IO)
-
     private val preferences: SharedPreferences = context.getSharedPreferences(FILE_NAME, MODE)
 
     val values: Map<String, *>
         get() = preferences.all
 
     val valuesFlow: Flow<Map<String, *>> = callbackFlow {
-        send(preferences.all)
-
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPreferences, _ ->
-            coroutineScope.launch { send(sharedPreferences.all) }
+            trySend(sharedPreferences.all)
         }
         preferences.registerOnSharedPreferenceChangeListener(listener)
+
+        trySend(preferences.all)
 
         awaitClose {
             preferences.unregisterOnSharedPreferenceChangeListener(listener)

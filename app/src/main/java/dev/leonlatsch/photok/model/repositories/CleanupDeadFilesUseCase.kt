@@ -16,6 +16,7 @@
 
 package dev.leonlatsch.photok.model.repositories
 
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.io.VaultFileStorage
 import dev.leonlatsch.photok.model.database.entity.LEGACY_PHOTOK_FILE_EXTENSION
 import dev.leonlatsch.photok.model.database.entity.PHOTOK_FILE_EXTENSION
@@ -28,14 +29,20 @@ import javax.inject.Inject
 class CleanupDeadFilesUseCase @Inject constructor(
     private val photoRepository: PhotoRepository,
     private val vaultFileStorage: VaultFileStorage,
+    private val sessionRepository: SessionRepository,
+    private val appScope: CoroutineScope,
 ) {
-    private val scope = CoroutineScope(Dispatchers.IO)
 
     operator fun invoke() {
-        scope.launch {
-            val allExisting = photoRepository.findAllPhotosByImportDateDesc()
+        appScope.launch(Dispatchers.IO) {
+            val session = sessionRepository.get() ?: return@launch
+            val existingUuids = photoRepository.findAllPhotosByImportDateDesc()
+                .mapTo(HashSet()) { it.uuid }
 
-            val allFiles = vaultFileStorage.listFiles().filter {
+            // Abort if the active vault changed while querying, to never delete another scope's files.
+            if (sessionRepository.get() != session) return@launch
+
+            val allFiles = vaultFileStorage.listFiles(session.scope).filter {
                 val isLegacyVaultFile = it.contains(LEGACY_PHOTOK_FILE_EXTENSION)
                 val isVaultFile = it.contains(PHOTOK_FILE_EXTENSION)
 
@@ -43,11 +50,12 @@ class CleanupDeadFilesUseCase @Inject constructor(
             }
 
             for (file in allFiles) {
-                val uuid  = file.substringBefore(".")
+                val uuid = file.substringBefore(".")
 
-                if (allExisting.none { uuid == it.uuid }) {
+                if (uuid !in existingUuids) {
+                    if (sessionRepository.get() != session) return@launch
                     Timber.i("Deleting dead file: $file")
-                    vaultFileStorage.deleteEncryptedFile(file)
+                    vaultFileStorage.deleteEncryptedFile(file, session.scope)
                 }
             }
         }

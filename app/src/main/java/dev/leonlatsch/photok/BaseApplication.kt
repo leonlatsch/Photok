@@ -119,11 +119,11 @@ class BaseApplication : Application(), DefaultLifecycleObserver {
                     restartApp()
                 }
 
-                session = newSession
-
-                if (newSession == null) {
+                if (newSession != session || newSession == null) {
                     encryptedImageMemoryCache.clear()
                 }
+
+                session = newSession
             }
         }
     }

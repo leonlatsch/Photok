@@ -18,7 +18,6 @@ package dev.leonlatsch.photok.encryption.di
 
 import dagger.Binds
 import dagger.Module
-import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dev.leonlatsch.photok.encryption.data.RecoveryPhraseStoreImpl
@@ -35,7 +34,6 @@ import dev.leonlatsch.photok.encryption.domain.handlers.RecoveryPhraseVaultProte
 import dev.leonlatsch.photok.encryption.domain.handlers.VaultProtectionHandler
 import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
-import dev.leonlatsch.photok.model.database.PhotokDatabase
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -61,12 +59,4 @@ interface EncryptionBindingModule {
 
     @Binds
     fun bindRecoveryPhraseStore(impl: RecoveryPhraseStoreImpl): RecoveryPhraseStore
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-class EncryptionModule {
-
-    @Provides
-    fun provideVaultProtectionDao(database: PhotokDatabase) = database.getVaultProtectionDao()
 }
