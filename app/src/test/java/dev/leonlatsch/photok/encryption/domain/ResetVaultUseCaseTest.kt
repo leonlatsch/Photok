@@ -36,6 +36,7 @@ class ResetVaultUseCaseTest {
     private val config = mockk<Config>(relaxed = true)
     private val sessionRepository = mockk<SessionRepository>(relaxed = true)
     private val poisonPinService = mockk<PoisonPinService>(relaxed = true)
+    private val scopeVaultManager = mockk<ScopeVaultManager>(relaxed = true)
 
     private val resetVaultUseCase = ResetVaultUseCase(
         scopeEraser = scopeEraser,
@@ -43,12 +44,14 @@ class ResetVaultUseCaseTest {
         config = config,
         sessionRepository = sessionRepository,
         poisonPinService = poisonPinService,
+        scopeVaultManager = scopeVaultManager,
     )
 
     @Before
     fun setup() {
-        coEvery { scopeEraser.eraseContent(any()) } returns Unit
+        coEvery { scopeEraser.eraseContent(VaultScope.PRIMARY) } returns Unit
         coEvery { poisonPinService.clearPin() } returns Unit
+        coEvery { scopeVaultManager.wipeScope(any()) } returns Unit
     }
 
     @Test

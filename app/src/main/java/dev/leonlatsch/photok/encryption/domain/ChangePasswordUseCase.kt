@@ -26,13 +26,17 @@ class ChangePasswordUseCase @Inject constructor(
     private val sessionRepository: SessionRepository,
     private val config: Config,
     private val poisonPinService: PoisonPinService,
+    private val scopeVaultManager: ScopeVaultManager,
 ) {
     suspend operator fun invoke(newPassword: String) = runCatching {
         require(vaultService.isSetup(VaultProtectionType.Password)) { "Password protection is missing" }
 
         val session = requireNotNull(sessionRepository.get()) { "Vault is locked" }
+        require(session.scope == dev.leonlatsch.photok.encryption.domain.models.VaultScope.PRIMARY) {
+            "Cannot change the primary password from a secondary vault"
+        }
 
-        if (poisonPinService.matches(newPassword)) {
+        if (poisonPinService.matches(newPassword) || scopeVaultManager.conflictsWithSecondaryCredential(newPassword)) {
             throw NewPasswordMatchesPoisonPinException()
         }
 

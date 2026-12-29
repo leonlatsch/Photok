@@ -35,6 +35,9 @@ interface SortDao {
     @Query("SELECT * FROM sort WHERE album_uuid IS NOT NULL")
     fun observeSortsForAlbums(): Flow<List<SortTable>>
 
+    @Query("SELECT * FROM sort")
+    suspend fun getAllSorts(): List<SortTable>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun updateSortFor(sort: SortTable)
 

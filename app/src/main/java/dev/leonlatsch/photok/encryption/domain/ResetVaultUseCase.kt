@@ -27,11 +27,20 @@ class ResetVaultUseCase @Inject constructor(
     private val config: Config,
     private val sessionRepository: SessionRepository,
     private val poisonPinService: PoisonPinService,
+    private val scopeVaultManager: ScopeVaultManager,
 ) {
     suspend operator fun invoke(scope: VaultScope = VaultScope.PRIMARY) {
-        scopeEraser.eraseContent(scope)
+        // Never allow a secondary session to wipe the real primary vault by accident.
+        val activeScope = sessionRepository.get()?.scope
+        val targetScope = if (scope == VaultScope.PRIMARY && activeScope != null && activeScope != VaultScope.PRIMARY) {
+            activeScope
+        } else {
+            scope
+        }
 
-        if (scope == VaultScope.PRIMARY) {
+        if (targetScope == VaultScope.PRIMARY) {
+            scopeEraser.eraseContent(VaultScope.PRIMARY)
+
             vaultService.reset(VaultProtectionType.Password)
             vaultService.reset(VaultProtectionType.Biometric)
             vaultService.reset(VaultProtectionType.RecoveryPhrase)
@@ -39,10 +48,16 @@ class ResetVaultUseCase @Inject constructor(
 
             config.legacyPasswordHash = null
             config.legacyUserSalt = null
+            config.securityPoisonActivationStage = null
+
+            scopeVaultManager.wipeScope(VaultScope.DECOY)
+            scopeVaultManager.wipeScope(VaultScope.POISON)
+            scopeVaultManager.clearAllBackups()
 
             sessionRepository.reset()
         } else {
-            vaultService.reset(VaultProtectionType.Password, scope)
+            scopeVaultManager.wipeScope(targetScope)
+            sessionRepository.reset()
         }
     }
 }

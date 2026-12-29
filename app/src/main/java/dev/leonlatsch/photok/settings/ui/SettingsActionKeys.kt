@@ -20,6 +20,7 @@ object SettingsActionKeys {
     const val KEY_ACTION_RESET = "action_reset_safe"
     const val KEY_ACTION_CHANGE_PASSWORD = "action_change_password"
     const val KEY_ACTION_POISON_PIN = "action_poison_pin"
+    const val KEY_ACTION_DECOY_VAULT = "action_decoy_vault"
     const val KEY_ACTION_HIDE_APP = "action_hide_app"
     const val KEY_ACTION_LANGUAGE = "action_language"
     const val KEY_ACTION_BACKUP = "action_backup_safe"

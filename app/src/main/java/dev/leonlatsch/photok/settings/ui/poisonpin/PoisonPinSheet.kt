@@ -52,11 +52,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.encryption.domain.PoisonDecoyPhotoManager
 import dev.leonlatsch.photok.ui.components.DialogViewModelStoreOwner
 import dev.leonlatsch.photok.ui.components.PasswordField
 import dev.leonlatsch.photok.ui.theme.Dimens
@@ -96,13 +96,18 @@ private fun SheetContent(
         val text = when (message) {
             PoisonPinMessage.Saved -> R.string.poison_pin_saved
             PoisonPinMessage.Removed -> R.string.poison_pin_removed
+            PoisonPinMessage.DecoyPhotoAdded -> R.string.poison_decoy_photos_added
+            PoisonPinMessage.DecoyPhotoRemoved -> R.string.poison_decoy_photos_removed
+            PoisonPinMessage.LimitReached -> R.string.poison_decoy_photos_limit
         }
-        Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 
-        scope.launch {
-            sheetState.hide()
-        }.invokeOnCompletion {
-            onDismissRequest()
+        if (message == PoisonPinMessage.Saved || message == PoisonPinMessage.Removed) {
+            scope.launch {
+                sheetState.hide()
+            }.invokeOnCompletion {
+                onDismissRequest()
+            }
         }
         handleUiEvent(PoisonPinUiEvent.MessageShown)
     }
@@ -131,28 +136,40 @@ private fun SheetContent(
                 style = MaterialTheme.typography.headlineSmall,
             )
 
-            AnimatedContent(
-                targetState = uiState.step,
-                transitionSpec = {
-                    (slideInHorizontally { it } + fadeIn()) togetherWith
-                            (slideOutHorizontally { -it } + fadeOut())
-                },
-            ) { step ->
-                when (step) {
-                    PoisonPinStep.Overview -> OverviewSection(
-                        uiState = uiState,
-                        handleUiEvent = handleUiEvent,
-                    )
+            if (uiState.initialLoading) {
+                Text(
+                    text = stringResource(R.string.common_loading),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            } else {
+                AnimatedContent(
+                    targetState = uiState.step,
+                    transitionSpec = {
+                        (slideInHorizontally { it } + fadeIn()) togetherWith
+                                (slideOutHorizontally { -it } + fadeOut())
+                    },
+                ) { step ->
+                    when (step) {
+                        PoisonPinStep.Overview -> OverviewSection(
+                            uiState = uiState,
+                            handleUiEvent = handleUiEvent,
+                        )
 
-                    PoisonPinStep.Set -> SetPinSection(
-                        uiState = uiState,
-                        handleUiEvent = handleUiEvent,
-                    )
+                        PoisonPinStep.Set -> SetCredentialSection(
+                            uiState = uiState,
+                            handleUiEvent = handleUiEvent,
+                        )
 
-                    PoisonPinStep.Remove -> RemovePinSection(
-                        uiState = uiState,
-                        handleUiEvent = handleUiEvent,
-                    )
+                        PoisonPinStep.Remove -> RemoveCredentialSection(
+                            uiState = uiState,
+                            handleUiEvent = handleUiEvent,
+                        )
+
+                        PoisonPinStep.AddPhotos -> AddDecoyPhotosSection(
+                            uiState = uiState,
+                            handleUiEvent = handleUiEvent,
+                        )
+                    }
                 }
             }
         }
@@ -172,47 +189,21 @@ private fun OverviewSection(
 
         WarningCard()
 
-        Surface(
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            shape = RoundedCornerShape(12.dp),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_lock),
-                    contentDescription = null,
-                    tint = if (uiState.configured) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-                Text(
-                    text = stringResource(
-                        if (uiState.configured) {
-                            R.string.poison_pin_status_on
-                        } else {
-                            R.string.poison_pin_status_off
-                        }
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        StatusCard(configured = uiState.isConfiguredAny)
+
+        DecoyPhotosSection(
+            uiState = uiState,
+            handleUiEvent = handleUiEvent,
+        )
 
         Button(
             onClick = { handleUiEvent(PoisonPinUiEvent.StartSet) },
+            enabled = !uiState.loading,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = stringResource(
-                    if (uiState.configured) {
+                    if (uiState.isConfiguredAny) {
                         R.string.poison_pin_change
                     } else {
                         R.string.poison_pin_set
@@ -221,9 +212,10 @@ private fun OverviewSection(
             )
         }
 
-        if (uiState.configured) {
+        if (uiState.isConfiguredAny) {
             OutlinedButton(
                 onClick = { handleUiEvent(PoisonPinUiEvent.StartRemove) },
+                enabled = !uiState.loading,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(text = stringResource(R.string.poison_pin_remove))
@@ -233,7 +225,78 @@ private fun OverviewSection(
 }
 
 @Composable
-private fun SetPinSection(
+private fun DecoyPhotosSection(
+    uiState: PoisonPinUiState,
+    handleUiEvent: (PoisonPinUiEvent) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.poison_decoy_photos_title),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    Text(
+        text = stringResource(
+            R.string.poison_decoy_photos_count,
+            uiState.decoyPhotos.size,
+            PoisonDecoyPhotoManager.MAX_DECOY_PHOTOS,
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    Text(
+        text = stringResource(R.string.poison_decoy_photos_originals_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+
+    if (!uiState.configured) {
+        Text(
+            text = stringResource(R.string.poison_decoy_photos_unavailable),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+
+    if (uiState.decoyPhotos.isEmpty()) {
+        Text(
+            text = stringResource(R.string.poison_decoy_photos_empty),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            uiState.decoyPhotos.forEach { photo ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = photo.fileName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(
+                        onClick = { handleUiEvent(PoisonPinUiEvent.RemoveDecoyPhoto(photo.uuid)) },
+                        enabled = !uiState.loading,
+                    ) {
+                        Text(text = stringResource(R.string.poison_decoy_photos_remove))
+                    }
+                }
+            }
+        }
+    }
+
+    OutlinedButton(
+        onClick = { handleUiEvent(PoisonPinUiEvent.StartAddPhotos) },
+        enabled = uiState.canAddDecoyPhoto,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(text = stringResource(R.string.poison_decoy_photos_add))
+    }
+}
+
+@Composable
+private fun SetCredentialSection(
     uiState: PoisonPinUiState,
     handleUiEvent: (PoisonPinUiEvent) -> Unit,
 ) {
@@ -249,24 +312,22 @@ private fun SetPinSection(
         )
 
         PasswordField(
-            value = uiState.newPin,
-            onValueChange = { handleUiEvent(PoisonPinUiEvent.NewPinChanged(it)) },
+            value = uiState.newCredential,
+            onValueChange = { handleUiEvent(PoisonPinUiEvent.NewCredentialChanged(it)) },
             label = stringResource(R.string.poison_pin_new_pin),
-            error = uiState.newPinError?.let { errorText(it) },
+            error = uiState.newCredentialError?.let { errorText(it) },
             imeAction = ImeAction.Next,
-            keyboardType = KeyboardType.Number,
         )
 
         PasswordField(
-            value = uiState.confirmPin,
-            onValueChange = { handleUiEvent(PoisonPinUiEvent.ConfirmPinChanged(it)) },
+            value = uiState.confirmCredential,
+            onValueChange = { handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged(it)) },
             label = stringResource(R.string.poison_pin_confirm_pin),
-            error = uiState.confirmPinError?.let { errorText(it) },
+            error = uiState.confirmCredentialError?.let { errorText(it) },
             imeAction = ImeAction.Done,
-            keyboardType = KeyboardType.Number,
             onDone = {
-                if (uiState.canSubmitPin) {
-                    handleUiEvent(PoisonPinUiEvent.SavePin)
+                if (uiState.canSubmitCredential) {
+                    handleUiEvent(PoisonPinUiEvent.SaveCredential)
                 }
             },
         )
@@ -280,8 +341,8 @@ private fun SetPinSection(
         }
 
         Button(
-            onClick = { handleUiEvent(PoisonPinUiEvent.SavePin) },
-            enabled = uiState.canSubmitPin,
+            onClick = { handleUiEvent(PoisonPinUiEvent.SaveCredential) },
+            enabled = uiState.canSubmitCredential,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = stringResource(R.string.poison_pin_save))
@@ -290,7 +351,7 @@ private fun SetPinSection(
 }
 
 @Composable
-private fun RemovePinSection(
+private fun RemoveCredentialSection(
     uiState: PoisonPinUiState,
     handleUiEvent: (PoisonPinUiEvent) -> Unit,
 ) {
@@ -308,7 +369,7 @@ private fun RemovePinSection(
             imeAction = ImeAction.Done,
             onDone = {
                 if (uiState.canSubmitRemove) {
-                    handleUiEvent(PoisonPinUiEvent.RemovePin)
+                    handleUiEvent(PoisonPinUiEvent.RemoveCredential)
                 }
             },
         )
@@ -322,11 +383,112 @@ private fun RemovePinSection(
         }
 
         Button(
-            onClick = { handleUiEvent(PoisonPinUiEvent.RemovePin) },
+            onClick = { handleUiEvent(PoisonPinUiEvent.RemoveCredential) },
             enabled = uiState.canSubmitRemove,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = stringResource(R.string.poison_pin_remove))
+        }
+    }
+}
+
+@Composable
+private fun AddDecoyPhotosSection(
+    uiState: PoisonPinUiState,
+    handleUiEvent: (PoisonPinUiEvent) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = stringResource(R.string.poison_decoy_photos_picker_title),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            text = stringResource(
+                R.string.poison_decoy_photos_count,
+                uiState.decoyPhotos.size,
+                PoisonDecoyPhotoManager.MAX_DECOY_PHOTOS,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+
+        if (uiState.decoyPhotos.size >= PoisonDecoyPhotoManager.MAX_DECOY_PHOTOS) {
+            Text(
+                text = stringResource(R.string.poison_decoy_photos_limit),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+
+        if (uiState.availablePhotos.isEmpty()) {
+            Text(
+                text = stringResource(R.string.poison_decoy_photos_picker_empty),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            uiState.availablePhotos.forEach { photo ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = photo.fileName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedButton(
+                        onClick = { handleUiEvent(PoisonPinUiEvent.AddDecoyPhoto(photo.uuid)) },
+                        enabled = uiState.canAddDecoyPhoto,
+                    ) {
+                        Text(text = stringResource(R.string.poison_decoy_photos_add))
+                    }
+                }
+            }
+        }
+
+        Button(
+            onClick = { handleUiEvent(PoisonPinUiEvent.Back) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.poison_decoy_photos_done))
+        }
+    }
+}
+
+@Composable
+private fun StatusCard(configured: Boolean) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_lock),
+                contentDescription = null,
+                tint = if (configured) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+            Text(
+                text = stringResource(
+                    if (configured) {
+                        R.string.poison_pin_status_on
+                    } else {
+                        R.string.poison_pin_status_off
+                    }
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -363,6 +525,7 @@ private fun errorText(error: PoisonPinError): String = when (error) {
     PoisonPinError.WrongPassword -> stringResource(R.string.poison_pin_error_wrong_password)
     PoisonPinError.InvalidFormat -> stringResource(R.string.poison_pin_error_format)
     PoisonPinError.MatchesPassword -> stringResource(R.string.poison_pin_error_matches_password)
+    PoisonPinError.Collision -> stringResource(R.string.poison_pin_error_collision)
     PoisonPinError.Mismatch -> stringResource(R.string.poison_pin_error_mismatch)
     PoisonPinError.Unknown -> stringResource(R.string.common_error)
 }

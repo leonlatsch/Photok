@@ -19,10 +19,20 @@ package dev.leonlatsch.photok.settings.ui.poisonpin
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.leonlatsch.photok.encryption.domain.CredentialCollisionException
+import dev.leonlatsch.photok.encryption.domain.CredentialPolicy
+import dev.leonlatsch.photok.encryption.domain.DecoyPhotoLimitException
+import dev.leonlatsch.photok.encryption.domain.InvalidCredentialException
+import dev.leonlatsch.photok.encryption.domain.InvalidPrimaryPasswordException
+import dev.leonlatsch.photok.encryption.domain.PoisonDecoyPhotoManager
 import dev.leonlatsch.photok.encryption.domain.PoisonPinService
+import dev.leonlatsch.photok.encryption.domain.ScopeVaultManager
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
+import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,64 +45,92 @@ enum class PoisonPinStep {
     Overview,
     Set,
     Remove,
+    AddPhotos,
 }
 
 enum class PoisonPinMessage {
     Saved,
     Removed,
+    DecoyPhotoAdded,
+    DecoyPhotoRemoved,
+    LimitReached,
 }
 
 enum class PoisonPinError {
     WrongPassword,
     InvalidFormat,
     MatchesPassword,
+    Collision,
     Mismatch,
     Unknown,
 }
 
+data class PoisonDecoyPhotoItem(
+    val uuid: String,
+    val fileName: String,
+)
+
 data class PoisonPinUiState(
     val configured: Boolean = false,
+    val legacyConfigured: Boolean = false,
     val step: PoisonPinStep = PoisonPinStep.Overview,
     val currentPassword: String = "",
-    val newPin: String = "",
-    val confirmPin: String = "",
+    val newCredential: String = "",
+    val confirmCredential: String = "",
     val currentPasswordError: PoisonPinError? = null,
-    val newPinError: PoisonPinError? = null,
-    val confirmPinError: PoisonPinError? = null,
+    val newCredentialError: PoisonPinError? = null,
+    val confirmCredentialError: PoisonPinError? = null,
     val generalError: PoisonPinError? = null,
     val loading: Boolean = false,
+    val initialLoading: Boolean = true,
     val message: PoisonPinMessage? = null,
+    val decoyPhotos: List<PoisonDecoyPhotoItem> = emptyList(),
+    val availablePhotos: List<PoisonDecoyPhotoItem> = emptyList(),
 ) {
-    val canSubmitPin: Boolean
-        get() = !loading && currentPassword.isNotEmpty() && newPin.isNotEmpty() && confirmPin.isNotEmpty()
+    val canSubmitCredential: Boolean
+        get() = !loading && currentPassword.isNotEmpty() && newCredential.isNotEmpty() && confirmCredential.isNotEmpty()
 
     val canSubmitRemove: Boolean
         get() = !loading && currentPassword.isNotEmpty()
+
+    val isConfiguredAny: Boolean
+        get() = configured || legacyConfigured
+
+    val canAddDecoyPhoto: Boolean
+        get() = !loading && configured && decoyPhotos.size < PoisonDecoyPhotoManager.MAX_DECOY_PHOTOS
 }
 
 sealed interface PoisonPinUiEvent {
     data class CurrentPasswordChanged(val value: String) : PoisonPinUiEvent
-    data class NewPinChanged(val value: String) : PoisonPinUiEvent
-    data class ConfirmPinChanged(val value: String) : PoisonPinUiEvent
+    data class NewCredentialChanged(val value: String) : PoisonPinUiEvent
+    data class ConfirmCredentialChanged(val value: String) : PoisonPinUiEvent
     data object StartSet : PoisonPinUiEvent
     data object StartRemove : PoisonPinUiEvent
+    data object StartAddPhotos : PoisonPinUiEvent
     data object Back : PoisonPinUiEvent
-    data object SavePin : PoisonPinUiEvent
-    data object RemovePin : PoisonPinUiEvent
+    data object SaveCredential : PoisonPinUiEvent
+    data object RemoveCredential : PoisonPinUiEvent
+    data class AddDecoyPhoto(val photoUuid: String) : PoisonPinUiEvent
+    data class RemoveDecoyPhoto(val photoUuid: String) : PoisonPinUiEvent
     data object MessageShown : PoisonPinUiEvent
 }
 
 @HiltViewModel
 class PoisonPinViewModel @Inject constructor(
     private val poisonPinService: PoisonPinService,
+    private val scopeVaultManager: ScopeVaultManager,
+    private val decoyPhotoManager: PoisonDecoyPhotoManager,
     private val vaultService: VaultService,
+    private val photoRepository: PhotoRepository,
     private val config: Config,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(
-        PoisonPinUiState(configured = poisonPinService.isConfigured)
-    )
+    private val _uiState = MutableStateFlow(PoisonPinUiState())
     val uiState = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch { refreshStatus() }
+    }
 
     fun handleUiEvent(event: PoisonPinUiEvent) {
         when (event) {
@@ -104,61 +142,158 @@ class PoisonPinViewModel @Inject constructor(
                 )
             }
 
-            is PoisonPinUiEvent.NewPinChanged -> _uiState.update {
+            is PoisonPinUiEvent.NewCredentialChanged -> _uiState.update {
                 it.copy(
-                    newPin = event.value.digits().take(PoisonPinService.MAX_PIN_LENGTH),
-                    newPinError = null,
-                    confirmPinError = null,
+                    newCredential = event.value,
+                    newCredentialError = null,
+                    confirmCredentialError = null,
                     generalError = null,
                 )
             }
 
-            is PoisonPinUiEvent.ConfirmPinChanged -> _uiState.update {
+            is PoisonPinUiEvent.ConfirmCredentialChanged -> _uiState.update {
                 it.copy(
-                    confirmPin = event.value.digits().take(PoisonPinService.MAX_PIN_LENGTH),
-                    confirmPinError = null,
+                    confirmCredential = event.value,
+                    confirmCredentialError = null,
                     generalError = null,
                 )
             }
 
             PoisonPinUiEvent.StartSet -> _uiState.update {
-                PoisonPinUiState(configured = it.configured, step = PoisonPinStep.Set)
+                it.copy(
+                    step = PoisonPinStep.Set,
+                    currentPassword = "",
+                    newCredential = "",
+                    confirmCredential = "",
+                    currentPasswordError = null,
+                    newCredentialError = null,
+                    confirmCredentialError = null,
+                    generalError = null,
+                )
             }
 
             PoisonPinUiEvent.StartRemove -> _uiState.update {
-                PoisonPinUiState(configured = it.configured, step = PoisonPinStep.Remove)
+                it.copy(
+                    step = PoisonPinStep.Remove,
+                    currentPassword = "",
+                    currentPasswordError = null,
+                    generalError = null,
+                )
             }
+
+            PoisonPinUiEvent.StartAddPhotos -> loadAvailablePhotos()
 
             PoisonPinUiEvent.Back -> _uiState.update {
-                PoisonPinUiState(configured = it.configured)
+                it.copy(
+                    step = PoisonPinStep.Overview,
+                    currentPassword = "",
+                    newCredential = "",
+                    confirmCredential = "",
+                    currentPasswordError = null,
+                    newCredentialError = null,
+                    confirmCredentialError = null,
+                    generalError = null,
+                )
             }
 
-            PoisonPinUiEvent.SavePin -> savePin()
-            PoisonPinUiEvent.RemovePin -> removePin()
+            PoisonPinUiEvent.SaveCredential -> saveCredential()
+            PoisonPinUiEvent.RemoveCredential -> removeCredential()
+            is PoisonPinUiEvent.AddDecoyPhoto -> addDecoyPhoto(event.photoUuid)
+            is PoisonPinUiEvent.RemoveDecoyPhoto -> removeDecoyPhoto(event.photoUuid)
             PoisonPinUiEvent.MessageShown -> _uiState.update { it.copy(message = null) }
         }
     }
 
-    private fun String.digits(): String = filter { it in '0'..'9' }
+    private suspend fun refreshStatus() {
+        val configured = runCatching { scopeVaultManager.isConfigured(VaultScope.POISON) }.getOrDefault(false)
+        val legacy = poisonPinService.isConfigured
+        val decoyPhotos = if (configured) {
+            decoyPhotoManager.listDecoyPhotos().map { it.toItem() }
+        } else {
+            emptyList()
+        }
 
-    private fun savePin() {
+        _uiState.update {
+            it.copy(
+                configured = configured,
+                legacyConfigured = legacy,
+                initialLoading = false,
+                decoyPhotos = decoyPhotos,
+            )
+        }
+    }
+
+    private fun saveCredential() {
         val state = _uiState.value
 
-        if (!poisonPinService.isValidPin(state.newPin)) {
-            _uiState.update { it.copy(newPinError = PoisonPinError.InvalidFormat) }
+        if (!CredentialPolicy.isValid(state.newCredential)) {
+            _uiState.update { it.copy(newCredentialError = PoisonPinError.InvalidFormat) }
             return
         }
 
-        if (state.newPin != state.confirmPin) {
-            _uiState.update { it.copy(confirmPinError = PoisonPinError.Mismatch) }
+        if (state.newCredential != state.confirmCredential) {
+            _uiState.update { it.copy(confirmCredentialError = PoisonPinError.Mismatch) }
             return
         }
 
-        if (state.newPin == state.currentPassword) {
-            _uiState.update { it.copy(newPinError = PoisonPinError.MatchesPassword) }
+        if (state.currentPassword.isEmpty()) {
+            _uiState.update { it.copy(currentPasswordError = PoisonPinError.WrongPassword) }
             return
         }
 
+        if (state.newCredential == state.currentPassword) {
+            _uiState.update { it.copy(newCredentialError = PoisonPinError.MatchesPassword) }
+            return
+        }
+
+        _uiState.update { it.copy(loading = true, generalError = null) }
+
+        viewModelScope.launch {
+            scopeVaultManager.setCredential(VaultScope.POISON, state.newCredential, state.currentPassword)
+                .onSuccess {
+                    val configured = runCatching { scopeVaultManager.isConfigured(VaultScope.POISON) }.getOrDefault(true)
+                    val decoyPhotos = decoyPhotoManager.listDecoyPhotos().map { it.toItem() }
+                    _uiState.update {
+                        PoisonPinUiState(
+                            configured = configured,
+                            legacyConfigured = false,
+                            initialLoading = false,
+                            message = PoisonPinMessage.Saved,
+                            decoyPhotos = decoyPhotos,
+                        )
+                    }
+                }
+                .onFailure { error ->
+                    Timber.e(error, "Could not save emergency credential")
+                    _uiState.update {
+                        when (error) {
+                            is InvalidPrimaryPasswordException -> it.copy(
+                                loading = false,
+                                currentPasswordError = PoisonPinError.WrongPassword,
+                            )
+
+                            is InvalidCredentialException -> it.copy(
+                                loading = false,
+                                newCredentialError = PoisonPinError.InvalidFormat,
+                            )
+
+                            is CredentialCollisionException -> it.copy(
+                                loading = false,
+                                newCredentialError = PoisonPinError.Collision,
+                            )
+
+                            else -> it.copy(
+                                loading = false,
+                                generalError = PoisonPinError.Unknown,
+                            )
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun removeCredential() {
+        val state = _uiState.value
         if (state.currentPassword.isEmpty()) {
             _uiState.update { it.copy(currentPasswordError = PoisonPinError.WrongPassword) }
             return
@@ -177,17 +312,19 @@ class PoisonPinViewModel @Inject constructor(
                     }
                 }
                 .onSuccess {
-                    runCatching { poisonPinService.setPin(state.newPin) }
+                    runCatching { scopeVaultManager.clearCredential(VaultScope.POISON) }
                         .onSuccess {
                             _uiState.update {
                                 PoisonPinUiState(
-                                    configured = true,
-                                    message = PoisonPinMessage.Saved,
+                                    configured = false,
+                                    legacyConfigured = false,
+                                    initialLoading = false,
+                                    message = PoisonPinMessage.Removed,
                                 )
                             }
                         }
                         .onFailure { error ->
-                            Timber.e(error, "Could not save emergency PIN")
+                            Timber.e(error, "Could not remove emergency credential")
                             _uiState.update {
                                 it.copy(
                                     loading = false,
@@ -199,44 +336,90 @@ class PoisonPinViewModel @Inject constructor(
         }
     }
 
-    private fun removePin() {
-        val state = _uiState.value
+    private fun loadAvailablePhotos() {
+        viewModelScope.launch {
+            val state = _uiState.value
+            if (!state.configured) return@launch
 
-        if (state.currentPassword.isEmpty()) {
+            _uiState.update { it.copy(loading = true) }
+            val photos = runCatching { photoRepository.findAllPhotosByImportDateDesc() }
+                .getOrDefault(emptyList())
+                .map { it.toItem() }
+            _uiState.update {
+                it.copy(
+                    step = PoisonPinStep.AddPhotos,
+                    availablePhotos = photos,
+                    loading = false,
+                )
+            }
+        }
+    }
+
+    private fun addDecoyPhoto(photoUuid: String) {
+        val state = _uiState.value
+        if (!state.configured) return
+        if (state.decoyPhotos.size >= PoisonDecoyPhotoManager.MAX_DECOY_PHOTOS) {
+            _uiState.update { it.copy(message = PoisonPinMessage.LimitReached) }
             return
         }
 
-        _uiState.update { it.copy(loading = true, generalError = null) }
+        _uiState.update { it.copy(loading = true) }
 
         viewModelScope.launch {
-            verifyCurrentPassword(state.currentPassword)
-                .onFailure {
+            val source = runCatching { photoRepository.get(photoUuid) }.getOrNull()
+            if (source == null) {
+                _uiState.update { it.copy(loading = false, generalError = PoisonPinError.Unknown) }
+                return@launch
+            }
+
+            decoyPhotoManager.addDecoyPhoto(source)
+                .onSuccess {
+                    val decoys = decoyPhotoManager.listDecoyPhotos().map { it.toItem() }
                     _uiState.update {
                         it.copy(
                             loading = false,
-                            currentPasswordError = PoisonPinError.WrongPassword,
+                            decoyPhotos = decoys,
+                            message = PoisonPinMessage.DecoyPhotoAdded,
                         )
                     }
                 }
+                .onFailure { error ->
+                    Timber.e(error, "Could not add decoy photo")
+                    _uiState.update {
+                        if (error is DecoyPhotoLimitException) {
+                            it.copy(loading = false, message = PoisonPinMessage.LimitReached)
+                        } else {
+                            it.copy(loading = false, generalError = PoisonPinError.Unknown)
+                        }
+                    }
+                }
+        }
+    }
+
+    private fun removeDecoyPhoto(photoUuid: String) {
+        _uiState.update { it.copy(loading = true) }
+
+        viewModelScope.launch {
+            val photo = decoyPhotoManager.listDecoyPhotos().firstOrNull { it.uuid == photoUuid }
+            if (photo == null) {
+                _uiState.update { it.copy(loading = false) }
+                return@launch
+            }
+
+            decoyPhotoManager.removeDecoyPhoto(photo)
                 .onSuccess {
-                    runCatching { poisonPinService.clearPin() }
-                        .onSuccess {
-                            _uiState.update {
-                                PoisonPinUiState(
-                                    configured = false,
-                                    message = PoisonPinMessage.Removed,
-                                )
-                            }
-                        }
-                        .onFailure { error ->
-                            Timber.e(error, "Could not remove emergency PIN")
-                            _uiState.update {
-                                it.copy(
-                                    loading = false,
-                                    generalError = PoisonPinError.Unknown,
-                                )
-                            }
-                        }
+                    val decoys = decoyPhotoManager.listDecoyPhotos().map { it.toItem() }
+                    _uiState.update {
+                        it.copy(
+                            loading = false,
+                            decoyPhotos = decoys,
+                            message = PoisonPinMessage.DecoyPhotoRemoved,
+                        )
+                    }
+                }
+                .onFailure { error ->
+                    Timber.e(error, "Could not remove decoy photo")
+                    _uiState.update { it.copy(loading = false, generalError = PoisonPinError.Unknown) }
                 }
         }
     }
@@ -247,7 +430,9 @@ class PoisonPinViewModel @Inject constructor(
      */
     private suspend fun verifyCurrentPassword(password: String): Result<VaultSession> {
         val lastUsedUnlockMethod = config.lastUsedUnlockMethod
-        return vaultService.unlock(UnlockRequest.Password(password))
+        return vaultService.unlock(UnlockRequest.Password(password), VaultScope.PRIMARY)
             .onSuccess { config.lastUsedUnlockMethod = lastUsedUnlockMethod }
     }
+
+    private fun Photo.toItem() = PoisonDecoyPhotoItem(uuid = uuid, fileName = fileName)
 }

@@ -19,6 +19,7 @@ package dev.leonlatsch.photok.encryption.integration
 import dev.leonlatsch.photok.encryption.domain.ChangePasswordUseCase
 import dev.leonlatsch.photok.encryption.domain.NewPasswordMatchesPoisonPinException
 import dev.leonlatsch.photok.encryption.domain.PoisonPinService
+import dev.leonlatsch.photok.encryption.domain.ScopeVaultManager
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultProtectionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultService
@@ -67,6 +68,7 @@ class VaultLifecycleTest {
     private val mockProtectionRepository = mockk<VaultProtectionRepository>()
     private val mockSessionRepository = mockk<SessionRepository>()
     private val mockPoisonPinService = mockk<PoisonPinService>()
+    private val mockScopeVaultManager = mockk<ScopeVaultManager>()
     private val vaultService = VaultService(
         vaultProtectionRepository = mockProtectionRepository,
         passwordProtectionHandler = handler,
@@ -79,6 +81,7 @@ class VaultLifecycleTest {
         sessionRepository = mockSessionRepository,
         config = mockConfig,
         poisonPinService = mockPoisonPinService,
+        scopeVaultManager = mockScopeVaultManager,
     )
 
     private val password = "correct-horse-battery-staple"
@@ -91,6 +94,7 @@ class VaultLifecycleTest {
         every { mockConfig.legacyPasswordHash } returns null
         every { mockConfig.legacyUserSalt } returns null
         coEvery { mockPoisonPinService.matches(any()) } returns false
+        coEvery { mockScopeVaultManager.conflictsWithSecondaryCredential(any()) } returns false
     }
 
     /**

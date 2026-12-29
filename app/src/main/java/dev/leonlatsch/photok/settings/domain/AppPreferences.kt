@@ -79,6 +79,12 @@ object AppPreferences {
         title = R.string.settings_security_poison_pin_title,
         summary = R.string.settings_security_poison_pin_summary,
     )
+    val DecoyVault = Preference.Simple(
+        key = SettingsActionKeys.KEY_ACTION_DECOY_VAULT,
+        icon = R.drawable.ic_lock,
+        title = R.string.settings_security_decoy_vault_title,
+        summary = R.string.settings_security_decoy_vault_summary,
+    )
     val RecoveryPhrase = Preference.Simple(
         key = SettingsActionKeys.KEY_ACTION_RECOVERY_PHRASE,
         icon = R.drawable.ic_key,

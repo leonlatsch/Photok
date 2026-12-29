@@ -21,17 +21,47 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.encryption.domain.ResetVaultUseCase
+import dev.leonlatsch.photok.encryption.domain.SessionRepository
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.pro.purchases.PurchaseService
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.settings.domain.Preference
 import dev.leonlatsch.photok.settings.domain.PreferenceScreenConfig
 import dev.leonlatsch.photok.settings.domain.PrefsScreenConfig
 import dev.leonlatsch.photok.settings.domain.models.SettingsEnum
+import dev.leonlatsch.photok.settings.ui.SettingsActionKeys
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+/**
+ * Preferences hidden while the isolated decoy vault is unlocked so real security
+ * configuration and cross-vault management are never exposed or modified.
+ */
+private val DECOY_HIDDEN_PREFERENCE_KEYS = setOf(
+    SettingsActionKeys.KEY_ACTION_CHANGE_PASSWORD,
+    SettingsActionKeys.KEY_ACTION_POISON_PIN,
+    SettingsActionKeys.KEY_ACTION_DECOY_VAULT,
+    SettingsActionKeys.KEY_ACTION_RECOVERY_PHRASE,
+    SettingsActionKeys.KEY_ACTION_BACKUP,
+    SettingsActionKeys.KEY_ACTION_HIDE_APP,
+    SettingsActionKeys.KEY_ACTION_BRUTEFORCE_PROTECTION,
+    SettingsActionKeys.KEY_ACTION_INTRUDER_WARNINGS,
+    Config.SECURITY_BIOMETRIC_AUTHENTICATION_ENABLED,
+    Config.SECURITY_LOCK_TIMEOUT,
+)
+
+private fun PreferenceScreenConfig.forScope(scope: VaultScope?): PreferenceScreenConfig {
+    if (scope != VaultScope.DECOY) return this
+    return PreferenceScreenConfig(
+        sections = sections.mapNotNull { section ->
+            val filtered = section.preferences.filterNot { it.key in DECOY_HIDDEN_PREFERENCE_KEYS }
+            if (filtered.isEmpty()) null else section.copy(preferences = filtered)
+        }
+    )
+}
 
 data class SettingsUiState(
     val screenConfig: PreferenceScreenConfig = PrefsScreenConfig,
@@ -50,14 +80,16 @@ class SettingsViewModel @Inject constructor(
     private val app: Application,
     private val resetVaultUseCase: ResetVaultUseCase,
     private val proFeaturesActive: PurchaseService,
+    private val sessionRepository: SessionRepository,
 ) : ViewModel() {
 
     val uiState = combine(
         config.valuesFlow,
         proFeaturesActive.observe(),
-    ) { values, proFeaturesActive ->
+        sessionRepository.observe(),
+    ) { values, proFeaturesActive, session ->
         SettingsUiState(
-            screenConfig = PrefsScreenConfig,
+            screenConfig = PrefsScreenConfig.forScope(session?.scope),
             preferencesValues = values,
             proFeaturesActive = proFeaturesActive,
         )
@@ -65,6 +97,7 @@ class SettingsViewModel @Inject constructor(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(),
         initialValue = SettingsUiState(
+            screenConfig = PrefsScreenConfig.forScope(sessionRepository.get()?.scope),
             preferencesValues = config.values,
             proFeaturesActive = proFeaturesActive.get(),
         ),

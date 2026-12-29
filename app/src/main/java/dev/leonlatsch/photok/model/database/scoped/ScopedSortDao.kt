@@ -39,6 +39,8 @@ class ScopedSortDao @Inject constructor(
     override fun observeSortsForAlbums(): Flow<List<SortTable>> =
         currentDao().observeSortsForAlbums()
 
+    override suspend fun getAllSorts(): List<SortTable> = currentDao().getAllSorts()
+
     override suspend fun updateSortFor(sort: SortTable) = currentDao().updateSortFor(sort)
 
     override suspend fun deleteSortFor(album: String?) = currentDao().deleteSortFor(album)

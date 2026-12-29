@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.encryption.domain.EraseVaultDataUseCase
 import dev.leonlatsch.photok.encryption.domain.LegacyEncryption
+import dev.leonlatsch.photok.encryption.domain.PoisonActivationService
 import dev.leonlatsch.photok.encryption.domain.PoisonPinService
 import dev.leonlatsch.photok.encryption.domain.ResetVaultUseCase
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
@@ -30,6 +31,7 @@ import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.encryption.migration.LegacyEncryptionMigrator
 import dev.leonlatsch.photok.encryption.ui.BiometricAuthenticationFailedException
@@ -38,6 +40,7 @@ import dev.leonlatsch.photok.pro.domain.PasswordAttemptsResult
 import dev.leonlatsch.photok.pro.domain.PasswordAttemptsUseCase
 import dev.leonlatsch.photok.pro.intruderwarnings.domain.IntruderWarningCaptureService
 import dev.leonlatsch.photok.settings.data.Config
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -58,6 +61,11 @@ import kotlin.time.Duration.Companion.seconds
  * Handles state, password validation and initializing the encryption.
  * Just like the setup.
  *
+ * Three independent outcomes are resolved from the same entered credential:
+ *  - primary password -> real vault
+ *  - decoy credential -> isolated decoy vault
+ *  - poison credential -> silent emergency activation (real vault wiped, decoy photos promoted)
+ *
  * @since 1.0.0
  * @author Leon Latsch
  */
@@ -72,6 +80,7 @@ class UnlockViewModel @Inject constructor(
     private val intruderWarningCaptureService: IntruderWarningCaptureService,
     private val eraseVaultDataUseCase: EraseVaultDataUseCase,
     private val poisonPinService: PoisonPinService,
+    private val poisonActivationService: PoisonActivationService,
     private val resetVaultUseCase: ResetVaultUseCase,
 ) : ViewModel() {
 
@@ -142,8 +151,7 @@ class UnlockViewModel @Inject constructor(
     }
 
     /**
-     * Tries to unlock the safe.
-     * Compares the entered password to the saved hash.
+     * Resolves the entered credential against primary, poison and decoy scopes.
      */
     private fun unlockWithPassword() {
         val password = _uiState.value.password
@@ -151,66 +159,38 @@ class UnlockViewModel @Inject constructor(
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                vaultService.unlock(UnlockRequest.Password(password))
-                    .onSuccess { session ->
-                        passwordAttemptsUseCase.onSuccessfulUnlock()
-                        sessionRepository.set(session)
+                val primaryResult = vaultService.unlock(UnlockRequest.Password(password))
+                if (primaryResult.isSuccess) {
+                    val session = primaryResult.getOrThrow()
+                    poisonActivationService.finalizeIfNeeded()
+                    poisonActivationService.clearStaleWipingMarker()
+                    handlePrimaryUnlocked(password, session)
+                    return@launch
+                }
 
-                        if (legacyEncryptionMigrator.migrationNeeded() || config.legacyCurrentlyMigrating) {
-                            val legacySession = legacyEncryption.obtainSession(password)
-                            legacyEncryptionMigrator.initialize(legacySession)
+                val poisonSession = unlockSecondaryIfConfigured(VaultScope.POISON, password)
+                if (poisonSession != null) {
+                    activatePoison(password, poisonSession)
+                    return@launch
+                }
 
-                            _uiState.update { it.copy(loading = false) }
-                            navigationEventsChannel.trySend(UnlockNavigationEvent.StartLegacyMigration)
-                        } else {
-                            createMissingRecoveryPhrase(session)
-                            vaultService.upgradePasswordProtectionIfOutdated(password, session.vmk)
+                val isLegacyPoison = withContext(NonCancellable) {
+                    poisonPinService.matches(password)
+                }
+                if (isLegacyPoison) {
+                    activateLegacyPoison(password)
+                    return@launch
+                }
 
-                            _uiState.update { it.copy(loading = false) }
-                            sendUnlockedEvent()
-                        }
-                    }
-                    .onFailure {
-                        val isPoisonPin = withContext(NonCancellable) {
-                            poisonPinService.matches(password)
-                        }
+                val decoySession = unlockSecondaryIfConfigured(VaultScope.DECOY, password)
+                if (decoySession != null) {
+                    handleDecoyUnlocked(decoySession)
+                    return@launch
+                }
 
-                        if (isPoisonPin) {
-                            wipeVaultFromPoisonPin()
-                            return@onFailure
-                        }
-
-                        viewModelScope.launch {
-                            intruderWarningCaptureService.captureWrongPasswordAttempt()
-                                .onFailure { error ->
-                                    Timber.e(error, "Failed to capture intruder warning")
-                                }
-                        }
-
-                        when (val result = passwordAttemptsUseCase.onFailedAttempt()) {
-                            is PasswordAttemptsResult.Locked -> lockUntil(result.lockedUntil)
-                            PasswordAttemptsResult.None -> _uiState.update {
-                                it.copy(
-                                    loading = false,
-                                    wrongPassword = true,
-                                    failedPasswordAttempts = it.failedPasswordAttempts + 1,
-                                )
-                            }
-
-                            PasswordAttemptsResult.Erased -> {
-                                viewModelScope.launch {
-                                    eraseVaultDataUseCase()
-                                }
-                                _uiState.update {
-                                    it.copy(
-                                        loading = false,
-                                        wrongPassword = true,
-                                        failedPasswordAttempts = it.failedPasswordAttempts + 1,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                handleWrongPassword()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Timber.e(e)
                 _uiState.update { it.copy(loading = false) }
@@ -219,18 +199,106 @@ class UnlockViewModel @Inject constructor(
         }
     }
 
-    private suspend fun wipeVaultFromPoisonPin() {
-        withContext(NonCancellable) {
-            runCatching { resetVaultUseCase() }
-                .onFailure { Timber.e(it, "Failed to wipe vault from emergency PIN") }
+    private suspend fun unlockSecondaryIfConfigured(
+        scope: VaultScope,
+        credential: String,
+    ): VaultSession? {
+        if (!vaultService.isSetup(VaultProtectionType.Password, scope)) return null
+        return vaultService.unlock(UnlockRequest.Password(credential), scope).getOrNull()
+    }
+
+    private suspend fun handlePrimaryUnlocked(password: String, session: VaultSession) {
+        passwordAttemptsUseCase.onSuccessfulUnlock()
+        sessionRepository.set(session)
+
+        if (legacyEncryptionMigrator.migrationNeeded() || config.legacyCurrentlyMigrating) {
+            val legacySession = legacyEncryption.obtainSession(password)
+            legacyEncryptionMigrator.initialize(legacySession)
+
+            _uiState.update { it.copy(loading = false) }
+            navigationEventsChannel.trySend(UnlockNavigationEvent.StartLegacyMigration)
+        } else {
+            createMissingRecoveryPhrase(session)
+            vaultService.upgradePasswordProtectionIfOutdated(password, session.vmk)
+
+            _uiState.update { it.copy(loading = false) }
+            sendUnlockedEvent()
+        }
+    }
+
+    private suspend fun handleDecoyUnlocked(decoySession: VaultSession) {
+        passwordAttemptsUseCase.onSuccessfulUnlock()
+        sessionRepository.set(decoySession)
+        _uiState.update { it.copy(loading = false, lockedUntil = null) }
+        lockoutJob?.cancel()
+        // Never run primary-only onboarding/migration/security flows for the decoy vault.
+        navigationEventsChannel.trySend(UnlockNavigationEvent.Unlocked)
+    }
+
+    private suspend fun activatePoison(credential: String, poisonSession: VaultSession) {
+        poisonActivationService.activate(credential, poisonSession)
+            .onSuccess { newSession ->
+                passwordAttemptsUseCase.onSuccessfulUnlock()
+                sessionRepository.set(newSession)
+
+                _uiState.update { it.copy(loading = false, lockedUntil = null) }
+                lockoutJob?.cancel()
+                navigationEventsChannel.trySend(UnlockNavigationEvent.Unlocked)
+            }
+            .onFailure { error ->
+                Timber.e(error, "Failed to activate poison credential")
+                _uiState.update { it.copy(loading = false) }
+                navigationEventsChannel.trySend(UnlockNavigationEvent.ShowError)
+            }
+    }
+
+    private suspend fun activateLegacyPoison(credential: String) {
+        poisonActivationService.activateLegacy(credential)
+            .onSuccess { newSession ->
+                passwordAttemptsUseCase.onSuccessfulUnlock()
+                sessionRepository.set(newSession)
+
+                _uiState.update { it.copy(loading = false, lockedUntil = null) }
+                lockoutJob?.cancel()
+                navigationEventsChannel.trySend(UnlockNavigationEvent.Unlocked)
+            }
+            .onFailure { error ->
+                Timber.e(error, "Failed to activate legacy poison PIN")
+                _uiState.update { it.copy(loading = false) }
+                navigationEventsChannel.trySend(UnlockNavigationEvent.ShowError)
+            }
+    }
+
+    private suspend fun handleWrongPassword() {
+        viewModelScope.launch {
+            intruderWarningCaptureService.captureWrongPasswordAttempt()
+                .onFailure { error ->
+                    Timber.e(error, "Failed to capture intruder warning")
+                }
         }
 
-        _uiState.update {
-            it.copy(
-                loading = false,
-                wrongPassword = true,
-                failedPasswordAttempts = it.failedPasswordAttempts + 1,
-            )
+        when (val result = passwordAttemptsUseCase.onFailedAttempt()) {
+            is PasswordAttemptsResult.Locked -> lockUntil(result.lockedUntil)
+            PasswordAttemptsResult.None -> _uiState.update {
+                it.copy(
+                    loading = false,
+                    wrongPassword = true,
+                    failedPasswordAttempts = it.failedPasswordAttempts + 1,
+                )
+            }
+
+            PasswordAttemptsResult.Erased -> {
+                viewModelScope.launch {
+                    eraseVaultDataUseCase()
+                }
+                _uiState.update {
+                    it.copy(
+                        loading = false,
+                        wrongPassword = true,
+                        failedPasswordAttempts = it.failedPasswordAttempts + 1,
+                    )
+                }
+            }
         }
     }
 
@@ -241,6 +309,8 @@ class UnlockViewModel @Inject constructor(
         viewModelScope.launch {
             vaultService.unlock(UnlockRequest.Biometric(activity))
                 .onSuccess { session ->
+                    poisonActivationService.finalizeIfNeeded()
+                    poisonActivationService.clearStaleWipingMarker()
                     passwordAttemptsUseCase.onSuccessfulUnlock()
                     sessionRepository.set(session)
                     createMissingRecoveryPhrase(session)

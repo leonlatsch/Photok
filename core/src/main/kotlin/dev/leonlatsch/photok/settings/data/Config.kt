@@ -164,6 +164,28 @@ class Config(context: Context) {
         set(value) = putIntOrNull(SECURITY_POISON_PIN_KDF_ITERATIONS, value)
 
     /**
+     * Decoy scope VMK backup, encrypted under the primary VMK. Null if no decoy vault is set up.
+     */
+    var securityDecoyVmkBackup: String?
+        get() = getString(SECURITY_DECOY_VMK_BACKUP, null)
+        set(value) = putString(SECURITY_DECOY_VMK_BACKUP, value)
+
+    /**
+     * Poison scope VMK backup, encrypted under the primary VMK. Null if no poison credential is set up.
+     */
+    var securityPoisonVmkBackup: String?
+        get() = getString(SECURITY_POISON_VMK_BACKUP, null)
+        set(value) = putString(SECURITY_POISON_VMK_BACKUP, value)
+
+    /**
+     * Durable stage marker set while a poison activation/promotion is running, so it can be
+     * resumed or finalized after a crash. Null, "wiping" or "installed".
+     */
+    var securityPoisonActivationStage: String?
+        get() = getString(SECURITY_POISON_ACTIVATION_STAGE, null)
+        set(value) = putString(SECURITY_POISON_ACTIVATION_STAGE, value)
+
+    /**
      * Determines if files should be deleted after importing them.
      */
     var deleteImportedFiles: Boolean
@@ -395,6 +417,10 @@ class Config(context: Context) {
         const val SECURITY_POISON_PIN_SALT = "security^poisonPinSalt"
         const val SECURITY_POISON_PIN_VERIFIER = "security^poisonPinVerifier"
         const val SECURITY_POISON_PIN_KDF_ITERATIONS = "security^poisonPinKdfIterations"
+
+        const val SECURITY_DECOY_VMK_BACKUP = "security^decoyVmkBackup"
+        const val SECURITY_POISON_VMK_BACKUP = "security^poisonVmkBackup"
+        const val SECURITY_POISON_ACTIVATION_STAGE = "security^poisonActivationStage"
 
 
         const val IMAGE_VIEWER_LOOP_VIDEO = "imageViewer^loopVideo"
