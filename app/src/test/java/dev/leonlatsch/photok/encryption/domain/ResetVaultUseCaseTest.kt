@@ -20,8 +20,9 @@ import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.settings.data.Config
 import io.mockk.coEvery
-import io.mockk.coVerifyOrder
+import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -58,13 +59,14 @@ class ResetVaultUseCaseTest {
     fun `reset clears poison pin along with vault data and protections`() = runTest {
         resetVaultUseCase()
 
-        coVerifyOrder {
-            scopeEraser.eraseContent(VaultScope.PRIMARY)
-            vaultService.reset(VaultProtectionType.Password)
-            vaultService.reset(VaultProtectionType.Biometric)
-            vaultService.reset(VaultProtectionType.RecoveryPhrase)
-            poisonPinService.clearPin()
-            sessionRepository.reset()
-        }
+        coVerify { scopeEraser.eraseContent(VaultScope.PRIMARY) }
+        coVerify { vaultService.reset(VaultProtectionType.Password, VaultScope.PRIMARY) }
+        coVerify { vaultService.reset(VaultProtectionType.Biometric, VaultScope.PRIMARY) }
+        coVerify { vaultService.reset(VaultProtectionType.RecoveryPhrase, VaultScope.PRIMARY) }
+        coVerify { poisonPinService.clearPin() }
+        coVerify { scopeVaultManager.wipeScope(VaultScope.DECOY) }
+        coVerify { scopeVaultManager.wipeScope(VaultScope.POISON) }
+        verify { scopeVaultManager.clearAllBackups() }
+        verify { sessionRepository.reset() }
     }
 }

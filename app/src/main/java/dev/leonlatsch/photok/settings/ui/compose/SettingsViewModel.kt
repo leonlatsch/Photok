@@ -46,6 +46,7 @@ private val DECOY_HIDDEN_PREFERENCE_KEYS = setOf(
     SettingsActionKeys.KEY_ACTION_DECOY_VAULT,
     SettingsActionKeys.KEY_ACTION_RECOVERY_PHRASE,
     SettingsActionKeys.KEY_ACTION_BACKUP,
+    SettingsActionKeys.KEY_ACTION_RESET,
     SettingsActionKeys.KEY_ACTION_HIDE_APP,
     SettingsActionKeys.KEY_ACTION_BRUTEFORCE_PROTECTION,
     SettingsActionKeys.KEY_ACTION_INTRUDER_WARNINGS,
