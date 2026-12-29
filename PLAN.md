@@ -40,3 +40,11 @@
 - Localization: English + Persian complete; all 15 locale files updated for changed/new strings (463/463 keys, placeholders preserved); `supportsRtl=true` already present and RTL-aware padding utils retained.
 - Tests: CredentialPolicy, ScopeKeyBackupCrypto, ScopeVaultManager, PoisonPinViewModel, DecoyVaultViewModel, UnlockViewModel (3 outcomes), ResetVaultUseCase, VaultLifecycle.
 - Verification: FOSS CI workflow dispatch (`testFossDebugUnitTest` + `assembleFossDebug`), artifact `photok-foss-debug-apk`. Play job requires private pro submodule unavailable in fork.
+
+## Phase 6 Debug/audit pass (post-release hardening)
+- Poison activation ordering fixed: old primary protections/legacy secrets are revoked first, then real content/decoy wiped, poison content promoted, new primary protection installed, then secondary cleanup; crashes before install resume with poison credential, crashes after install finalize on next primary unlock.
+- `AppNavViewModel` keeps routing to Unlock while a poison activation stage marker is pending (never first-run onboarding after interruption).
+- `ScopeVaultManager.wipeScope` now revokes protection, clears VMK backup, erases content and deletes DB strictly, propagating failures (no partial-success reporting).
+- `ResetVaultUseCase` revokes protections before erasing content; backup restore and decoy/poison content mutations are guarded to the primary session; decoy settings hide screenshot toggle.
+- `UnlockViewModel` guards duplicate/concurrent unlock attempts and lockout; change-password shows distinct collision error for secondary credentials.
+- Localized poison wording updated in ru/sv/zh-CN/zh-TW; Play CI gated to upstream repo, FOSS CI remains target.

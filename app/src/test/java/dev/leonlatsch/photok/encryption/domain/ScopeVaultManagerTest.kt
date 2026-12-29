@@ -173,6 +173,19 @@ class ScopeVaultManagerTest {
     }
 
     @Test
+    fun `wipeScope revokes protection and backup first and propagates erase failures`() = runTest {
+        config.securityDecoyVmkBackup = crypto.wrap(scopeVmk, primaryVmk)
+        coEvery { scopeEraser.eraseContent(VaultScope.DECOY) } throws IllegalStateException("disk error")
+
+        val result = runCatching { manager.wipeScope(VaultScope.DECOY) }
+
+        assertTrue(result.exceptionOrNull() is IllegalStateException)
+        coVerify { vaultService.reset(VaultProtectionType.Password, VaultScope.DECOY) }
+        assertNull(config.securityDecoyVmkBackup)
+        verify(exactly = 0) { databaseManager.delete(VaultScope.DECOY) }
+    }
+
+    @Test
     fun `conflictsWithSecondaryCredential detects legacy pin and secondary unlocks`() = runTest {
         every { poisonPinService.isConfigured } returns true
         coEvery { poisonPinService.matches("pin") } returns true

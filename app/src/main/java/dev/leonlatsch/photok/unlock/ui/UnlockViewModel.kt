@@ -154,7 +154,9 @@ class UnlockViewModel @Inject constructor(
      * Resolves the entered credential against primary, poison and decoy scopes.
      */
     private fun unlockWithPassword() {
-        val password = _uiState.value.password
+        val state = _uiState.value
+        if (state.loading || state.lockedUntil != null) return
+        val password = state.password
         _uiState.update { it.copy(loading = true, wrongPassword = false, biometricUnlockFailed = false) }
 
         viewModelScope.launch(Dispatchers.IO) {
@@ -303,8 +305,10 @@ class UnlockViewModel @Inject constructor(
     }
 
     private fun unlockWithBiometric(activity: FragmentActivity) {
-        // A bruteforce lockout must not be skippable by falling back to biometrics.
-        if (_uiState.value.lockedUntil != null) return
+        // A bruteforce lockout must not be skippable by falling back to biometrics, and an
+        // in-flight password/biometric attempt must not run concurrently.
+        val state = _uiState.value
+        if (state.lockedUntil != null || state.loading) return
 
         viewModelScope.launch {
             vaultService.unlock(UnlockRequest.Biometric(activity))

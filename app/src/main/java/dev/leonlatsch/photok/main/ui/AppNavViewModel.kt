@@ -40,7 +40,14 @@ class AppNavViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            _startRoute.value = if (vaultService.canUnlock() || legacyEncryptionMigrator.migrationNeeded()) {
+            // A pending poison activation (stage marker set) must never fall through to
+            // first-run onboarding even if old primary protections were already removed.
+            val poisonActivationPending = config.securityPoisonActivationStage != null
+            _startRoute.value = if (
+                poisonActivationPending ||
+                vaultService.canUnlock() ||
+                legacyEncryptionMigrator.migrationNeeded()
+            ) {
                 RootRoute.Unlock
             } else {
                 RootRoute.Onboarding

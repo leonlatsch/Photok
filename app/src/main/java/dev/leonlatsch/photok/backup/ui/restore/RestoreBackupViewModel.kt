@@ -41,6 +41,8 @@ import dev.leonlatsch.photok.backup.domain.RestoreResult
 import dev.leonlatsch.photok.backup.domain.UnlockBackupUseCase
 import dev.leonlatsch.photok.backup.domain.ValidateBackupUseCase
 import dev.leonlatsch.photok.encryption.domain.models.Session
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
+import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.io.IO
 import dev.leonlatsch.photok.model.io.ThumbnailMaintainer
 import dev.leonlatsch.photok.model.repositories.CleanupDeadFilesUseCase
@@ -393,6 +395,13 @@ class RestoreBackupViewModel @AssistedInject constructor(
     }
 
     private suspend fun restoreBackup(metaData: BackupMetaData, session: Session) {
+        // Backups always target the real primary vault. Never let a decoy/poison session write
+        // into its isolated database/files or touch primary rows.
+        if (session is VaultSession && session.scope != VaultScope.PRIMARY) {
+            Timber.e("Refusing backup restore outside the primary vault")
+            return
+        }
+
         val zipInputStream = io.zip.openZipInput(restoreBackupUri)
         if (zipInputStream == null) {
             Timber.e("Could not open backup for restoring: $restoreBackupUri")

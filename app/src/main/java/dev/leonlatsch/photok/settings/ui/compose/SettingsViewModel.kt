@@ -52,6 +52,7 @@ private val DECOY_HIDDEN_PREFERENCE_KEYS = setOf(
     SettingsActionKeys.KEY_ACTION_INTRUDER_WARNINGS,
     Config.SECURITY_BIOMETRIC_AUTHENTICATION_ENABLED,
     Config.SECURITY_LOCK_TIMEOUT,
+    Config.SECURITY_ALLOW_SCREENSHOTS,
 )
 
 private fun PreferenceScreenConfig.forScope(scope: VaultScope?): PreferenceScreenConfig {

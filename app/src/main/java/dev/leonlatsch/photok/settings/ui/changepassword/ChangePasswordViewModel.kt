@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.encryption.domain.ChangePasswordUseCase
+import dev.leonlatsch.photok.encryption.domain.NewPasswordConflictsWithVaultException
 import dev.leonlatsch.photok.encryption.domain.NewPasswordMatchesPoisonPinException
 import dev.leonlatsch.photok.encryption.domain.PasswordUtils
 import dev.leonlatsch.photok.encryption.domain.VaultService
@@ -134,10 +135,14 @@ class ChangePasswordViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             loading = false,
-                            newPasswordError = if (error is NewPasswordMatchesPoisonPinException) {
-                                resources.getString(R.string.poison_pin_error_matches_password)
-                            } else {
-                                null
+                            newPasswordError = when (error) {
+                                is NewPasswordMatchesPoisonPinException ->
+                                    resources.getString(R.string.poison_pin_error_matches_password)
+
+                                is NewPasswordConflictsWithVaultException ->
+                                    resources.getString(R.string.poison_pin_error_collision)
+
+                                else -> null
                             },
                         )
                     }

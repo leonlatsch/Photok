@@ -88,6 +88,7 @@ class DecoyVaultContentManager @Inject constructor(
 
     suspend fun removePhoto(photo: Photo): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
+            requirePrimarySession()
             val decoyDao = databaseManager.databaseFor(VaultScope.DECOY).getPhotoDao()
             vaultFileStorage.deleteEncryptedFile(photo.internalFileName, VaultScope.DECOY)
             vaultFileStorage.deleteEncryptedFile(photo.internalVideoPreviewFileName, VaultScope.DECOY)
@@ -98,7 +99,15 @@ class DecoyVaultContentManager @Inject constructor(
     }
 
     suspend fun clearAll() = withContext(Dispatchers.IO) {
+        requirePrimarySession()
         scopeEraser.eraseContent(VaultScope.DECOY)
+    }
+
+    private fun requirePrimarySession() {
+        val session = sessionRepository.get()
+        require(session != null && session.scope == VaultScope.PRIMARY) {
+            "Decoy vault can only be managed from the primary vault"
+        }
     }
 
     private fun copyEncryptedFile(

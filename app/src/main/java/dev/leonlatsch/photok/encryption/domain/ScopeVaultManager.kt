@@ -135,13 +135,19 @@ class ScopeVaultManager @Inject constructor(
         }
     }
 
+    /**
+     * Wipes a secondary scope. Every step must succeed for the wipe to report success:
+     * the protection is removed and the VMK backup revoked first so the scope can never be
+     * reopened, then content and database are destroyed. Failures propagate so callers can
+     * surface them and retry; all steps are idempotent.
+     */
     suspend fun wipeScope(scope: VaultScope) {
         requireSecondary(scope)
 
-        runCatching { scopeEraser.eraseContent(scope) }
-        runCatching { vaultService.reset(VaultProtectionType.Password, scope) }
-        runCatching { databaseManager.delete(scope) }
+        vaultService.reset(VaultProtectionType.Password, scope)
         setBackup(scope, null)
+        scopeEraser.eraseContent(scope)
+        databaseManager.delete(scope)
     }
 
     /**

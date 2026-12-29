@@ -39,8 +39,8 @@ class ResetVaultUseCase @Inject constructor(
         }
 
         if (targetScope == VaultScope.PRIMARY) {
-            scopeEraser.eraseContent(VaultScope.PRIMARY)
-
+            // Revoke all credentials first so an interrupted wipe never leaves old credentials
+            // able to unlock partially erased data.
             vaultService.reset(VaultProtectionType.Password)
             vaultService.reset(VaultProtectionType.Biometric)
             vaultService.reset(VaultProtectionType.RecoveryPhrase)
@@ -49,6 +49,8 @@ class ResetVaultUseCase @Inject constructor(
             config.legacyPasswordHash = null
             config.legacyUserSalt = null
             config.securityPoisonActivationStage = null
+
+            scopeEraser.eraseContent(VaultScope.PRIMARY)
 
             scopeVaultManager.wipeScope(VaultScope.DECOY)
             scopeVaultManager.wipeScope(VaultScope.POISON)

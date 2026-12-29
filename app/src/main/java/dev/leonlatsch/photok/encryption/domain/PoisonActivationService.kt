@@ -65,13 +65,19 @@ class PoisonActivationService @Inject constructor(
             require(poisonSession.scope == VaultScope.POISON) { "Not a poison session" }
             config.securityPoisonActivationStage = STAGE_WIPING
 
-            // 1. Destroy the decoy vault and its key backup.
+            // 1. Revoke all old primary credentials first. From this commit point only the
+            //    poison credential can unlock the app, so an interruption can never expose a
+            //    partially wiped real vault under an old password.
+            removePrimaryProtectionsAndLegacySecrets()
+
+            // 2. Wipe all real data.
+            scopeEraser.eraseContent(VaultScope.PRIMARY)
+
+            // 3. Destroy the decoy vault and its key backup.
             scopeVaultManager.wipeScope(VaultScope.DECOY)
 
-            // 2. Wipe all real data and all old primary protections.
-            wipePrimaryContentAndProtections()
-
-            // 3. Copy poison scope content into the primary vault (poison scope stays intact).
+            // 4. Copy poison scope content into the primary vault (poison scope stays intact
+            //    until the new primary protection is installed, allowing a retry after crashes).
             promotePoisonContent()
 
             // Mark installed before writing the new primary protection so any subsequent primary
@@ -85,7 +91,7 @@ class PoisonActivationService @Inject constructor(
                 VaultScope.PRIMARY,
             )
 
-            // 4. Remove the poison scope and finish configuration cleanup.
+            // 5. Remove leftover secondary scopes and finish configuration cleanup.
             cleanupSecondaryScopes()
             clearLegacySecrets()
             finishConfig()
@@ -102,8 +108,12 @@ class PoisonActivationService @Inject constructor(
         runCatching {
             config.securityPoisonActivationStage = STAGE_WIPING
 
+            // Old primary credentials are revoked before anything is deleted. The legacy poison
+            // PIN stays configured until the new primary protection exists, so an interrupted
+            // activation can be resumed with the same PIN.
+            removePrimaryProtectionsAndLegacySecrets()
+            scopeEraser.eraseContent(VaultScope.PRIMARY)
             scopeVaultManager.wipeScope(VaultScope.DECOY)
-            wipePrimaryContentAndProtections()
             scopeVaultManager.wipeScope(VaultScope.POISON)
 
             val vmk = keyGen.generateVaultMasterKey()
@@ -155,8 +165,7 @@ class PoisonActivationService @Inject constructor(
         }
     }
 
-    private suspend fun wipePrimaryContentAndProtections() {
-        scopeEraser.eraseContent(VaultScope.PRIMARY)
+    private suspend fun removePrimaryProtectionsAndLegacySecrets() {
         vaultService.reset(VaultProtectionType.Password, VaultScope.PRIMARY)
         vaultService.reset(VaultProtectionType.Biometric, VaultScope.PRIMARY)
         vaultService.reset(VaultProtectionType.RecoveryPhrase, VaultScope.PRIMARY)

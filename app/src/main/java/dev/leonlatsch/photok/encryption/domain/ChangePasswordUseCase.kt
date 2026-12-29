@@ -36,8 +36,11 @@ class ChangePasswordUseCase @Inject constructor(
             "Cannot change the primary password from a secondary vault"
         }
 
-        if (poisonPinService.matches(newPassword) || scopeVaultManager.conflictsWithSecondaryCredential(newPassword)) {
+        if (poisonPinService.matches(newPassword)) {
             throw NewPasswordMatchesPoisonPinException()
+        }
+        if (scopeVaultManager.conflictsWithSecondaryCredential(newPassword)) {
+            throw NewPasswordConflictsWithVaultException()
         }
 
         vaultService.create(CreateRequest.Password.ExistingVault(newPassword, session))
@@ -47,3 +50,6 @@ class ChangePasswordUseCase @Inject constructor(
 
 class NewPasswordMatchesPoisonPinException :
     IllegalArgumentException("New password must not match the emergency PIN")
+
+class NewPasswordConflictsWithVaultException :
+    IllegalArgumentException("New password is already used by another vault")
