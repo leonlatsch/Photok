@@ -168,14 +168,14 @@ class Config(context: Context) {
      */
     var securityDecoyVmkBackup: String?
         get() = getString(SECURITY_DECOY_VMK_BACKUP, null)
-        set(value) = putString(SECURITY_DECOY_VMK_BACKUP, value)
+        set(value) = preferences.edit(commit = true) { putString(SECURITY_DECOY_VMK_BACKUP, value) }
 
     /**
      * Poison scope VMK backup, encrypted under the primary VMK. Null if no poison credential is set up.
      */
     var securityPoisonVmkBackup: String?
         get() = getString(SECURITY_POISON_VMK_BACKUP, null)
-        set(value) = putString(SECURITY_POISON_VMK_BACKUP, value)
+        set(value) = preferences.edit(commit = true) { putString(SECURITY_POISON_VMK_BACKUP, value) }
 
     /**
      * Durable stage marker set while a poison activation/promotion is running, so it can be
@@ -183,7 +183,7 @@ class Config(context: Context) {
      */
     var securityPoisonActivationStage: String?
         get() = getString(SECURITY_POISON_ACTIVATION_STAGE, null)
-        set(value) = putString(SECURITY_POISON_ACTIVATION_STAGE, value)
+        set(value) = preferences.edit(commit = true) { putString(SECURITY_POISON_ACTIVATION_STAGE, value) }
 
     /**
      * Determines if files should be deleted after importing them.

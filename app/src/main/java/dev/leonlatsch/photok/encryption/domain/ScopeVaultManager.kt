@@ -70,11 +70,14 @@ class ScopeVaultManager @Inject constructor(
         if (!CredentialPolicy.isValid(newCredential)) throw InvalidCredentialException()
 
         // Re-verifies the primary password and yields the unlocked primary VMK.
+        val previousUnlockMethod = config.lastUsedUnlockMethod
         val primaryResult = vaultService.unlock(
             UnlockRequest.Password(currentPrimaryPassword),
             VaultScope.PRIMARY,
         )
         if (primaryResult.isFailure) throw InvalidPrimaryPasswordException()
+        // Confirm only; do not change the recorded active unlock flow (e.g. recovery phrase).
+        config.lastUsedUnlockMethod = previousUnlockMethod
         val primarySession = primaryResult.getOrThrow()
 
         if (newCredential == currentPrimaryPassword) throw CredentialCollisionException()

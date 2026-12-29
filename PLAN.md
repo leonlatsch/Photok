@@ -18,14 +18,25 @@
 - Persian: complete new strings + RTL fixes; no hardcoded abc123; no debug backdoors.
 
 ## Phase plan / parallel ownership
-- [ ] Phase 3a Foundation (Agent A): VaultScope, Session scope, VaultDatabaseManager, routing repositories, scoped storage, scoped VaultProtectionRepository/VaultService, scoped reset/erase/backup, cancellation safety, AppScope SupervisorJob.
-- [ ] Phase 3b Quick wins (Agent B, parallel): remove abc123/debug vault backdoor, ImageViewer runBlocking, ThumbnailGenerator recycle, PasswordField a11y/IME, RTL utils/layouts/drawables, allowBackup hardening, RestoreBackup progress.
-- [ ] Phase 3c Credentials & Poison (Agent C, after A): poison/decoy services/backups, auth resolver, activation use case, collision checks, legacy fallback, reset/change integration, tests.
-- [ ] Phase 3d Decoy Vault management & UI (Agent D, after A): decoy vault service/repo, management screen, settings entries, session restrictions, copy/import/albums/reorder, RTL.
-- [ ] Phase 3e Localization (Agent E, after UI): English + fa complete, other locales, RTL strings review, tests.
-- [ ] Phase 4 Integration: conflict resolution, compile/test via GitHub Actions, fix failures.
-- [ ] Phase 5 Final review: debug/temp check, security review, docs/PR notes, commits + APK artifact.
+- [x] Phase 3a Foundation (Agent A): VaultScope, Session scope, VaultDatabaseManager, routing repositories, scoped storage, scoped VaultProtectionRepository/VaultService, scoped reset/erase/backup, cancellation safety, AppScope SupervisorJob.
+- [x] Phase 3b Quick wins (Agent B, parallel): remove abc123/debug vault backdoor, ImageViewer runBlocking, ThumbnailGenerator recycle, PasswordField a11y/IME, RTL utils/layouts/drawables, allowBackup hardening, RestoreBackup progress.
+- [x] Phase 3c Credentials & Poison (Agent C, after A): poison/decoy services/backups, auth resolver, activation use case, collision checks, legacy fallback, reset/change integration, tests.
+- [x] Phase 3d Decoy Vault management & UI (Agent D, after A): decoy vault service/repo, management screen, settings entries, session restrictions, copy/import/albums/reorder, RTL.
+- [x] Phase 3e Localization (Agent E, after UI): English + fa complete, other locales, RTL strings review, tests.
+- [x] Phase 4 Integration: conflict resolution, compile/test via GitHub Actions, fix failures.
+- [x] Phase 5 Final review: debug/temp check, security review, docs/PR notes, commits + APK artifact.
 
 ## Verification
 - Local environment lacks JDK/Android SDK. Use GitHub Actions `CI` workflow dispatch for `testFossDebugUnitTest` + `assembleFossDebug`; download artifact / release APK after green.
 - Add/adjust unit tests for PoisonPinService, auth resolver, activation, decoy manager, collision, unlock flows, scoping; keep existing tests green.
+
+## Implementation notes (final)
+- Scopes: primary DB `photok.db` untouched; decoy DB `photok_decoy.db` + `files/vaults/decoy` + `cache/vaults/decoy`; poison DB `photok_poison.db` + `files/vaults/poison` + `cache/vaults/poison`.
+- Secondary VMK backups wrapped with primary VMK via AES-256-GCM (`v1:<iv>:<ct>`) in Config (`securityDecoyVmkBackup`, `securityPoisonVmkBackup`) with synchronous commit.
+- Credentials: opaque strings length 4–128, leading zeros/symbols preserved; collision checks against primary password, other secondary scopes and legacy poison verifier.
+- Poison activation: durable stage marker (`wiping`/`installed`) with commit; authenticates poison scope, wipes decoy + primary content/protections, copies poison raw files/DB rows into primary, installs poison credential as primary protection wrapping poison VMK, cleans secondary scopes/backups/legacy secrets; crash recovery finalizes stage `installed` on next primary unlock or clears stale `wiping` marker when old primary still unlocks. Legacy verifier-only poison PIN activates without onboarding and promotes PIN to primary password.
+- Poison Decoy Photos: independent encrypted copies in poison scope (fresh UUID, max 10) managed from primary settings via `PoisonDecoyPhotoManager`.
+- Decoy Vault: separate credential opens isolated decoy scope; managed from primary settings (`DecoyVaultSheet`) with photo copies via `DecoyVaultContentManager`; decoy session hides security/backup/reset/poison/decoy preferences in `SettingsViewModel` and blocks primary password change; decoy reset only wipes decoy scope.
+- Localization: English + Persian complete; all 15 locale files updated for changed/new strings (463/463 keys, placeholders preserved); `supportsRtl=true` already present and RTL-aware padding utils retained.
+- Tests: CredentialPolicy, ScopeKeyBackupCrypto, ScopeVaultManager, PoisonPinViewModel, DecoyVaultViewModel, UnlockViewModel (3 outcomes), ResetVaultUseCase, VaultLifecycle.
+- Verification: FOSS CI workflow dispatch (`testFossDebugUnitTest` + `assembleFossDebug`), artifact `photok-foss-debug-apk`. Play job requires private pro submodule unavailable in fork.

@@ -21,6 +21,7 @@ import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.settings.data.Config
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.test.runTest
@@ -50,6 +51,7 @@ class ResetVaultUseCaseTest {
 
     @Before
     fun setup() {
+        every { sessionRepository.get() } returns null
         coEvery { scopeEraser.eraseContent(VaultScope.PRIMARY) } returns Unit
         coEvery { poisonPinService.clearPin() } returns Unit
         coEvery { scopeVaultManager.wipeScope(any()) } returns Unit
@@ -67,6 +69,22 @@ class ResetVaultUseCaseTest {
         coVerify { scopeVaultManager.wipeScope(VaultScope.DECOY) }
         coVerify { scopeVaultManager.wipeScope(VaultScope.POISON) }
         verify { scopeVaultManager.clearAllBackups() }
+        verify { sessionRepository.reset() }
+    }
+
+    @Test
+    fun `reset from decoy session only wipes decoy scope`() = runTest {
+        val decoySession = mockk<dev.leonlatsch.photok.encryption.domain.models.VaultSession>(relaxed = true)
+        every { decoySession.scope } returns VaultScope.DECOY
+        every { sessionRepository.get() } returns decoySession
+        coEvery { scopeVaultManager.wipeScope(any()) } returns Unit
+
+        resetVaultUseCase()
+
+        coVerify(exactly = 1) { scopeVaultManager.wipeScope(VaultScope.DECOY) }
+        coVerify(exactly = 0) { scopeEraser.eraseContent(any()) }
+        coVerify(exactly = 0) { vaultService.reset(any(), any()) }
+        coVerify(exactly = 0) { poisonPinService.clearPin() }
         verify { sessionRepository.reset() }
     }
 }
