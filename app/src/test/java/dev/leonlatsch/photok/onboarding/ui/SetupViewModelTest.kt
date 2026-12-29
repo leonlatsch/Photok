@@ -75,7 +75,6 @@ class SetupViewModelTest {
             config = config,
             vaultService = vaultService,
             sessionRepository = sessionRepository,
-            telemetryService = mockk(relaxed = true),
         )
     }
 
@@ -141,10 +140,7 @@ class SetupViewModelTest {
 
         viewModel.handleUiEvent(SetupUiEvent.Setup(activity))
 
-        assertEquals(
-            SetupNavigationEvent.SetupBiometricUnlock,
-            viewModel.navigationEvents.first(),
-        )
+        assertTrue(viewModel.navigationEvents.first() is SetupNavigationEvent.SetupBiometricUnlock)
         coVerify {
             vaultService.create(CreateRequest.Password.NewVault(PASSWORD))
             vaultService.create(CreateRequest.RecoveryPhrase(session, Bip39WordCount.Twelve))
@@ -161,10 +157,7 @@ class SetupViewModelTest {
 
         viewModel.handleUiEvent(SetupUiEvent.Setup(activity))
 
-        assertEquals(
-            SetupNavigationEvent.SetupRecoveryPhrase,
-            viewModel.navigationEvents.first(),
-        )
+        assertTrue(viewModel.navigationEvents.first() is SetupNavigationEvent.SetupRecoveryPhrase)
         assertEquals(OnboardingRoute.RecoveryPhraseSetup.stepKey(), config.systemOnboardingStep)
     }
 

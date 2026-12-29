@@ -20,6 +20,5 @@ sealed interface RecoveryPhraseSavedTo {
     data object Photos : RecoveryPhraseSavedTo
     data class File(val fileName: String?) : RecoveryPhraseSavedTo
     data class Shared(val appName: String?) : RecoveryPhraseSavedTo
-    data object Clipboard : RecoveryPhraseSavedTo
     data object Screenshot : RecoveryPhraseSavedTo
 }

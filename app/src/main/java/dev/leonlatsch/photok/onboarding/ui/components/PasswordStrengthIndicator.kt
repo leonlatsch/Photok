@@ -108,11 +108,19 @@ fun PasswordStrengthIndicator(
                 .animateContentSize()
                 .padding(Dimens.spacingMedium),
         ) {
-            Header(
-                strengthLabel = strengthLabel(strength.score),
-                levelColor = levelColor,
-                crackTimeText = crackTimeText,
-            )
+            if (strength.score >= STRONG_SCORE) {
+                StrongHeader(
+                    strengthLabel = strengthLabel(strength.score),
+                    levelColor = levelColor,
+                    crackTimeText = crackTimeText,
+                )
+            } else {
+                Text(
+                    text = strengthLabel(strength.score),
+                    style = typography.labelLarge,
+                    color = levelColor,
+                )
+            }
 
             StrengthBar(
                 filledSegments = strength.score + 1,
@@ -143,7 +151,7 @@ fun PasswordStrengthIndicator(
 }
 
 @Composable
-private fun Header(
+private fun StrongHeader(
     strengthLabel: String,
     levelColor: Color,
     crackTimeText: String,
@@ -242,8 +250,7 @@ private fun FeedbackLine(
 
 @Composable
 private fun strengthColor(score: Int): Color = when (score) {
-    0 -> colorScheme.error
-    1 -> Color(0xFFE8710A)
+    0, 1 -> Color(0xFFE8710A)
     2 -> Color(0xFFD9A400)
     else -> colorScheme.primary
 }

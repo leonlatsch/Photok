@@ -50,10 +50,12 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.encryption.domain.PasswordUtils
 import dev.leonlatsch.photok.encryption.domain.models.PasswordStrength
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.onboarding.ui.OnboardingCardWindowInsets
 import dev.leonlatsch.photok.onboarding.ui.OnboardingRoute
+import dev.leonlatsch.photok.onboarding.ui.OnboardingUiEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupNavigationEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupUiEvent
 import dev.leonlatsch.photok.onboarding.ui.SetupUiState
@@ -74,6 +76,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun OnboardingSetupPasswordScreen(
+    handleOnboardingUiEvent: (OnboardingUiEvent) -> Unit,
     viewModel: SetupViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -85,12 +88,14 @@ fun OnboardingSetupPasswordScreen(
 
     ObserveAsEvents(viewModel.navigationEvents) { event ->
         when (event) {
-            SetupNavigationEvent.SetupRecoveryPhrase -> {
+            is SetupNavigationEvent.SetupRecoveryPhrase -> {
+                handleOnboardingUiEvent(OnboardingUiEvent.PasswordSet(event.passwordStrengthScore))
                 activity?.hideKeyboard()
                 navigator.navigate(OnboardingRoute.RecoveryPhraseSetup)
             }
 
-            SetupNavigationEvent.SetupBiometricUnlock -> {
+            is SetupNavigationEvent.SetupBiometricUnlock -> {
+                handleOnboardingUiEvent(OnboardingUiEvent.PasswordSet(event.passwordStrengthScore))
                 activity?.hideKeyboard()
                 navigator.navigate(OnboardingRoute.BiometricUnlock)
             }
@@ -160,6 +165,10 @@ private fun OnboardingSetupPasswordContent(
                     value = uiState.password,
                     onValueChange = { handleUiEvent(SetupUiEvent.PasswordChanged(it)) },
                     label = stringResource(R.string.common_password),
+                    hint = stringResource(
+                        R.string.onboarding_password_min_length,
+                        PasswordUtils.PASSWORD_MIN_LENGTH,
+                    ).takeIf { !uiState.showConfirmPassword },
                     imeAction = ImeAction.Next,
                     modifier = Modifier
                         .focusRequester(focusRequester)
@@ -199,7 +208,14 @@ private fun OnboardingSetupPasswordContent(
                         onValueChange = { handleUiEvent(SetupUiEvent.ConfirmPasswordChanged(it)) },
                         label = stringResource(R.string.onboarding_password_confirm_label),
                         error = stringResource(R.string.setup_password_match_warning).takeIf { uiState.passwordsMismatch },
-                        onDone = { focusManager.clearFocus() },
+                        onDone = {
+                            focusManager.clearFocus()
+                            if (uiState.canSetup) {
+                                activity?.let {
+                                    handleUiEvent(SetupUiEvent.Setup(it))
+                                }
+                            }
+                        },
                         modifier = Modifier.padding(top = Dimens.spacingXLarge),
                     )
                 }

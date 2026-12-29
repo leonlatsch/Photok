@@ -112,7 +112,7 @@ enum class ReleaseChange(
     val isPro: Boolean = false,
 ) {
     Change3(
-        icon = R.drawable.ic_select_all,
+        icon = R.drawable.ic_image_prints,
         title = R.string.release_change_title_3,
         summary = R.string.release_change_summary_3,
         kind = ChangeKind.New,
@@ -121,26 +121,24 @@ enum class ReleaseChange(
         icon = R.drawable.ic_backup_restore,
         title = R.string.release_change_title_2,
         summary = R.string.release_change_summary_2,
-        kind = ChangeKind.New,
+        kind = ChangeKind.Improved,
     ),
     Change1(
-        icon = R.drawable.ic_settings,
+        icon = R.drawable.ic_globe,
         title = R.string.release_change_title_1,
         summary = R.string.release_change_summary_1,
-        kind = ChangeKind.Improved,
+        kind = ChangeKind.New,
     ),
 }
 
 val releaseHighlight = ReleaseHighlight(
-    icon = R.drawable.ic_launcher_monochrome,
-    iconScale = 1.8f,
+    icon = R.drawable.ic_photo_size,
     title = R.string.release_highlight_title,
     summary = R.string.release_highlight_summary,
     points = listOf(
         R.string.release_highlight_point_1,
         R.string.release_highlight_point_2,
         R.string.release_highlight_point_3,
-        R.string.release_highlight_point_4,
     ),
 )
 
@@ -148,7 +146,7 @@ val releaseHighlight = ReleaseHighlight(
  * Increase for this Dialog to show on the next update.
  * @see dev.leonlatsch.photok.gallery.ui.GalleryViewModel.runIfNews
  */
-const val FEATURE_VERSION_CODE = 16
+const val FEATURE_VERSION_CODE = 17
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

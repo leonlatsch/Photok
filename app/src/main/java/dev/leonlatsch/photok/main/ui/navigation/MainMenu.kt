@@ -45,14 +45,16 @@ fun MainMenu(
     ) {
         MainNavItem(
             selected = selectedTab == MainTab.Gallery,
-            iconRes = R.drawable.ic_image,
+            iconRes = R.drawable.ic_photo,
+            selectedIconRes = R.drawable.ic_photo_filled,
             label = stringResource(R.string.gallery_all_photos_label),
             onClick = { onTabClicked(MainTab.Gallery) },
         )
 
         MainNavItem(
             selected = selectedTab == MainTab.Albums,
-            iconRes = R.drawable.ic_folder,
+            iconRes = R.drawable.ic_cards_stack,
+            selectedIconRes = R.drawable.ic_cards_stack_filled,
             label = stringResource(R.string.gallery_albums_label),
             onClick = { onTabClicked(MainTab.Albums) },
         )
@@ -60,6 +62,7 @@ fun MainMenu(
         MainNavItem(
             selected = selectedTab == MainTab.Settings,
             iconRes = R.drawable.ic_settings,
+            selectedIconRes = R.drawable.ic_settings_filled,
             label = stringResource(R.string.menu_main_settings),
             onClick = { onTabClicked(MainTab.Settings) },
             badgeCount = rememberIntruderWarningCount()
@@ -83,6 +86,7 @@ private fun MainMenuPreview() {
 private fun RowScope.MainNavItem(
     selected: Boolean,
     iconRes: Int,
+    selectedIconRes: Int,
     label: String,
     onClick: () -> Unit,
     badgeCount: Int = 0,
@@ -101,7 +105,10 @@ private fun RowScope.MainNavItem(
                     }
                 }
             ) {
-                Icon(painter = painterResource(iconRes), contentDescription = label)
+                Icon(
+                    painter = painterResource(if (selected) selectedIconRes else iconRes),
+                    contentDescription = label,
+                )
             }
         },
         label = {

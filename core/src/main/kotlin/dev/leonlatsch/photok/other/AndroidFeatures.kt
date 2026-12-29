@@ -13,4 +13,9 @@ object AndroidFeatures {
     fun mediaStore(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
     }
+
+    @ChecksSdkIntAtLeast(Build.VERSION_CODES.TIRAMISU)
+    fun systemClipboardConfirmation(): Boolean {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    }
 }

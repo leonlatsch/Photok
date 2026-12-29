@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">Alla filer</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Skapa ditt första album</string>
+    <string name="albums_empty_title">Skapa ordning i ditt valv</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">Sortera dina foton och videor i album så hittar du dem snabbare.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">Skapa album</string>
     <string name="gallery_albums_rename_title">Byt namn på album</string>
     <string name="gallery_albums_create_placeholder">Läxor ;)</string>
@@ -362,18 +364,17 @@
     <string name="news_change_kind_new">Nytt</string>
     <string name="news_change_kind_improved">Förbättrat</string>
     <string name="news_change_kind_fixed">Åtgärdat</string>
-    <string name="release_highlight_title">En fräsch ny look</string> <!-- TODO: machine translated | EN: A Fresh New Look -->
-    <string name="release_highlight_summary">Photok har fått ett helt nytt utseende, i linje med Photok för iOS.</string> <!-- TODO: machine translated | EN: Photok got a complete visual refresh, matching Photok for iOS. -->
-    <string name="release_highlight_point_1">En helt ny appikon</string> <!-- TODO: machine translated | EN: A brand new app icon -->
-    <string name="release_highlight_point_2">En interaktiv fotomosaik</string> <!-- TODO: machine translated | EN: An interactive photo mosaic -->
-    <string name="release_highlight_point_3">Helt nya välkomst- och upplåsningsskärmar</string> <!-- TODO: machine translated | EN: All-new welcome and unlock screens -->
-    <string name="release_highlight_point_4">Foton och videor zoomar mjukt från galleriet in i visaren</string> <!-- TODO: machine translated | EN: Photos and videos zoom smoothly from the gallery into the viewer -->
-    <string name="release_change_title_1">Snyggare inställningar</string> <!-- TODO: machine translated | EN: Tidier Settings -->
-    <string name="release_change_summary_1">En ny struktur med avsnitten Allmänt, Avancerat och Support och en ny sida för Tack.</string> <!-- TODO: machine translated | EN: A new structure with General, Advanced and Support sections and a new Acknowledgements page. -->
-    <string name="release_change_title_2">Se var en säkerhetskopia kommer ifrån</string> <!-- TODO: machine translated | EN: See Where a Backup Came From -->
-    <string name="release_change_summary_2">Se på vilken plattform en säkerhetskopia skapades innan du återställer den.</string> <!-- TODO: machine translated | EN: See which platform a backup was created on before restoring it. -->
-    <string name="release_change_title_3">Dra för att markera</string> <!-- TODO: machine translated | EN: Drag to Select -->
-    <string name="release_change_summary_3">Tryck länge på ett foto och dra med fingret för att markera många på en gång.</string> <!-- TODO: machine translated | EN: Long-press a photo and slide your finger to select many at once. -->
+    <string name="release_highlight_title">Kvalitet utan kompromisser</string> <!-- TODO: machine translated | EN: Uncompromising Quality -->
+    <string name="release_highlight_summary">Dina största foton och videor ser nu ut som de ska.</string> <!-- TODO: machine translated | EN: Your biggest photos and videos now look the way they should. -->
+    <string name="release_highlight_point_1">Skarp zoom för PNG, JPEG och HEIC: bara den synliga delen laddas i full upplösning</string> <!-- TODO: machine translated | EN: Sharp zoom for PNG, JPEG and HEIC: only the visible part is loaded in full resolution -->
+    <string name="release_highlight_point_2">Stora foton upp till 200 MP öppnas pålitligt</string> <!-- TODO: machine translated | EN: Large photos up to 200 MP open reliably -->
+    <string name="release_highlight_point_3">HDR-videor spelas upp med full ljusstyrka och färg</string> <!-- TODO: machine translated | EN: HDR videos play in full brightness and color -->
+    <string name="release_change_title_1">Nya språk</string> <!-- TODO: machine translated | EN: New Languages -->
+    <string name="release_change_summary_1">Photok finns nu på persiska och traditionell kinesiska (Taiwan).</string> <!-- TODO: machine translated | EN: Photok is now available in Persian and Traditional Chinese (Taiwan). -->
+    <string name="release_change_title_2">Pålitligare säkerhetskopior</string> <!-- TODO: machine translated | EN: More Reliable Backups -->
+    <string name="release_change_summary_2">Säkerhetskopiering, import och export är nu mer robusta.</string> <!-- TODO: machine translated | EN: Backups, imports and exports are now more robust. -->
+    <string name="release_change_title_3">Interaktiva tomma vyer</string> <!-- TODO: machine translated | EN: Interactive Empty States -->
+    <string name="release_change_summary_3">Tomma gallerier och album visar nu en hög med fotokort som du kan trycka på och kasta iväg.</string> <!-- TODO: machine translated | EN: Empty galleries and albums now show a stack of photo cards you can tap and toss around. -->
 
     <!-- Migration -->
     <string name="migration_initial_title_welcome">Välkommen till</string>
@@ -452,7 +453,8 @@
     <string name="onboarding_welcome_feature_hidden">Dolt för ditt galleri och andra appar</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
     <string name="onboarding_welcome_feature_offline">Inget konto, inget moln. Dina data lämnar aldrig den här telefonen</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
     <string name="onboarding_password_title">Ditt lösenord</string> <!-- TODO: machine translated | EN: Your password -->
-    <string name="onboarding_password_subtitle">Kom ihåg ditt lösenord och förvara det säkert. Det kan inte återställas.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_subtitle">Om du glömmer ditt lösenord kan bara din återställningsfras låsa upp ditt valv. Du får den strax.</string> <!-- TODO: machine translated | EN: If you forget your password, only your recovery phrase can unlock your vault. You will get it in a moment. -->
+    <string name="onboarding_password_min_length">Minst %1$d tecken</string> <!-- TODO: machine translated | EN: At least %1$d characters -->
     <string name="onboarding_password_confirm_label">Bekräfta lösenord</string> <!-- TODO: machine translated | EN: Confirm password -->
     <string name="onboarding_biometric_title">Lås upp med en beröring</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
     <string name="onboarding_biometric_subtitle">Lås upp Photok med fingeravtryck i stället för att skriva ditt lösenord.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->
@@ -518,7 +520,6 @@
     <string name="recovery_phrase_shared">Delad</string> <!-- TODO: machine translated | EN: Shared -->
     <string name="recovery_phrase_shared_description">Kontrollera att den kom fram dit du skickade den</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
     <string name="recovery_phrase_copied_title">Kopierad till urklipp</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
-    <string name="recovery_phrase_copied_description">Klistra in den på ett säkert ställe utanför den här telefonen</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
     <string name="recovery_phrase_screenshot_title">Skärmdump tagen</string> <!-- TODO: machine translated | EN: Screenshot taken -->
     <string name="recovery_phrase_screenshot_description">Leta efter den i albumet Skärmdumpar</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
     <string name="password_show">Visa lösenord</string>

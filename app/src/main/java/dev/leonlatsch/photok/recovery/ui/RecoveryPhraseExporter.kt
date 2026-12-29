@@ -19,6 +19,7 @@ package dev.leonlatsch.photok.recovery.ui
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -29,6 +30,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import android.os.PersistableBundle
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
@@ -163,13 +165,15 @@ class RecoveryPhraseExporter @Inject constructor(
             RecoveryPhraseSavedTo.File(io.getFileName(uri))
         }
 
-    suspend fun copyToClipboard(clipboard: Clipboard, phrase: RecoveryPhrase): RecoveryPhraseSavedTo.Clipboard {
+    suspend fun copyToClipboard(clipboard: Clipboard, phrase: RecoveryPhrase) {
         val clipData = ClipData.newPlainText(
             "photok-recovery-phrase",
             phrase.toMnemonicString()
         )
+        clipData.description.extras = PersistableBundle().apply {
+            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+        }
         clipboard.setClipEntry(ClipEntry(clipData))
-        return RecoveryPhraseSavedTo.Clipboard
     }
 
     fun clearShareCache() {

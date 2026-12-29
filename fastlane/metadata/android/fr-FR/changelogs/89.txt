@@ -1,0 +1,4 @@
+- Indications de mot de passe plus claires lors de la configuration
+- Configuration plus sûre de la phrase de récupération
+- Traduction en chinois simplifié améliorée
+- Corrections et améliorations

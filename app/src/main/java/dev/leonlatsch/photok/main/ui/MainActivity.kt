@@ -41,6 +41,8 @@ import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.settings.domain.ScreenshotOverride
 import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.transcoding.compose.LocalEncryptedImageLoader
+import dev.leonlatsch.photok.transcoding.compose.LocalSubSamplingImageSourceFactory
+import dev.leonlatsch.photok.transcoding.data.SubSamplingImageSourceFactory
 import dev.leonlatsch.photok.transcoding.di.EncryptedImageLoader
 import dev.leonlatsch.photok.ui.systembars.ProvideSystemBarsController
 import dev.leonlatsch.photok.ui.theme.AppTheme
@@ -74,6 +76,9 @@ class MainActivity : AppCompatActivity() {
     @EncryptedImageLoader
     @Inject
     lateinit var encryptedImageLoader: ImageLoader
+
+    @Inject
+    lateinit var subSamplingImageSourceFactory: SubSamplingImageSourceFactory
 
     var onOrientationChanged: (Int) -> Unit = {} // Init empty
 
@@ -114,6 +119,7 @@ class MainActivity : AppCompatActivity() {
                     CompositionLocalProvider(
                         LocalConfig provides config,
                         LocalEncryptedImageLoader provides encryptedImageLoader,
+                        LocalSubSamplingImageSourceFactory provides subSamplingImageSourceFactory,
                     ) {
                         AppNavHost(
                             startTab = getStartTab::invoke,

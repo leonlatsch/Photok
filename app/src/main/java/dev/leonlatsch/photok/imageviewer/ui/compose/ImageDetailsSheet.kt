@@ -120,7 +120,7 @@ fun ImageDetailsSheet(
                     )
 
                     DetailsRow(
-                        icon = R.drawable.ic_image,
+                        icon = R.drawable.ic_photo,
                         text = photo.fileName,
                         subText = stringResource(R.string.view_photo_detail_file_name_label)
                     )

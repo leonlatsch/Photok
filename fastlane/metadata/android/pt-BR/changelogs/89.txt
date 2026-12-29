@@ -1,0 +1,4 @@
+- Dicas de senha mais claras durante a configuração
+- Configuração mais segura da frase de recuperação
+- Tradução para chinês simplificado melhorada
+- Correções e melhorias

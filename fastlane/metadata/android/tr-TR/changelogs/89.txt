@@ -1,0 +1,4 @@
+- Kurulum sırasında daha anlaşılır parola ipuçları
+- Daha güvenli kurtarma kelimeleri kurulumu
+- Basitleştirilmiş Çince çevirisi iyileştirildi
+- Hata düzeltmeleri ve iyileştirmeler

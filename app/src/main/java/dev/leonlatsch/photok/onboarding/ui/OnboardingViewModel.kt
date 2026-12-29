@@ -21,6 +21,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.pro.navigation.ProRoute
+import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedTo
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.telemetry.domain.Signal
 import dev.leonlatsch.photok.telemetry.domain.TelemetryService
@@ -67,6 +68,8 @@ class OnboardingViewModel @Inject constructor(
     val preferencesValues = config.valuesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), config.values)
 
+    private val resumed = config.systemOnboardingStep != null
+
     private val navigationEventsChannel = Channel<OnboardingNavigationEvent>(Channel.UNLIMITED)
     val navigationEvents = navigationEventsChannel.receiveAsFlow()
 
@@ -76,28 +79,60 @@ class OnboardingViewModel @Inject constructor(
                 config.systemOnboardingStep = event.route.stepKey()
             }
 
-            OnboardingUiEvent.GetStartedClicked -> {
-                telemetryService.signal(Signal.OnboardingWelcomeGetStartedClicked)
+            is OnboardingUiEvent.PasswordSet -> {
+                config.systemOnboardingPasswordStrengthScore = event.strengthScore
+                telemetryService.signal(
+                    Signal.OnboardingPasswordCreated,
+                    mapOf("passwordStrengthScore" to (event.strengthScore?.toString() ?: "unknown")),
+                )
             }
 
             OnboardingUiEvent.BiometricEnableButtonClicked -> {
-                telemetryService.signal(Signal.OnboardingBiometricEnableClicked, mapOf("source" to "button"))
+                config.systemOnboardingBiometricEnabledVia = "button"
             }
 
             OnboardingUiEvent.BiometricGlyphClicked -> {
-                telemetryService.signal(Signal.OnboardingBiometricEnableClicked, mapOf("source" to "glyph"))
+                config.systemOnboardingBiometricEnabledVia = "glyph"
+            }
+
+            is OnboardingUiEvent.RecoveryPhraseConfirmed -> {
+                config.systemOnboardingRecoveryPhraseSavedTo = when (event.savedTo) {
+                    is RecoveryPhraseSavedTo.Photos -> "photos"
+                    is RecoveryPhraseSavedTo.File -> "file"
+                    is RecoveryPhraseSavedTo.Shared -> "shared"
+                    is RecoveryPhraseSavedTo.Screenshot -> "screenshot"
+                    null -> "none"
+                }
+                config.systemOnboardingRecoveryPhraseWordCount = event.wordCount.words
+            }
+
+            OnboardingUiEvent.ImportClicked -> {
+                config.systemOnboardingImportClicked = true
             }
 
             OnboardingUiEvent.Finish -> {
-                telemetryService.signal(Signal.OnboardingFinished)
+                telemetryService.signal(Signal.OnboardingFinished, finishedParams())
                 finish()
             }
         }
     }
 
+    private fun finishedParams(): Map<String, String> = mapOf(
+        "resumed" to resumed.toString(),
+        "passwordStrengthScore" to (config.systemOnboardingPasswordStrengthScore?.toString() ?: "unknown"),
+        "biometricEnabledVia" to (config.systemOnboardingBiometricEnabledVia ?: "none"),
+        "recoveryPhraseSavedTo" to (config.systemOnboardingRecoveryPhraseSavedTo ?: "unknown"),
+        "recoveryPhraseWordCount" to (config.systemOnboardingRecoveryPhraseWordCount?.toString() ?: "unknown"),
+        "importClicked" to config.systemOnboardingImportClicked.toString(),
+    )
     private fun finish() {
         config.systemFirstStart = false
         config.systemOnboardingStep = null
+        config.systemOnboardingPasswordStrengthScore = null
+        config.systemOnboardingBiometricEnabledVia = null
+        config.systemOnboardingRecoveryPhraseSavedTo = null
+        config.systemOnboardingRecoveryPhraseWordCount = null
+        config.systemOnboardingImportClicked = false
         navigationEventsChannel.trySend(OnboardingNavigationEvent.Finished)
     }
 }

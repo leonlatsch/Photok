@@ -36,6 +36,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -54,6 +57,7 @@ import dev.leonlatsch.photok.devsettings.ui.DevSettingsViewModel
 import dev.leonlatsch.photok.main.ui.navigation.AppRoute
 import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
+import dev.leonlatsch.photok.news.newfeatures.ui.NewFeaturesSheet
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
 import dev.leonlatsch.photok.ui.uicomponents.AppName
@@ -81,6 +85,12 @@ private fun DevSettingsContent(
     onClose: () -> Unit,
     onOpenPreferencesEditor: () -> Unit,
 ) {
+    var showNewFeaturesSheet by rememberSaveable { mutableStateOf(false) }
+
+    if (showNewFeaturesSheet) {
+        NewFeaturesSheet(onDismissRequest = { showNewFeaturesSheet = false })
+    }
+
     Scaffold(
         topBar = {
             Box(
@@ -167,6 +177,23 @@ private fun DevSettingsContent(
                 )
                 Text(
                     text = "View and edit all shared preferences files.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.outline,
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { showNewFeaturesSheet = true }
+                    .padding(16.dp)
+            ) {
+                Text(
+                    text = "What's new sheet",
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    text = "Shows the what's new sheet of this release.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline,
                 )

@@ -1,0 +1,4 @@
+- Klarere Passwort-Hinweise bei der Einrichtung
+- Sicherere Einrichtung der Wiederherstellungswörter
+- Verbesserte Übersetzung für vereinfachtes Chinesisch
+- Fehlerbehebungen und Verbesserungen

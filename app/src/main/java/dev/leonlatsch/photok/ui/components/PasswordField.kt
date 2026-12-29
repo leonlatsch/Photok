@@ -54,6 +54,7 @@ fun PasswordField(
     onValueChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
+    hint: String? = null,
     error: String? = null,
     isError: Boolean = error != null,
     imeAction: ImeAction = ImeAction.Done,
@@ -82,9 +83,7 @@ fun PasswordField(
                 onSend = { onDone?.invoke() },
             ),
             isError = isError,
-            supportingText = if (error != null) {
-                { Text(error) }
-            } else null,
+            supportingText = (error ?: hint)?.let { text -> { Text(text) } },
             maxLines = 1,
             shape = CircleShape,
             suffix = {

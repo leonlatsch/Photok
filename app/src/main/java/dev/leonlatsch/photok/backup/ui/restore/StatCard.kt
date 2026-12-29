@@ -99,7 +99,7 @@ private fun Preview() {
             ) {
                 StatCard(
                     label = "Photos",
-                    icon = R.drawable.ic_image,
+                    icon = R.drawable.ic_photo,
                     stat = "128",
                     modifier = Modifier.weight(1f),
                 )

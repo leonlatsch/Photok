@@ -177,7 +177,9 @@ fun OnboardingScreen() {
                             )
                         }
                         entry<OnboardingRoute.SetupPassword> {
-                            OnboardingSetupPasswordScreen()
+                            OnboardingSetupPasswordScreen(
+                                handleOnboardingUiEvent = viewModel::handleUiEvent,
+                            )
                         }
                         entry<OnboardingRoute.BiometricUnlock> {
                             OnboardingBiometricUnlockScreen(
@@ -185,10 +187,14 @@ fun OnboardingScreen() {
                             )
                         }
                         entry<OnboardingRoute.RecoveryPhraseSetup> {
-                            OnboardingRecoveryPhraseSetupScreen()
+                            OnboardingRecoveryPhraseSetupScreen(
+                                handleOnboardingUiEvent = viewModel::handleUiEvent,
+                            )
                         }
                         entry<OnboardingRoute.AddFirstPhotos> {
-                            OnboardingAddFirstPhotosScreen()
+                            OnboardingAddFirstPhotosScreen(
+                                handleOnboardingUiEvent = viewModel::handleUiEvent,
+                            )
                         }
                         entry<OnboardingRoute.Done> {
                             OnboardingDoneScreen(

@@ -16,17 +16,17 @@
 
 package dev.leonlatsch.photok.onboarding.ui.recoveryphrase
 
+import androidx.compose.ui.platform.Clipboard
 import dev.leonlatsch.photok.encryption.domain.RecoveryPhraseStore
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.encryption.domain.models.CreateRequest
+import dev.leonlatsch.photok.encryption.domain.models.RecoveryPhrase
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
 import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseExporter
 import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedTo
-import dev.leonlatsch.photok.telemetry.domain.Signal
-import dev.leonlatsch.photok.telemetry.domain.TelemetryService
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -56,7 +56,6 @@ class OnboardingRecoveryPhraseViewModelTest {
     private val recoveryPhraseStore = mockk<RecoveryPhraseStore>(relaxed = true)
     private val vaultService = mockk<VaultService>(relaxed = true)
     private val exporter = mockk<RecoveryPhraseExporter>(relaxed = true)
-    private val telemetryService = mockk<TelemetryService>(relaxed = true)
 
     @Before
     fun setup() {
@@ -108,6 +107,25 @@ class OnboardingRecoveryPhraseViewModelTest {
     }
 
     @Test
+    fun `copying to the clipboard does not count as saved`() = runTest {
+        val viewModel = createViewModel()
+        val clipboard = mockk<Clipboard>()
+        val phrase = RecoveryPhrase(List(12) { "word" })
+
+        viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
+        viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.Continue)
+
+        coVerify { exporter.copyToClipboard(clipboard, phrase) }
+        assertEquals(
+            OnboardingRecoveryPhraseNavigationEvent.Continue(
+                savedTo = null,
+                wordCount = Bip39WordCount.Twelve,
+            ),
+            viewModel.navigationEvents.first(),
+        )
+    }
+
+    @Test
     fun `changing the word count creates a new phrase and resets saved state`() = runTest {
         val viewModel = createViewModel()
         viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.ShowQrCodeSide)
@@ -122,20 +140,20 @@ class OnboardingRecoveryPhraseViewModelTest {
     }
 
     @Test
-    fun `continue reports where the phrase was saved`() = runTest {
+    fun `continue passes where the phrase was saved`() = runTest {
         val viewModel = createViewModel()
         viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.ShowQrCodeSide)
         viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.ScreenshotTaken)
 
         viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.Continue)
 
-        assertEquals(OnboardingRecoveryPhraseNavigationEvent.Continue, viewModel.navigationEvents.first())
-        verify {
-            telemetryService.signal(
-                Signal.OnboardingRecoveryPhraseContinueClicked,
-                mapOf("savedTo" to "screenshot", "wordCount" to "12"),
-            )
-        }
+        assertEquals(
+            OnboardingRecoveryPhraseNavigationEvent.Continue(
+                savedTo = RecoveryPhraseSavedTo.Screenshot,
+                wordCount = Bip39WordCount.Twelve,
+            ),
+            viewModel.navigationEvents.first(),
+        )
     }
 
     private fun createViewModel() = OnboardingRecoveryPhraseViewModel(
@@ -144,6 +162,5 @@ class OnboardingRecoveryPhraseViewModelTest {
         vaultService = vaultService,
         screenshotOverride = mockk(relaxed = true),
         exporter = exporter,
-        telemetryService = telemetryService,
     )
 }

@@ -1,0 +1,9 @@
+- Sous-échantillonnage PNG, JPEG et HEIC : le zoom ne décode en pleine résolution que la zone visible, les photos restent nettes
+- Photos jusqu'à 200 Mpx affichées plus fiablement
+- Lecture des vidéos HDR
+- États vides interactifs (galerie, albums)
+- Nouvelles langues : persan et chinois traditionnel (Taïwan)
+- Corrigé : sauvegardes incomplètes et fichiers perdus à l'import/export
+- Corrigé : plantage avec images très hautes
+- Icône plus grande, comme sur iOS
+- Corrections et améliorations

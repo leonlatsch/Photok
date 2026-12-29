@@ -186,7 +186,7 @@ fun RestoreBackupOverview(
 
                 StatCard(
                     label = stringResource(R.string.backup_restore_stats_photos),
-                    icon = R.drawable.ic_image,
+                    icon = R.drawable.ic_photo,
                     stat = photoCount.toString(),
                     modifier = Modifier.weight(1f),
                 )

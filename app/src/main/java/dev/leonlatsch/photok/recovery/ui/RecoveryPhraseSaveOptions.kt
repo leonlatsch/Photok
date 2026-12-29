@@ -149,11 +149,6 @@ fun RecoveryPhraseSavedIndicator(
                 description = stringResource(R.string.recovery_phrase_shared_description),
             )
 
-            RecoveryPhraseSavedTo.Clipboard -> SavedIndicatorRow(
-                title = stringResource(R.string.recovery_phrase_copied_title),
-                description = stringResource(R.string.recovery_phrase_copied_description),
-            )
-
             RecoveryPhraseSavedTo.Screenshot -> SavedIndicatorRow(
                 title = stringResource(R.string.recovery_phrase_screenshot_title),
                 description = stringResource(R.string.recovery_phrase_screenshot_description),
