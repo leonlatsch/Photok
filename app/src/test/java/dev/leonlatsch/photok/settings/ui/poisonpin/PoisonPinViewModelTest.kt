@@ -16,11 +16,19 @@
 
 package dev.leonlatsch.photok.settings.ui.poisonpin
 
+import dev.leonlatsch.photok.encryption.domain.CredentialCollisionException
+import dev.leonlatsch.photok.encryption.domain.DecoyPhotoLimitException
+import dev.leonlatsch.photok.encryption.domain.InvalidPrimaryPasswordException
+import dev.leonlatsch.photok.encryption.domain.PoisonDecoyPhotoManager
 import dev.leonlatsch.photok.encryption.domain.PoisonPinService
+import dev.leonlatsch.photok.encryption.domain.ScopeVaultManager
 import dev.leonlatsch.photok.encryption.domain.VaultService
 import dev.leonlatsch.photok.encryption.domain.models.UnlockRequest
 import dev.leonlatsch.photok.encryption.domain.models.VaultProtectionType
+import dev.leonlatsch.photok.encryption.domain.models.VaultScope
 import dev.leonlatsch.photok.encryption.domain.models.VaultSession
+import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -48,14 +56,20 @@ import org.robolectric.RobolectricTestRunner
 class PoisonPinViewModelTest {
 
     private val poisonPinService = mockk<PoisonPinService>(relaxed = true)
+    private val scopeVaultManager = mockk<ScopeVaultManager>(relaxed = true)
+    private val decoyPhotoManager = mockk<PoisonDecoyPhotoManager>(relaxed = true)
     private val vaultService = mockk<VaultService>(relaxed = true)
+    private val photoRepository = mockk<PhotoRepository>(relaxed = true)
     private val config = mockk<Config>(relaxed = true)
+
+    private val decoyPhoto = mockk<Photo>(relaxed = true)
 
     @Before
     fun setup() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         every { poisonPinService.isConfigured } returns false
-        every { poisonPinService.isValidPin(any()) } returns true
+        coEvery { scopeVaultManager.isConfigured(VaultScope.POISON) } returns false
+        coEvery { decoyPhotoManager.listDecoyPhotos() } returns emptyList()
     }
 
     @After
@@ -64,99 +78,155 @@ class PoisonPinViewModelTest {
     }
 
     @Test
-    fun `saving valid pin confirms password and preserves unlock method`() = runTest {
-        every { config.lastUsedUnlockMethod } returns VaultProtectionType.RecoveryPhrase
-        coEvery { vaultService.unlock(UnlockRequest.Password("password")) } returns
-            Result.success(mockk<VaultSession>(relaxed = true))
-        coEvery { poisonPinService.setPin("1234") } returns Unit
+    fun `saving arbitrary credential keeps leading zeros and special characters`() = runTest {
+        val credential = "00a!Z9 #"
+        coEvery {
+            scopeVaultManager.setCredential(VaultScope.POISON, credential, "password")
+        } returns Result.success(Unit)
+        coEvery { scopeVaultManager.isConfigured(VaultScope.POISON) } returns true
 
         val viewModel = createViewModel()
         viewModel.handleUiEvent(PoisonPinUiEvent.StartSet)
         viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("password"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.NewPinChanged("1234"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmPinChanged("1234"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.SavePin)
+        viewModel.handleUiEvent(PoisonPinUiEvent.NewCredentialChanged(credential))
+        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged(credential))
+        viewModel.handleUiEvent(PoisonPinUiEvent.SaveCredential)
 
         val state = viewModel.uiState.first { it.message == PoisonPinMessage.Saved }
 
         assertTrue(state.configured)
         assertEquals(PoisonPinStep.Overview, state.step)
-        coVerify(exactly = 1) { poisonPinService.setPin("1234") }
-        verify { config.lastUsedUnlockMethod = VaultProtectionType.RecoveryPhrase }
+        coVerify(exactly = 1) {
+            scopeVaultManager.setCredential(VaultScope.POISON, credential, "password")
+        }
     }
 
     @Test
-    fun `mismatching pin confirmation is rejected before password check`() = runTest {
+    fun `mismatching credential confirmation is rejected before any crypto work`() = runTest {
         val viewModel = createViewModel()
         viewModel.handleUiEvent(PoisonPinUiEvent.StartSet)
         viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("password"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.NewPinChanged("1234"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmPinChanged("1235"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.SavePin)
+        viewModel.handleUiEvent(PoisonPinUiEvent.NewCredentialChanged("abcd"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged("abce"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.SaveCredential)
 
-        val state = viewModel.uiState.first { it.confirmPinError == PoisonPinError.Mismatch }
+        val state = viewModel.uiState.first { it.confirmCredentialError == PoisonPinError.Mismatch }
 
         assertEquals(PoisonPinStep.Set, state.step)
-        coVerify(exactly = 0) { vaultService.unlock(any()) }
-        coVerify(exactly = 0) { poisonPinService.setPin(any()) }
+        coVerify(exactly = 0) { scopeVaultManager.setCredential(any(), any(), any()) }
     }
 
     @Test
-    fun `short pin format is rejected`() = runTest {
-        every { poisonPinService.isValidPin("12") } returns false
+    fun `short credential format is rejected`() = runTest {
         val viewModel = createViewModel()
         viewModel.handleUiEvent(PoisonPinUiEvent.StartSet)
         viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("password"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.NewPinChanged("12"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmPinChanged("12"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.SavePin)
+        viewModel.handleUiEvent(PoisonPinUiEvent.NewCredentialChanged("12"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged("12"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.SaveCredential)
 
-        val state = viewModel.uiState.first { it.newPinError == PoisonPinError.InvalidFormat }
+        val state = viewModel.uiState.first { it.newCredentialError == PoisonPinError.InvalidFormat }
 
-        coVerify(exactly = 0) { vaultService.unlock(any()) }
-        coVerify(exactly = 0) { poisonPinService.setPin(any()) }
+        coVerify(exactly = 0) { scopeVaultManager.setCredential(any(), any(), any()) }
     }
 
     @Test
-    fun `wrong current password blocks saving pin`() = runTest {
-        coEvery { vaultService.unlock(UnlockRequest.Password("bad")) } returns
-            Result.failure(IllegalStateException("wrong password"))
+    fun `wrong current password maps to wrong password error`() = runTest {
+        coEvery {
+            scopeVaultManager.setCredential(VaultScope.POISON, "abcd", "bad")
+        } returns Result.failure(InvalidPrimaryPasswordException())
 
         val viewModel = createViewModel()
         viewModel.handleUiEvent(PoisonPinUiEvent.StartSet)
         viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("bad"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.NewPinChanged("1234"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmPinChanged("1234"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.SavePin)
+        viewModel.handleUiEvent(PoisonPinUiEvent.NewCredentialChanged("abcd"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged("abcd"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.SaveCredential)
 
         val state = viewModel.uiState.first { it.currentPasswordError == PoisonPinError.WrongPassword }
 
         assertFalse(state.loading)
-        coVerify(exactly = 0) { poisonPinService.setPin(any()) }
     }
 
     @Test
-    fun `removing pin confirms password before clearing`() = runTest {
-        every { poisonPinService.isConfigured } returns true
-        coEvery { vaultService.unlock(UnlockRequest.Password("password")) } returns
+    fun `collision with another vault credential is reported`() = runTest {
+        coEvery {
+            scopeVaultManager.setCredential(VaultScope.POISON, "abcd", "password")
+        } returns Result.failure(CredentialCollisionException())
+
+        val viewModel = createViewModel()
+        viewModel.handleUiEvent(PoisonPinUiEvent.StartSet)
+        viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("password"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.NewCredentialChanged("abcd"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.ConfirmCredentialChanged("abcd"))
+        viewModel.handleUiEvent(PoisonPinUiEvent.SaveCredential)
+
+        val state = viewModel.uiState.first { it.newCredentialError == PoisonPinError.Collision }
+
+        assertFalse(state.loading)
+    }
+
+    @Test
+    fun `removing poison credential confirms primary password before clearing`() = runTest {
+        every { config.lastUsedUnlockMethod } returns VaultProtectionType.RecoveryPhrase
+        coEvery { scopeVaultManager.isConfigured(VaultScope.POISON) } returns true
+        coEvery { vaultService.unlock(UnlockRequest.Password("password"), VaultScope.PRIMARY) } returns
             Result.success(mockk<VaultSession>(relaxed = true))
-        coEvery { poisonPinService.clearPin() } returns Unit
+        coEvery { scopeVaultManager.clearCredential(VaultScope.POISON) } returns Unit
 
         val viewModel = createViewModel()
         viewModel.handleUiEvent(PoisonPinUiEvent.StartRemove)
         viewModel.handleUiEvent(PoisonPinUiEvent.CurrentPasswordChanged("password"))
-        viewModel.handleUiEvent(PoisonPinUiEvent.RemovePin)
+        viewModel.handleUiEvent(PoisonPinUiEvent.RemoveCredential)
 
         val state = viewModel.uiState.first { it.message == PoisonPinMessage.Removed }
 
         assertFalse(state.configured)
         assertEquals(PoisonPinStep.Overview, state.step)
-        coVerify(exactly = 1) { poisonPinService.clearPin() }
+        coVerify(exactly = 1) { scopeVaultManager.clearCredential(VaultScope.POISON) }
+        verify { config.lastUsedUnlockMethod = VaultProtectionType.RecoveryPhrase }
+    }
+
+    @Test
+    fun `adding decoy photo after limit reports limit message`() = runTest {
+        coEvery { scopeVaultManager.isConfigured(VaultScope.POISON) } returns true
+        val existing = (1..10).map { idx ->
+            PoisonDecoyPhotoItem(uuid = "u$idx", fileName = "f$idx.jpg")
+        }
+        coEvery { decoyPhotoManager.listDecoyPhotos() } returns
+            existing.map { mockk<Photo>(relaxed = true) }
+
+        val viewModel = createViewModel()
+        viewModel.handleUiEvent(PoisonPinUiEvent.AddDecoyPhoto("new-photo"))
+
+        val state = viewModel.uiState.first { it.message == PoisonPinMessage.LimitReached }
+
+        assertEquals(10, state.decoyPhotos.size)
+        coVerify(exactly = 0) { decoyPhotoManager.addDecoyPhoto(any()) }
+    }
+
+    @Test
+    fun `add decoy photo failure for limit is surfaced`() = runTest {
+        coEvery { scopeVaultManager.isConfigured(VaultScope.POISON) } returns true
+        coEvery { decoyPhotoManager.listDecoyPhotos() } returns listOf(decoyPhoto)
+        coEvery { photoRepository.get("uuid-1") } returns decoyPhoto
+        coEvery { decoyPhotoManager.addDecoyPhoto(decoyPhoto) } returns
+            Result.failure(DecoyPhotoLimitException())
+
+        val viewModel = createViewModel()
+        viewModel.handleUiEvent(PoisonPinUiEvent.AddDecoyPhoto("uuid-1"))
+
+        val state = viewModel.uiState.first { it.message == PoisonPinMessage.LimitReached }
+
+        assertFalse(state.loading)
     }
 
     private fun createViewModel() = PoisonPinViewModel(
         poisonPinService = poisonPinService,
+        scopeVaultManager = scopeVaultManager,
+        decoyPhotoManager = decoyPhotoManager,
         vaultService = vaultService,
+        photoRepository = photoRepository,
         config = config,
     )
 }
