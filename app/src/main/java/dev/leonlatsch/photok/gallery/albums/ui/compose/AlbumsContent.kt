@@ -27,6 +27,11 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.leonlatsch.photok.R
@@ -76,6 +81,13 @@ fun AlbumsGridOrList(
     gridState: LazyGridState = rememberLazyGridState(),
     listState: LazyListState = rememberLazyListState(),
 ) {
+    RevealCreatedAlbumEffect(
+        albums = albums,
+        displayMode = displayMode,
+        gridState = gridState,
+        listState = listState,
+    )
+
     Crossfade(displayMode) {
         when (it) {
             DisplayMode.Grid -> {
@@ -96,6 +108,29 @@ fun AlbumsGridOrList(
                     listState = listState,
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RevealCreatedAlbumEffect(
+    albums: List<AlbumItem>,
+    displayMode: DisplayMode,
+    gridState: LazyGridState,
+    listState: LazyListState,
+) {
+    val firstAlbumId = albums.firstOrNull()?.id
+    var knownAlbumIds by remember { mutableStateOf(albums.map { it.id }.toSet()) }
+
+    LaunchedEffect(firstAlbumId) {
+        val firstAlbumIsNew = firstAlbumId != null && firstAlbumId !in knownAlbumIds
+        knownAlbumIds = albums.map { it.id }.toSet()
+
+        if (firstAlbumIsNew) {
+            when (displayMode) {
+                DisplayMode.Grid -> gridState.animateScrollToItem(0)
+                DisplayMode.List -> listState.animateScrollToItem(0)
             }
         }
     }
