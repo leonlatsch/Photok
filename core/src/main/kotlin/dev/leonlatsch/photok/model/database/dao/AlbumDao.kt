@@ -74,18 +74,17 @@ abstract class AlbumDao {
     @Query("UPDATE album SET modified_at = :modifiedAt WHERE album_uuid = :uuid")
     abstract suspend fun updateModifiedAt(uuid: String, modifiedAt: Long)
 
-    @Transaction
-    open suspend fun link(photoId: String, albumId: String, linkedAt: Long) {
-        internalLink(photoId, albumId, linkedAt)
-        updateModifiedAt(albumId, linkedAt)
-    }
-
+    /**
+     * Each photo gets its own timestamp, so sorting by [Sort.Field.LinkedAt] descending
+     * keeps the order of [photoUUIDs].
+     */
     @Transaction
     open suspend fun link(photoUUIDs: List<String>, albumUUID: String) {
-        val linkedAt = System.currentTimeMillis()
-        photoUUIDs.forEach {
-            link(it, albumUUID, linkedAt)
+        val now = System.currentTimeMillis()
+        photoUUIDs.forEachIndexed { index, photoUUID ->
+            internalLink(photoUUID, albumUUID, linkedAt = now - index)
         }
+        updateModifiedAt(albumUUID, now)
     }
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
