@@ -29,11 +29,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import dev.leonlatsch.photok.R
-import dev.leonlatsch.photok.gallery.ui.GalleryUiEvent
 import dev.leonlatsch.photok.gallery.components.ImportMenuBottomSheet
+import dev.leonlatsch.photok.gallery.ui.GalleryUiEvent
+import dev.leonlatsch.photok.main.ui.navigation.MainMenuFabEffect
 import dev.leonlatsch.photok.ui.components.CardStackEmptyState
 import dev.leonlatsch.photok.ui.components.CardStackStyle
-import dev.leonlatsch.photok.ui.components.MagicFab
 import dev.leonlatsch.photok.ui.theme.AppTheme
 
 @Composable
@@ -52,11 +52,11 @@ fun GalleryPlaceholder(
             modifier = Modifier.align(Alignment.Center),
         )
 
-        MagicFab(
+        MainMenuFabEffect(
             label = stringResource(R.string.import_menu_fab_label),
             onClick = {
                 importMenuBottomSheetVisible = true
-            }
+            },
         )
 
         ImportMenuBottomSheet(

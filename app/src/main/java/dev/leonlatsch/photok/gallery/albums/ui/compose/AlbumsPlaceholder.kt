@@ -25,9 +25,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.gallery.albums.ui.AlbumsUiEvent
+import dev.leonlatsch.photok.main.ui.navigation.MainMenuFabEffect
 import dev.leonlatsch.photok.ui.components.CardStackEmptyState
 import dev.leonlatsch.photok.ui.components.CardStackStyle
-import dev.leonlatsch.photok.ui.components.MagicFab
 import dev.leonlatsch.photok.ui.theme.AppTheme
 
 
@@ -44,7 +44,7 @@ fun AlbumsPlaceholder(
             modifier = Modifier.align(Alignment.Center),
         )
 
-        MagicFab(
+        MainMenuFabEffect(
             label = stringResource(R.string.magic_fab_new_album_label),
             onClick = {
                 handleUiEvent(AlbumsUiEvent.ShowCreateDialog)

@@ -54,6 +54,7 @@ import dev.leonlatsch.photok.gallery.albums.ui.compose.RenameAlbumDialog
 import dev.leonlatsch.photok.gallery.components.MultiSelectionBackHandler
 import dev.leonlatsch.photok.gallery.components.rememberMultiSelectionState
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoActionsNavigator
+import dev.leonlatsch.photok.main.ui.navigation.HideMainMenuEffect
 import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.sort.domain.SortConfig
@@ -100,6 +101,10 @@ private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
     )
 
     MultiSelectionBackHandler(multiSelectionState)
+
+    if (multiSelectionState.isActive.value) {
+        HideMainMenuEffect()
+    }
 
     Scaffold(
         topBar = {
