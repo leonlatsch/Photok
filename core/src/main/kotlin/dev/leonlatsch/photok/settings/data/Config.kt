@@ -213,17 +213,7 @@ class Config(context: Context) {
         set(value) = putBoolean(TELEMETRY_ASSSKED_FOR_OPT_IN, value)
 
     var inAppReviewLastRequestedAt: Long?
-        get() {
-            val lastRequestedAt = getLongOrNull(IN_APP_REVIEW_LAST_REQUESTED_AT)
-            if (lastRequestedAt != null || !getBoolean(LEGACY_IN_APP_REVIEW_REQUESTED, false)) {
-                return lastRequestedAt
-            }
-
-            val migratedLastRequestedAt = System.currentTimeMillis() -
-                (IN_APP_REVIEW_COOLDOWN - 30.days).inWholeMilliseconds
-            putLong(IN_APP_REVIEW_LAST_REQUESTED_AT, migratedLastRequestedAt)
-            return migratedLastRequestedAt
-        }
+        get() = getLongOrNull(IN_APP_REVIEW_LAST_REQUESTED_AT)
         set(value) = putLongOrNull(IN_APP_REVIEW_LAST_REQUESTED_AT, value)
 
     var proBannerDismissed: Boolean
@@ -404,9 +394,8 @@ class Config(context: Context) {
         const val TELEMETRY_ASSSKED_FOR_OPT_IN = "telemetry^askedForOptIn"
         const val TELEMETRY_ASKED_FOR_OPT_IN_DEFAULT = false
 
-        const val LEGACY_IN_APP_REVIEW_REQUESTED = "internal^inAppReviewRequested"
         const val IN_APP_REVIEW_LAST_REQUESTED_AT = "internal^inAppReviewLastRequestedAt"
-        val IN_APP_REVIEW_COOLDOWN = 90.days
+        val IN_APP_REVIEW_COOLDOWN = 30.days
 
         const val PRO_BANNER_DISMISSED = "internal^proBannerDismissed"
         const val PRO_BANNER_DISMISSED_DEFAULT = false

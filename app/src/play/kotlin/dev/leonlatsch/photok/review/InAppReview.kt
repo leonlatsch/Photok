@@ -46,6 +46,10 @@ class InAppReviewImpl @Inject constructor(
         trigger: ReviewTrigger,
         onFinished: () -> Unit,
     ) {
+        if (isInOnboarding()) {
+            onFinished()
+            return
+        }
         if (isInCooldown()) {
             onFinished()
             return
@@ -87,6 +91,8 @@ class InAppReviewImpl @Inject constructor(
             }
         }
     }
+
+    private fun isInOnboarding(): Boolean = config.systemOnboardingStep != null
 
     private fun isInCooldown(): Boolean {
         val lastRequestedAt = config.inAppReviewLastRequestedAt ?: return false

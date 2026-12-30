@@ -71,6 +71,6 @@ class ImportViewModel @Inject constructor(
     }
 
     companion object {
-        private const val REVIEW_PHOTO_THRESHOLD = 100
+        private const val REVIEW_PHOTO_THRESHOLD = 20
     }
 }

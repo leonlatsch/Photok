@@ -18,7 +18,7 @@ package dev.leonlatsch.photok.review
 
 import android.content.Context
 import dev.leonlatsch.photok.core.BuildConfig
-import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 
 enum class ReviewTrigger {
     Import {
@@ -29,7 +29,7 @@ enum class ReviewTrigger {
                 context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
             }.getOrDefault(Long.MAX_VALUE)
 
-            return System.currentTimeMillis() - installTime >= 3.days.inWholeMilliseconds
+            return System.currentTimeMillis() - installTime >= 1.hours.inWholeMilliseconds
         }
     },
     BackupRestored {
