@@ -53,3 +53,13 @@ fun ScrollToTopEffect(
         }
     }
 }
+
+@Composable
+fun ScrollToTopEffect(scrollToTop: suspend () -> Unit) {
+    val requests = LocalScrollToTopRequests.current
+    val currentScrollToTop by rememberUpdatedState(scrollToTop)
+
+    LaunchedEffect(requests) {
+        requests.collect { currentScrollToTop() }
+    }
+}

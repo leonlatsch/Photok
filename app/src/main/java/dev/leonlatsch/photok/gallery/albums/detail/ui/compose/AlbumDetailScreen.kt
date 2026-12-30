@@ -19,16 +19,16 @@ package dev.leonlatsch.photok.gallery.albums.detail.ui.compose
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Row
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -38,11 +38,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,15 +52,17 @@ import dev.leonlatsch.photok.gallery.albums.detail.ui.AlbumDetailNavigator
 import dev.leonlatsch.photok.gallery.albums.detail.ui.AlbumDetailUiEvent
 import dev.leonlatsch.photok.gallery.albums.detail.ui.AlbumDetailViewModel
 import dev.leonlatsch.photok.gallery.albums.ui.compose.RenameAlbumDialog
+import dev.leonlatsch.photok.gallery.components.FloatingSortButton
+import dev.leonlatsch.photok.gallery.components.FloatingTopBarButton
 import dev.leonlatsch.photok.gallery.components.MultiSelectionBackHandler
 import dev.leonlatsch.photok.gallery.components.rememberMultiSelectionState
+import dev.leonlatsch.photok.gallery.components.topBarGradient
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoActionsNavigator
 import dev.leonlatsch.photok.main.ui.navigation.HideMainMenuEffect
 import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.navigation.LocalNavigator
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.ui.SortingMenu
-import dev.leonlatsch.photok.sort.ui.SortingMenuIconButton
 import dev.leonlatsch.photok.ui.ObserveAsEvents
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
 import dev.leonlatsch.photok.ui.components.RoundedDropdownMenu
@@ -85,7 +88,7 @@ fun AlbumDetailScreen(albumUuid: String) {
     AlbumDetailScreen(viewModel)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -113,86 +116,89 @@ private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
             LargeTopAppBar(
                 title = { Text(uiState.albumName) },
                 navigationIcon = {
-                    IconButton(
+                    FloatingTopBarButton(
                         onClick = navigator::goBack,
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.process_close)
-                        )
-                    }
+                        painter = painterResource(R.drawable.ic_back),
+                        contentDescription = stringResource(R.string.process_close),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
                 },
-                windowInsets = WindowInsets.statusBars,
+                windowInsets = WindowInsets.statusBarsIgnoringVisibility,
                 scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
+                modifier = Modifier
+                    .topBarGradient()
+                    .padding(bottom = 16.dp),
                 actions = {
                     AnimatedVisibility(
-                        visible = multiSelectionState.isActive.value.not(),
-                        enter = fadeIn(),
-                        exit = fadeOut(),
+                        visible = multiSelectionState.isActive.value.not() && uiState.photos.isNotEmpty(),
+                        enter = scaleIn(),
+                        exit = scaleOut(),
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AnimatedVisibility(
-                                visible = uiState.photos.isNotEmpty(),
-                                enter = fadeIn(),
-                                exit = fadeOut(),
-                            ) {
-                                var showSortMenu by remember { mutableStateOf(false) }
+                        var showSortMenu by remember { mutableStateOf(false) }
 
-                                SortingMenuIconButton(
-                                    config = SortConfig.Album,
-                                    sort = uiState.sort,
-                                    onClick = { showSortMenu = true }
-                                )
+                        FloatingSortButton(
+                            sort = uiState.sort,
+                            config = SortConfig.Album,
+                            onClick = { showSortMenu = true },
+                        )
 
-                                SortingMenu(
-                                    config = SortConfig.Album,
-                                    expanded = showSortMenu,
-                                    onDismissRequest = { showSortMenu = false },
-                                    sort = uiState.sort,
-                                    onSortChanged = { viewModel.handleUiEvent(AlbumDetailUiEvent.SortChanged(it)) },
-                                )
-                            }
+                        SortingMenu(
+                            config = SortConfig.Album,
+                            expanded = showSortMenu,
+                            onDismissRequest = { showSortMenu = false },
+                            sort = uiState.sort,
+                            onSortChanged = { viewModel.handleUiEvent(AlbumDetailUiEvent.SortChanged(it)) },
+                        )
+                    }
 
-                            IconButton(onClick = { showMore = true }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_more),
-                                    contentDescription = stringResource(R.string.common_more)
-                                )
-                            }
+                    AnimatedVisibility(
+                        visible = multiSelectionState.isActive.value.not(),
+                        enter = scaleIn(),
+                        exit = scaleOut(),
+                        modifier = Modifier.padding(end = 8.dp),
+                    ) {
+                        FloatingTopBarButton(
+                            onClick = { showMore = true },
+                            painter = painterResource(R.drawable.ic_more),
+                            contentDescription = stringResource(R.string.common_more),
+                        )
 
-                            RoundedDropdownMenu(
-                                expanded = showMore,
-                                onDismissRequest = { showMore = false },
-                                modifier = Modifier.animateContentSize()
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.common_delete)) },
-                                    onClick = {
-                                        showMore = false
-                                        showConfirmDeleteDialog = true
-                                    },
-                                    leadingIcon = {
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_delete),
-                                            contentDescription = stringResource(R.string.common_delete)
-                                        )
-                                    }
-                                )
+                        RoundedDropdownMenu(
+                            expanded = showMore,
+                            onDismissRequest = { showMore = false },
+                            modifier = Modifier.animateContentSize()
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.common_delete)) },
+                                onClick = {
+                                    showMore = false
+                                    showConfirmDeleteDialog = true
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_delete),
+                                        contentDescription = stringResource(R.string.common_delete)
+                                    )
+                                }
+                            )
 
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.common_rename)) },
-                                    onClick = {
-                                        showMore = false
-                                        showRenameDialog = true
-                                    },
-                                    leadingIcon = {
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_edit),
-                                            contentDescription = stringResource(R.string.common_rename),
-                                        )
-                                    }
-                                )
-                            }
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.common_rename)) },
+                                onClick = {
+                                    showMore = false
+                                    showRenameDialog = true
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_edit),
+                                        contentDescription = stringResource(R.string.common_rename),
+                                    )
+                                }
+                            )
                         }
                     }
                 }
@@ -203,10 +209,11 @@ private fun AlbumDetailScreen(viewModel: AlbumDetailViewModel) {
             uiState = uiState,
             handleUiEvent = { viewModel.handleUiEvent(it) },
             multiSelectionState = multiSelectionState,
-            modifier = Modifier
-                .padding(top = contentPadding.calculateTopPadding())
-                .nestedScroll(scrollBehavior.nestedScrollConnection),
-            contentPadding = LocalMainMenuPadding.current,
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            contentPadding = PaddingValues(
+                top = contentPadding.calculateTopPadding(),
+                bottom = LocalMainMenuPadding.current.calculateBottomPadding(),
+            ),
         )
 
         ConfirmationDialog(
