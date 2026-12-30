@@ -1,0 +1,7 @@
+- Mais espaço para suas fotos: com a nova navegação, a galeria e os álbuns ocupam a tela inteira
+- A imagem completa e mais do nome: nomes de arquivo longos agora cabem na tela cheia
+- Títulos de álbuns em destaque, mesmo em capas claras
+- Novos álbuns aparecem na tela na hora
+- Os vídeos respondem a cada toque, até durante a abertura
+- Os arquivos mantêm a ordem ao serem adicionados a um álbum
+- Correções e melhorias

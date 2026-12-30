@@ -1,0 +1,7 @@
+- More room for your photos: With the new navigation, your gallery and albums fill the whole screen
+- See the full picture, and more of its name: Longer file names now fit in fullscreen
+- Album titles stand out, even on bright covers
+- New albums scroll right into view
+- Videos respond to every tap, even while opening
+- Files keep their order when added to an album
+- Bug fixes and improvements

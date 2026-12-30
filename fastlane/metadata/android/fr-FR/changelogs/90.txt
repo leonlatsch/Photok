@@ -1,0 +1,7 @@
+- Plus de place pour vos photos : avec la nouvelle navigation, la galerie et les albums occupent tout l'écran
+- Toute l'image, et plus de son nom : les noms longs s'affichent en plein écran
+- Des titres d'album bien lisibles, même sur fond clair
+- Les nouveaux albums apparaissent aussitôt à l'écran
+- Les vidéos réagissent à chaque appui, même à l'ouverture
+- Les fichiers gardent leur ordre une fois ajoutés à un album
+- Corrections et améliorations

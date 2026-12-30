@@ -1,0 +1,7 @@
+- Lebih banyak ruang untuk fotomu: Dengan navigasi baru, galeri dan album memenuhi seluruh layar
+- Lihat gambar utuh beserta namanya: Nama file yang lebih panjang kini muat di layar penuh
+- Judul album tampak jelas, bahkan di sampul terang
+- Album baru langsung terlihat di layar
+- Video merespons setiap ketukan, bahkan saat sedang dibuka
+- Urutan file tetap terjaga saat ditambahkan ke album
+- Perbaikan bug dan peningkatan

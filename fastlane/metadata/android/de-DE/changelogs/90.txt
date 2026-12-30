@@ -1,0 +1,7 @@
+- Mehr Platz für deine Fotos: Mit der neuen Navigation füllen Galerie und Alben den ganzen Bildschirm
+- Das ganze Bild und mehr vom Namen: Längere Dateinamen passen jetzt in die Vollbildansicht
+- Albumtitel stechen hervor, auch auf hellen Covern
+- Neue Alben scrollen direkt ins Bild
+- Videos reagieren auf jedes Tippen, auch beim Öffnen
+- Dateien behalten beim Hinzufügen zu Alben ihre Reihenfolge
+- Fehlerbehebungen und Verbesserungen

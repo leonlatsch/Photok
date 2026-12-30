@@ -1,0 +1,7 @@
+- Fotoğrafların için daha fazla alan: Yeni gezinme düzeniyle galeri ve albümler tüm ekranı kaplıyor
+- Resmin tamamını ve adının daha fazlasını gör: Uzun dosya adları artık tam ekrana sığıyor
+- Albüm başlıkları açık renkli kapaklarda bile net
+- Yeni albümler anında ekranda beliriyor
+- Videolar açılırken bile her dokunuşa yanıt veriyor
+- Dosyalar albüme eklenirken sırasını koruyor
+- Hata düzeltmeleri ve iyileştirmeler
