@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">你的保险库里没有文件</string>
-    <string name="gallery_all_photos_label">所有文件</string>
+    <string name="gallery_all_photos_label">文件</string>
     <string name="gallery_albums_label">相册</string>
     <string name="gallery_albums_placeholder">创建你的首个相册</string>
     <string name="albums_empty_title">整理你的保险库</string>

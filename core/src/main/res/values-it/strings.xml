@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Non ci sono file nella tua Safe</string>
-    <string name="gallery_all_photos_label">Tutti i file</string>
+    <string name="gallery_all_photos_label">File</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Crea il tuo primo album</string>
     <string name="albums_empty_title">Metti ordine nella tua Safe</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Det finns inga filer i ditt valv</string>
-    <string name="gallery_all_photos_label">Alla filer</string>
+    <string name="gallery_all_photos_label">Filer</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Skapa ditt första album</string>
     <string name="albums_empty_title">Skapa ordning i ditt valv</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

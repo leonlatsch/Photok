@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">你的保險箱中沒有任何檔案</string> <!-- TODO: machine translated | EN: There are no files in your safe -->
-    <string name="gallery_all_photos_label">所有檔案</string> <!-- TODO: machine translated | EN: All files -->
+    <string name="gallery_all_photos_label">檔案</string> <!-- TODO: machine translated | EN: Files -->
     <string name="gallery_albums_label">相簿</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">建立你的第一個相簿</string> <!-- TODO: machine translated | EN: Create your first album -->
     <string name="albums_empty_title">整理你的保險箱</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

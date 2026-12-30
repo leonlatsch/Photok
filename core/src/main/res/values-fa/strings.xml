@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">هیچ فایلی در گاوصندوق شما نیست</string>
-    <string name="gallery_all_photos_label">همهٔ فایل‌ها</string>
+    <string name="gallery_all_photos_label">فایل‌ها</string> <!-- TODO: machine translated | EN: Files -->
     <string name="gallery_albums_label">آلبوم‌ها</string>
     <string name="gallery_albums_placeholder">اولین آلبوم خود را بسازید</string>
     <string name="gallery_albums_create_title">ایجاد آلبوم</string>

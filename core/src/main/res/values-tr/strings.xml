@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Kasada dosya yok</string>
-    <string name="gallery_all_photos_label">Tüm Dosyalar</string>
+    <string name="gallery_all_photos_label">Dosyalar</string>
     <string name="gallery_albums_label">Albümler</string>
     <string name="gallery_albums_placeholder">İlk albümünüzü oluşturun</string>
     <string name="albums_empty_title">Kasanı düzenle</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

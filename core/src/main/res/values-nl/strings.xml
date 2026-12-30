@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Er zijn geen bestanden in je kluis</string>
-    <string name="gallery_all_photos_label">Alle bestanden</string>
+    <string name="gallery_all_photos_label">Bestanden</string>
     <string name="gallery_albums_label">Albums</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">Maak je eerste album aan</string> <!-- TODO: machine translated | EN: Create your first album -->
     <string name="albums_empty_title">Breng orde in je kluis</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

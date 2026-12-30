@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Não há arquivos em seu cofre</string>
-    <string name="gallery_all_photos_label">Todos os arquivos</string>
+    <string name="gallery_all_photos_label">Arquivos</string>
     <string name="gallery_albums_label">Álbuns</string>
     <string name="gallery_albums_placeholder">Criar seu primeiro álbum</string>
     <string name="albums_empty_title">Organize seu cofre</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
