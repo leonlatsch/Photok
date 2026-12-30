@@ -1,0 +1,7 @@
+- Más espacio para tus fotos: con la nueva navegación, la galería y los álbumes llenan toda la pantalla
+- La foto completa y más de su nombre: los nombres largos ya caben en pantalla completa
+- Títulos de álbum bien visibles, incluso sobre portadas claras
+- Los álbumes nuevos aparecen a la vista al instante
+- Los vídeos responden a cada toque, incluso al abrirse
+- Los archivos mantienen su orden al añadirlos a un álbum
+- Correcciones y mejoras
