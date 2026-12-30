@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Tidak ada file di brankasmu</string>
-    <string name="gallery_all_photos_label">Semua file</string>
+    <string name="gallery_all_photos_label">File</string>
     <string name="gallery_albums_label">Album</string>
     <string name="gallery_albums_placeholder">Buat album pertamamu</string>
     <string name="albums_empty_title">Rapikan brankasmu</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

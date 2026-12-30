@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">Il n\'y a aucun fichier dans votre coffre-fort</string>
-    <string name="gallery_all_photos_label">Tous les fichiers</string>
+    <string name="gallery_all_photos_label">Fichiers</string>
     <string name="gallery_albums_label">Albums</string>
     <string name="gallery_albums_placeholder">Créez votre premier album</string>
     <string name="albums_empty_title">Mettez de l\'ordre dans votre coffre-fort</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

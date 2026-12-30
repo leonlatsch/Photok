@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">آپ کے سیف میں کچھ نہیں ہے</string>
-    <string name="gallery_all_photos_label">تمام فائلیں</string>
+    <string name="gallery_all_photos_label">فائلیں</string>
     <string name="gallery_albums_label">البمز</string>
     <string name="gallery_albums_placeholder">اپنا پہلا البم بنائیں</string>
     <string name="albums_empty_title">اپنے سیف کو ترتیب دیں</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">No hay archivos en tu baúl</string>
-    <string name="gallery_all_photos_label">Todos los archivos</string>
+    <string name="gallery_all_photos_label">Archivos</string>
     <string name="gallery_albums_label">Álbumes</string>
     <string name="gallery_albums_placeholder">Crea tu primer álbum</string>
     <string name="albums_empty_title">Pon orden en tu baúl</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

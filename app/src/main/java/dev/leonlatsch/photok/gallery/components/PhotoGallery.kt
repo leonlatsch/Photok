@@ -25,11 +25,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
@@ -79,6 +77,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.imageviewer.ui.compose.photoSharedElement
+import dev.leonlatsch.photok.main.ui.navigation.MainMenuFabEffect
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.pro.paywall.ui.components.ProGalleryBanner
@@ -87,7 +86,6 @@ import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.transcoding.compose.model.EncryptedImageRequestData
 import dev.leonlatsch.photok.transcoding.compose.rememberEncryptedImagePainter
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
-import dev.leonlatsch.photok.ui.components.MagicFab
 import dev.leonlatsch.photok.ui.components.MultiSelectionMenu
 import dev.leonlatsch.photok.ui.theme.AppTheme
 import dev.leonlatsch.photok.ui.theme.Dimens
@@ -114,7 +112,7 @@ fun PhotoGallery(
     var importMenuBottomSheetVisible by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    // Hide magic fab menu when multi selection active
+    // Hide import menu when multi selection active
     LaunchedEffect(multiSelectionState.isActive.value) {
         if (multiSelectionState.isActive.value) {
             importMenuBottomSheetVisible = false
@@ -130,21 +128,12 @@ fun PhotoGallery(
             gridState = gridState,
         )
 
-        AnimatedVisibility(
-            visible = multiSelectionState.isActive.value.not(),
-            enter = slideInVertically { it },
-            exit = slideOutVertically { it },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(bottom = contentPadding.calculateBottomPadding())
-        ) {
-            MagicFab(
-                label = stringResource(R.string.import_menu_fab_label),
-                onClick = {
-                    importMenuBottomSheetVisible = true
-                }
-            )
-        }
+        MainMenuFabEffect(
+            label = stringResource(R.string.import_menu_fab_label),
+            onClick = {
+                importMenuBottomSheetVisible = true
+            },
+        )
 
         ImportMenuBottomSheet(
             open = importMenuBottomSheetVisible,
@@ -203,9 +192,7 @@ fun PhotoGallery(
         )
 
         MultiSelectionMenu(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = contentPadding.calculateBottomPadding()),
+            modifier = Modifier.align(Alignment.BottomCenter),
             multiSelectionState = multiSelectionState,
         ) {
             DropdownMenuItem(

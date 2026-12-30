@@ -45,6 +45,7 @@ import dev.leonlatsch.photok.gallery.ui.GalleryViewModel
 import dev.leonlatsch.photok.gallery.ui.navigation.GalleryNavigator
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoActionsNavigator
 import dev.leonlatsch.photok.main.ui.StartupSheets
+import dev.leonlatsch.photok.main.ui.navigation.HideMainMenuEffect
 import dev.leonlatsch.photok.main.ui.navigation.LocalMainMenuPadding
 import dev.leonlatsch.photok.main.ui.navigation.ScrollToTopEffect
 import dev.leonlatsch.photok.navigation.LocalNavigator
@@ -129,6 +130,10 @@ fun GalleryScreen(
                 )
 
                 MultiSelectionBackHandler(multiSelectionState)
+
+                if (multiSelectionState.isActive.value) {
+                    HideMainMenuEffect()
+                }
 
                 GalleryContent(
                     uiState = contentUiState,

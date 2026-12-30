@@ -17,11 +17,19 @@
 package dev.leonlatsch.photok.main.ui.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -33,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -77,6 +86,8 @@ private val RoutesWithMenu = listOfNotNull(
     AppRoute.Acknowledgements,
     AppRoute.Imprint,
 )
+
+private val MenuTransformOrigin = TransformOrigin(0.5f, 1f)
 
 @Composable
 fun MainTabsScreen(homeTab: MainTab) {
@@ -127,6 +138,7 @@ fun MainTabsScreen(homeTab: MainTab) {
         TabNavigator(selectedBackStack, rootNavigator)
     }
     val currentRoute = selectedBackStack.lastOrNull()
+    val routeHasMenu = currentRoute in RoutesWithMenu || currentRoute is AppRoute.AlbumDetail
 
     BackHandler(enabled = selectedTab != homeTab && selectedBackStack.size == 1) {
         selectedTab = homeTab
@@ -135,12 +147,15 @@ fun MainTabsScreen(homeTab: MainTab) {
     ExitConfirmationBackHandler(enabled = selectedTab == homeTab && selectedBackStack.size == 1)
 
     val density = LocalDensity.current
+    val motionScheme = MaterialTheme.motionScheme
     var mainMenuHeight by remember { mutableStateOf(0.dp) }
+    val mainMenuState = remember { MainMenuState() }
     val scrollToTopRequests = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
 
     CompositionLocalProvider(
         LocalNavigator provides tabNavigator,
         LocalMainMenuPadding provides PaddingValues(bottom = mainMenuHeight),
+        LocalMainMenuState provides mainMenuState,
         LocalScrollToTopRequests provides scrollToTopRequests,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -159,9 +174,27 @@ fun MainTabsScreen(homeTab: MainTab) {
                 }
             }
 
-            if (currentRoute in RoutesWithMenu || currentRoute is AppRoute.AlbumDetail) {
+            AnimatedVisibility(
+                visible = routeHasMenu && mainMenuState.isVisible,
+                enter = slideInVertically(motionScheme.defaultSpatialSpec()) { it / 2 } +
+                    scaleIn(
+                        animationSpec = motionScheme.defaultSpatialSpec(),
+                        initialScale = 0.7f,
+                        transformOrigin = MenuTransformOrigin,
+                    ) +
+                    fadeIn(motionScheme.defaultEffectsSpec()),
+                exit = slideOutVertically(motionScheme.defaultSpatialSpec()) { it / 2 } +
+                    scaleOut(
+                        animationSpec = motionScheme.defaultSpatialSpec(),
+                        targetScale = 0.7f,
+                        transformOrigin = MenuTransformOrigin,
+                    ) +
+                    fadeOut(motionScheme.fastEffectsSpec()),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
                 MainMenu(
                     selectedTab = selectedTab,
+                    fab = mainMenuState.fab,
                     onTabClicked = { tab ->
                         if (tab == selectedTab && selectedBackStack.size > 1) {
                             popToRoot(selectedBackStack)
@@ -171,11 +204,9 @@ fun MainTabsScreen(homeTab: MainTab) {
                             selectedTab = tab
                         }
                     },
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .onSizeChanged { size ->
-                            mainMenuHeight = with(density) { size.height.toDp() }
-                        },
+                    modifier = Modifier.onSizeChanged { size ->
+                        mainMenuHeight = with(density) { size.height.toDp() }
+                    },
                 )
             }
         }

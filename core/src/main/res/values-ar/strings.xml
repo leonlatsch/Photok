@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">لا توجد ملفات في خزنتك </string>
-    <string name="gallery_all_photos_label">كل الملفات </string>
+    <string name="gallery_all_photos_label">الملفات</string>
     <string name="gallery_albums_label">ألبومات</string> <!-- TODO: machine translated | EN: Albums -->
     <string name="gallery_albums_placeholder">أنشئ أول ألبوم لك</string> <!-- TODO: machine translated | EN: Create your first album -->
     <string name="albums_empty_title">رتّب خزنتك</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

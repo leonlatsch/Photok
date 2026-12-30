@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">В вашем сейфе нет файлов</string>
-    <string name="gallery_all_photos_label">Все файлы</string>
+    <string name="gallery_all_photos_label">Файлы</string>
     <string name="gallery_albums_label">Альбомы</string>
     <string name="gallery_albums_placeholder">Создайте ваш первый альбом</string>
     <string name="albums_empty_title">Наведите порядок в сейфе</string> <!-- TODO: machine translated | EN: Bring order to your safe -->

@@ -78,7 +78,7 @@
 
     <!-- GALLERY -->
     <string name="gallery_placeholder">In deinem Safe sind kein Dateien</string>
-    <string name="gallery_all_photos_label">Alle Dateien</string>
+    <string name="gallery_all_photos_label">Dateien</string>
     <string name="gallery_albums_label">Alben</string>
     <string name="gallery_albums_placeholder">Erstelle dein erstes Album</string>
     <string name="albums_empty_title">Bring Ordnung in deinen Safe</string>
