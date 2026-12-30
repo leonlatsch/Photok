@@ -302,12 +302,11 @@ fun ImageViewerScreen(
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 1,
-            // Video uses a SurfaceView for HDR, which ignores the alpha of a graphics layer but follows its scale.
+            // Video uses a SurfaceView for HDR, which ignores the alpha of a graphics layer but follows its translation.
+            // Don't hide it with a scale of 0: a touch during that time breaks all later touches in the layer.
             modifier = Modifier.graphicsLayer {
-                val visibility = if (drawTransitionImage) 0f else 1f
-                alpha = visibility
-                scaleX = visibility
-                scaleY = visibility
+                alpha = if (drawTransitionImage) 0f else 1f
+                translationX = if (drawTransitionImage) size.width else 0f
             },
         ) { pageIndex ->
             val item = uiState.items[pageIndex]
