@@ -26,11 +26,15 @@ import org.junit.Test
 class PhotoNameValidatorTest {
 
     @Test
-    fun `accepts lowercase ascii base names`() {
+    fun `accepts names with spaces and unicode characters`() {
         assertTrue(PhotoNameValidator.isValidBaseName("a"))
         assertTrue(PhotoNameValidator.isValidBaseName("abc123"))
         assertTrue(PhotoNameValidator.isValidBaseName("my-photo_1"))
         assertTrue(PhotoNameValidator.isValidBaseName("1234567890123456789"))
+        assertTrue(PhotoNameValidator.isValidBaseName("My Photo"))
+        assertTrue(PhotoNameValidator.isValidBaseName("foto-äöü"))
+        assertTrue(PhotoNameValidator.isValidBaseName("صورة"))
+        assertTrue(PhotoNameValidator.isValidBaseName("照片"))
     }
 
     @Test
@@ -39,17 +43,14 @@ class PhotoNameValidatorTest {
     }
 
     @Test
-    fun `rejects names longer than 19 characters`() {
-        assertFalse(PhotoNameValidator.isValidBaseName("12345678901234567890"))
+    fun `rejects name containing slash`() {
+        assertFalse(PhotoNameValidator.isValidBaseName("a/b"))
+        assertFalse(PhotoNameValidator.isValidBaseName("a/"))
     }
 
     @Test
-    fun `rejects uppercase and non ascii characters`() {
-        assertFalse(PhotoNameValidator.isValidBaseName("ABC"))
-        assertFalse(PhotoNameValidator.isValidBaseName("foo bar"))
-        assertFalse(PhotoNameValidator.isValidBaseName("foo.bar"))
-        assertFalse(PhotoNameValidator.isValidBaseName("foo/bar"))
-        assertFalse(PhotoNameValidator.isValidBaseName("foto-ä"))
+    fun `sanitizeBaseName trims and preserves case`() {
+        assertEquals("My Photo", PhotoNameValidator.sanitizeBaseName("  My Photo  "))
     }
 
     @Test

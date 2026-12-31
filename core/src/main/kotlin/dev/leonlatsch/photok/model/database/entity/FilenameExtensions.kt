@@ -58,3 +58,13 @@ val PhotoType.dotFileExtension: String
     } else {
         "." + this.fileExtension
     }
+
+fun PhotoType.baseName(fileName: String): String {
+    val extension = dotFileExtension
+    if (extension.isEmpty()) return fileName
+    return if (fileName.endsWith(extension, ignoreCase = true)) {
+        fileName.dropLast(extension.length)
+    } else {
+        fileName
+    }
+}

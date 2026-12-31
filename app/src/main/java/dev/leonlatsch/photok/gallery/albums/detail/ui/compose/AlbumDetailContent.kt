@@ -38,18 +38,13 @@ import dev.leonlatsch.photok.gallery.components.MultiSelectionState
 import dev.leonlatsch.photok.gallery.components.PhotoGallery
 import dev.leonlatsch.photok.gallery.components.PhotoTile
 import dev.leonlatsch.photok.gallery.components.rememberMultiSelectionState
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.ui.theme.AppTheme
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 
 @Composable
 fun AlbumDetailContent(
     uiState: AlbumDetailUiState,
     handleUiEvent: (AlbumDetailUiEvent) -> Unit,
-    renameErrors: Flow<ImageViewerRenameError>,
-    renameSuccesses: Flow<Unit>,
     multiSelectionState: MultiSelectionState,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
@@ -77,8 +72,6 @@ fun AlbumDetailContent(
                 handleUiEvent(AlbumDetailUiEvent.OnRename(photo, newName))
             }
         },
-        renameErrors = renameErrors,
-        renameSuccesses = renameSuccesses,
         onDelete = {
             handleUiEvent(
                 AlbumDetailUiEvent.OnDelete(
@@ -186,8 +179,6 @@ private fun AlbumsDetailScreenPreview() {
                 )
             ),
             handleUiEvent = {},
-            renameErrors = flowOf(),
-            renameSuccesses = flowOf(),
             multiSelectionState = rememberMultiSelectionState(items = emptyList()),
         )
     }

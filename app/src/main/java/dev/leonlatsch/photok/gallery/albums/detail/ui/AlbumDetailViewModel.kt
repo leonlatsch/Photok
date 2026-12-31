@@ -33,9 +33,7 @@ import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.DeletePhotos
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.ExportPhotos
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.OpenPhoto
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.model.database.entity.Photo
-import dev.leonlatsch.photok.model.repositories.PhotoRenameResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
@@ -72,12 +70,6 @@ class AlbumDetailViewModel @AssistedInject constructor(
 
     private val photoActionsChannel = Channel<PhotoAction>(Channel.UNLIMITED)
     val photoActions = photoActionsChannel.receiveAsFlow()
-
-    private val renameErrors = Channel<ImageViewerRenameError>(Channel.BUFFERED)
-    val renameErrorEvents = renameErrors.receiveAsFlow()
-
-    private val renameSuccesses = Channel<Unit>(Channel.BUFFERED)
-    val renameSuccessEvents = renameSuccesses.receiveAsFlow()
 
     val uiState = combine(
         albumFlow,
@@ -201,12 +193,7 @@ class AlbumDetailViewModel @AssistedInject constructor(
 
     private fun onRenamePhoto(photo: Photo, newName: String) {
         viewModelScope.launch {
-            val result = photoRepository.rename(photo, newName)
-            when (result) {
-                PhotoRenameResult.InvalidName -> renameErrors.send(ImageViewerRenameError.InvalidName)
-                PhotoRenameResult.DuplicateName -> renameErrors.send(ImageViewerRenameError.DuplicateName)
-                PhotoRenameResult.Success -> renameSuccesses.send(Unit)
-            }
+            photoRepository.rename(photo, newName)
         }
     }
 

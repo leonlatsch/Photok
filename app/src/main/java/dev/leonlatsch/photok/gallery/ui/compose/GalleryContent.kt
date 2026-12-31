@@ -36,20 +36,15 @@ import dev.leonlatsch.photok.gallery.components.PhotoTile
 import dev.leonlatsch.photok.gallery.components.rememberMultiSelectionState
 import dev.leonlatsch.photok.gallery.ui.GalleryUiEvent
 import dev.leonlatsch.photok.gallery.ui.GalleryUiState
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.model.database.entity.PhotoType
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.ui.theme.AppTheme
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
 import java.util.UUID
 
 @Composable
 fun GalleryContent(
     uiState: GalleryUiState.Content,
     handleUiEvent: (GalleryUiEvent) -> Unit,
-    renameErrors: Flow<ImageViewerRenameError>,
-    renameSuccesses: Flow<Unit>,
     multiSelectionState: MultiSelectionState,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
@@ -80,8 +75,6 @@ fun GalleryContent(
                 )
             }
         },
-        renameErrors = renameErrors,
-        renameSuccesses = renameSuccesses,
         onDelete = {
             handleUiEvent(
                 GalleryUiEvent.OnDelete(
@@ -138,8 +131,6 @@ fun GalleryContentPreview() {
                 sort = SortConfig.Gallery.default,
             ),
             handleUiEvent = {},
-            renameErrors = flowOf(),
-            renameSuccesses = flowOf(),
             multiSelectionState = rememberMultiSelectionState(items = emptyList())
         )
     }

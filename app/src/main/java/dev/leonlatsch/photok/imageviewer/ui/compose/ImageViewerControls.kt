@@ -69,16 +69,15 @@ import androidx.compose.ui.unit.sp
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.gallery.components.AlbumPickerDialog
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiEvent
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiState
+import dev.leonlatsch.photok.model.database.entity.baseName
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
 import dev.leonlatsch.photok.ui.components.RoundedDropdownMenu
 import dev.leonlatsch.photok.ui.theme.Dimens
 import dev.leonlatsch.photok.uicomponnets.Dialogs
-import kotlinx.coroutines.flow.Flow
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -87,7 +86,6 @@ fun ImageViewerControls(
     currentItem: ImageViewerItem?,
     uiState: ImageViewerUiState,
     handleUiEvent: (ImageViewerUiEvent) -> Unit,
-    renameErrors: Flow<ImageViewerRenameError>,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -314,8 +312,7 @@ fun ImageViewerControls(
 
         RenamePhotoDialog(
             show = uiState.inputs.currentDialog == ImageViewerUiState.Dialog.Rename,
-            suggestedBaseName = uiState.inputs.renameSuggestedBaseName,
-            renameErrors = renameErrors,
+            currentName = currentItem?.photo?.let { it.type.baseName(it.fileName) }.orEmpty(),
             onDismissRequest = {
                 handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
             },
@@ -537,7 +534,7 @@ private fun MoreMenu(
             },
             photo = item.photo,
             onRename = {
-                handleUiEvent(ImageViewerUiEvent.ShowRename(item))
+                handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(ImageViewerUiState.Dialog.Rename))
             },
         )
     }

@@ -43,16 +43,8 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
-import java.security.SecureRandom
 import java.util.UUID
 import javax.inject.Inject
-
-
-sealed interface PhotoRenameResult {
-    data object Success : PhotoRenameResult
-    data object InvalidName : PhotoRenameResult
-    data object DuplicateName : PhotoRenameResult
-}
 
 /**
  * Repository for [Photo].
@@ -122,43 +114,15 @@ class PhotoRepository @Inject constructor(
 
     suspend fun getAllUuids() = photoDao.getAllUuids()
 
-    suspend fun rename(photo: Photo, baseName: String): PhotoRenameResult {
+    suspend fun rename(photo: Photo, baseName: String) {
         val base = PhotoNameValidator.sanitizeBaseName(baseName)
-        if (!PhotoNameValidator.isValidBaseName(base)) {
-            return PhotoRenameResult.InvalidName
-        }
 
+        // trim the base name so that the length of file name is good
         val extension = photo.type.dotFileExtension
-        val newFileName = (base + extension)
-            .take(Photo.MAX_FILENAME_LENGTH)
-
-        if (photoDao.countByFileNameIgnoreCase(newFileName, photo.uuid, photo.type) > 0) {
-            return PhotoRenameResult.DuplicateName
-        }
+        val maxBaseLength = Photo.MAX_FILENAME_LENGTH - extension.length
+        val newFileName = base.take(maxBaseLength) + extension
 
         photoDao.updateFileName(photo.uuid, newFileName)
-        return PhotoRenameResult.Success
-    }
-
-    suspend fun suggestUniqueBaseName(photoType: PhotoType): String {
-        val extension = photoType.dotFileExtension
-        while (true) {
-            val candidate = randomBaseName()
-            if (photoDao.countByFileNameIgnoreCase(candidate + extension, "", photoType) == 0) {
-                return candidate
-            }
-        }
-    }
-
-    private fun randomBaseName(): String {
-        val alphabet = RENAME_ALPHABET
-        val random = SecureRandom()
-
-        return buildString(RENAME_LENGTH) {
-            repeat(RENAME_LENGTH) {
-                append(alphabet[random.nextInt(alphabet.length)])
-            }
-        }
     }
 
     // endregion
@@ -377,6 +341,3 @@ class PhotoRepository @Inject constructor(
 }
 
 private fun Photo.withCappedFileName() = copy(fileName = fileName.take(Photo.MAX_FILENAME_LENGTH))
-
-private const val RENAME_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789-_"
-private const val RENAME_LENGTH = 8

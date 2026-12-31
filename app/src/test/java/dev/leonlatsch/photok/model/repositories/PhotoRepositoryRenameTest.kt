@@ -29,10 +29,8 @@ import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.settings.data.Config
 import io.mockk.coEvery
 import io.mockk.coVerify
-import io.mockk.coVerifySequence
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
@@ -74,45 +72,33 @@ class PhotoRepositoryRenameTest {
     }
 
     @Test
-    fun `rename returns Success and persists lowercased name with extension`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 0
+    fun `rename persists name with extension`() = runTest {
+        repository.rename(photo, baseName = "NEW_Photo")
 
-        val result = repository.rename(photo, baseName = "NEW_Photo")
-
-        assertEquals(PhotoRenameResult.Success, result)
-        coVerifySequence {
-            photoDao.countByFileNameIgnoreCase("new_photo.png", photo.uuid, photo.type)
-            photoDao.updateFileName(photo.uuid, "new_photo.png")
-        }
+        coVerify { photoDao.updateFileName(photo.uuid, "NEW_Photo.png") }
     }
 
     @Test
     fun `rename trims surrounding whitespace`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 0
-
         repository.rename(photo, baseName = "  new_photo  ")
 
         coVerify { photoDao.updateFileName(photo.uuid, "new_photo.png") }
     }
 
     @Test
-    fun `rename returns InvalidName for blank base name`() = runTest {
-        val result = repository.rename(photo, baseName = " ")
+    fun `rename preserves spaces and non ascii characters`() = runTest {
+        repository.rename(photo, baseName = "Mein Foto äöü 照片")
 
-        assertEquals(PhotoRenameResult.InvalidName, result)
-        coVerify(exactly = 0) {
-            photoDao.countByFileNameIgnoreCase(any(), any(), any())
-            photoDao.updateFileName(any(), any())
-        }
+        coVerify { photoDao.updateFileName(photo.uuid, "Mein Foto äöü 照片.png") }
     }
 
     @Test
-    fun `rename returns DuplicateName when name already exists`() = runTest {
-        coEvery { photoDao.countByFileNameIgnoreCase(any(), any(), any()) } returns 1
+    fun `rename truncates base name so full name stays within max length`() = runTest {
+        val longBaseName = "a".repeat(Photo.MAX_FILENAME_LENGTH)
 
-        val result = repository.rename(photo, baseName = "new_photo")
+        repository.rename(photo, baseName = longBaseName)
 
-        assertEquals(PhotoRenameResult.DuplicateName, result)
-        coVerify(exactly = 0) { photoDao.updateFileName(any(), any()) }
+        val expectedBaseName = "a".repeat(Photo.MAX_FILENAME_LENGTH - ".png".length)
+        coVerify { photoDao.updateFileName(photo.uuid, "$expectedBaseName.png") }
     }
 }

@@ -32,22 +32,18 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.model.database.entity.Photo
-import dev.leonlatsch.photok.model.database.entity.PhotoType
-import dev.leonlatsch.photok.model.repositories.PhotoRenameResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.settings.data.Config
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
 import dev.leonlatsch.photok.transcoding.data.AesCbcRandomAccessDataSource
 import dev.leonlatsch.photok.uicomponnets.bindings.ObservableViewModel
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -69,13 +65,7 @@ sealed interface ImageViewerUiEvent {
     data object ToggleShowControls : ImageViewerUiEvent
     data object ToggleMuteVideoPlayer : ImageViewerUiEvent
     data class UpdateCurrentDialog(val newValue: ImageViewerUiState.Dialog?) : ImageViewerUiEvent
-    data class ShowRename(val item: ImageViewerItem) : ImageViewerUiEvent
     data class ConfirmRename(val item: ImageViewerItem, val baseName: String) : ImageViewerUiEvent
-}
-
-sealed interface ImageViewerRenameError {
-    data object InvalidName : ImageViewerRenameError
-    data object DuplicateName : ImageViewerRenameError
 }
 
 data class ImageViewerUiState(
@@ -90,7 +80,6 @@ data class ImageViewerUiState(
     data class Inputs(
         val showControls: Boolean = false,
         val currentDialog: Dialog? = null,
-        val renameSuggestedBaseName: String? = null,
     )
 
     enum class Dialog {
@@ -118,9 +107,6 @@ class ImageViewerViewModel @AssistedInject constructor(
 ) : ObservableViewModel(app) {
 
     private val inputs = MutableStateFlow(ImageViewerUiState.Inputs())
-
-    private val renameErrors = Channel<ImageViewerRenameError>(Channel.BUFFERED)
-    val renameErrorEvents = renameErrors.receiveAsFlow()
 
     val uiState = combine(
         createPhotosFlow(),
@@ -189,29 +175,10 @@ class ImageViewerViewModel @AssistedInject constructor(
                 it.copy(currentDialog = event.newValue)
             }
 
-            is ImageViewerUiEvent.ShowRename -> viewModelScope.launch {
-                val photoType = if (event.item?.photo != null) {
-                    event.item.photo.type
-                } else {
-                    PhotoType.UNDEFINED
-                }
-                val suggestedBaseName = photoRepository.suggestUniqueBaseName(photoType)
-                inputs.update {
-                    it.copy(
-                        currentDialog = ImageViewerUiState.Dialog.Rename,
-                        renameSuggestedBaseName = suggestedBaseName,
-                    )
-                }
-            }
-
             is ImageViewerUiEvent.ConfirmRename -> viewModelScope.launch {
-                when (photoRepository.rename(event.item.photo, event.baseName)) {
-                    PhotoRenameResult.Success -> inputs.update {
-                        it.copy(currentDialog = null)
-                    }
-
-                    PhotoRenameResult.InvalidName -> renameErrors.send(ImageViewerRenameError.InvalidName)
-                    PhotoRenameResult.DuplicateName -> renameErrors.send(ImageViewerRenameError.DuplicateName)
+                photoRepository.rename(event.item.photo, event.baseName)
+                inputs.update {
+                    it.copy(currentDialog = null)
                 }
             }
 

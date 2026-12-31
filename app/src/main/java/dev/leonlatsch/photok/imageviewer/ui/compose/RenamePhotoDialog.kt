@@ -47,108 +47,78 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import dev.leonlatsch.photok.R
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
-import dev.leonlatsch.photok.ui.ObserveAsEvents
+import dev.leonlatsch.photok.model.domain.PhotoNameValidator
 import dev.leonlatsch.photok.ui.theme.AppTheme
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
 
 @Composable
 fun RenamePhotoDialog(
     show: Boolean,
-    suggestedBaseName: String?,
-    renameErrors: Flow<ImageViewerRenameError>,
+    currentName: String,
     onDismissRequest: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
-    if (!show) return
+    val focusRequester = remember { FocusRequester() }
 
-    val focusRequester = remember {
-        FocusRequester()
-    }
+    if (show) {
+        LaunchedEffect(Unit) {
+            focusRequester.requestFocus()
+        }
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-
-    var baseName by remember(suggestedBaseName) {
-        mutableStateOf(suggestedBaseName.orEmpty())
-    }
-    var error by remember { mutableStateOf<ImageViewerRenameError?>(null) }
-    var submitting by remember { mutableStateOf(false) }
-
-    ObserveAsEvents(renameErrors) { renameError ->
-        error = renameError
-        submitting = false
-    }
-
-    Dialog(onDismissRequest = onDismissRequest) {
-        Card(
-            shape = MaterialTheme.shapes.extraLarge,
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(16.dp),
+        Dialog(onDismissRequest = onDismissRequest) {
+            Card(
+                shape = MaterialTheme.shapes.extraLarge,
             ) {
-                Text(
-                    stringResource(R.string.view_photo_rename_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(16.dp),
+                ) {
+                    var baseName by remember { mutableStateOf(currentName) }
 
-                OutlinedTextField(
-                    value = baseName,
-                    onValueChange = {
-                        baseName = it.lowercase()
-                        error = null
-                    },
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.None,
-                        autoCorrectEnabled = false,
-                        keyboardType = KeyboardType.Ascii,
-                        imeAction = ImeAction.Done,
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onDone = {
-                            if (baseName.isNotEmpty() && !submitting) {
-                                submitting = true
-                                onConfirm(baseName)
-                            }
-                        }
-                    ),
-                    maxLines = 1,
-                    isError = error != null,
-                    modifier = Modifier.focusRequester(focusRequester),
-                )
-
-                error?.let {
                     Text(
-                        text = stringResource(
-                            when (it) {
-                                ImageViewerRenameError.InvalidName -> R.string.view_photo_rename_invalid
-                                ImageViewerRenameError.DuplicateName -> R.string.view_photo_rename_duplicate
+                        stringResource(R.string.view_photo_rename_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+
+                    OutlinedTextField(
+                        value = baseName,
+                        onValueChange = { baseName = it },
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Words,
+                            autoCorrect = true,
+                            keyboardType = KeyboardType.Text,
+                            imeAction = ImeAction.Done,
+                        ),
+                        keyboardActions = KeyboardActions(
+                            onDone = {
+                                val trimmed = baseName.trim()
+                                if (PhotoNameValidator.isValidBaseName(trimmed)) {
+                                    onDismissRequest()
+                                    onConfirm(trimmed)
+                                }
                             }
                         ),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        modifier = Modifier.focusRequester(focusRequester),
                     )
-                }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    TextButton(onClick = onDismissRequest) {
-                        Text(stringResource(R.string.common_cancel))
-                    }
-                    Button(
-                        onClick = {
-                            submitting = true
-                            onConfirm(baseName)
-                        },
-                        enabled = baseName.isNotEmpty() && !submitting,
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(stringResource(R.string.common_rename))
+                        TextButton(onClick = onDismissRequest) {
+                            Text(stringResource(R.string.common_cancel))
+                        }
+                        Button(
+                            onClick = {
+                                val trimmed = baseName.trim()
+                                onDismissRequest()
+                                onConfirm(trimmed)
+                            },
+                            enabled = PhotoNameValidator.isValidBaseName(baseName.trim()),
+                        ) {
+                            Text(stringResource(R.string.common_rename))
+                        }
                     }
                 }
             }
@@ -162,8 +132,7 @@ private fun RenamePhotoDialogPreview() {
     AppTheme {
         RenamePhotoDialog(
             show = true,
-            suggestedBaseName = "abc12345",
-            renameErrors = emptyFlow(),
+            currentName = "my photo",
             onDismissRequest = {},
             onConfirm = {},
         )

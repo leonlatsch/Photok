@@ -24,9 +24,7 @@ import dev.leonlatsch.photok.gallery.components.ImportChoice
 import dev.leonlatsch.photok.gallery.components.PhotoTile
 import dev.leonlatsch.photok.gallery.ui.navigation.GalleryNavigationEvent
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction
-import dev.leonlatsch.photok.imageviewer.ui.ImageViewerRenameError
 import dev.leonlatsch.photok.model.repositories.ImportSource
-import dev.leonlatsch.photok.model.repositories.PhotoRenameResult
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
@@ -68,12 +66,6 @@ class GalleryViewModel @Inject constructor(
 
     private val eventsChannel = Channel<GalleryNavigationEvent>(Channel.UNLIMITED)
     val eventsFlow = eventsChannel.receiveAsFlow()
-
-    private val renameErrors = Channel<ImageViewerRenameError>(Channel.BUFFERED)
-    val renameErrorEvents = renameErrors.receiveAsFlow()
-
-    private val renameSuccesses = Channel<Unit>(Channel.BUFFERED)
-    val renameSuccessEvents = renameSuccesses.receiveAsFlow()
 
     private val photoActionsChannel = Channel<PhotoAction>(Channel.UNLIMITED)
     val photoActions = photoActionsChannel.receiveAsFlow()
@@ -118,12 +110,7 @@ class GalleryViewModel @Inject constructor(
     private fun onRenameSelectedItem(photoId: String, newName: String) {
         val photo = photosFlow.value.firstOrNull { it.uuid == photoId } ?: return
         viewModelScope.launch {
-            val result = photoRepository.rename(photo, newName)
-            when (result) {
-                PhotoRenameResult.InvalidName -> renameErrors.send(ImageViewerRenameError.InvalidName)
-                PhotoRenameResult.DuplicateName -> renameErrors.send(ImageViewerRenameError.DuplicateName)
-                PhotoRenameResult.Success -> renameSuccesses.send(Unit)
-            }
+            photoRepository.rename(photo, newName)
         }
     }
 

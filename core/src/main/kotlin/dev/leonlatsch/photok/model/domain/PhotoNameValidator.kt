@@ -17,9 +17,13 @@
 package dev.leonlatsch.photok.model.domain
 
 object PhotoNameValidator {
-    private val VALID = Regex("^[a-z0-9-_]{1,19}$")
 
-    fun isValidBaseName(base: String): Boolean = VALID.matches(base)
+    fun isValidBaseName(base: String): Boolean {
+        if (base.isEmpty()) {
+            return false
+        }
+        return !base.contains('/')
+    }
 
-    fun sanitizeBaseName(base: String): String = base.trim().lowercase()
+    fun sanitizeBaseName(base: String): String = base.trim()
 }
