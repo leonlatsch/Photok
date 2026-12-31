@@ -121,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">已停用循環播放</string> <!-- TODO: machine translated | EN: Looping disabled -->
     <string name="view_photo_loop_video_enabled">已啟用循環播放</string> <!-- TODO: machine translated | EN: Looping enabled -->
     <string name="view_photo_video_playback_speed">播放速度</string> <!-- TODO: machine translated | EN: Playback speed -->
+    <string name="view_photo_rename_title">重新命名照片</string> <!-- TODO: machine translated | EN: Rename photo -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">設定</string> <!-- TODO: machine translated | EN: Settings -->

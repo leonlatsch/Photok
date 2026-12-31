@@ -66,6 +66,15 @@ fun GalleryContent(
                 )
             )
         },
+        onRename = { photo, newName ->
+            run {
+                handleUiEvent(
+                    GalleryUiEvent.OnRename(
+                        photo, newName
+                    )
+                )
+            }
+        },
         onDelete = {
             handleUiEvent(
                 GalleryUiEvent.OnDelete(

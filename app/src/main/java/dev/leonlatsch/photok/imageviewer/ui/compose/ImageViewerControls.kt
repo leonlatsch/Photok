@@ -72,6 +72,7 @@ import dev.leonlatsch.photok.gallery.components.AlbumPickerDialog
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerItem
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiEvent
 import dev.leonlatsch.photok.imageviewer.ui.ImageViewerUiState
+import dev.leonlatsch.photok.model.database.entity.baseName
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.settings.ui.compose.LocalConfig
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
@@ -311,6 +312,24 @@ fun ImageViewerControls(
                 handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
             },
         )
+
+        RenamePhotoDialog(
+            show = uiState.inputs.currentDialog == ImageViewerUiState.Dialog.Rename,
+            currentName = currentItem?.photo?.let { it.type.baseName(it.fileName) }.orEmpty(),
+            onDismissRequest = {
+                handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
+            },
+            onConfirm = { baseName ->
+                currentItem?.let {
+                    handleUiEvent(
+                        ImageViewerUiEvent.ConfirmRename(
+                            item = it,
+                            baseName = baseName,
+                        )
+                    )
+                }
+            },
+        )
     }
 }
 
@@ -510,13 +529,16 @@ private fun MoreMenu(
         )
     }
 
-    currentItem?.let {
+    currentItem?.let { item ->
         ImageDetailsSheet(
             visible = uiState.inputs.currentDialog == ImageViewerUiState.Dialog.DetailsSheet,
             onDismissRequest = {
                 handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(null))
             },
-            photo = it.photo
+            photo = item.photo,
+            onRename = {
+                handleUiEvent(ImageViewerUiEvent.UpdateCurrentDialog(ImageViewerUiState.Dialog.Rename))
+            },
         )
     }
 }

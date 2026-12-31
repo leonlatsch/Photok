@@ -76,9 +76,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.leonlatsch.photok.R
+import dev.leonlatsch.photok.imageviewer.ui.compose.RenamePhotoDialog
 import dev.leonlatsch.photok.imageviewer.ui.compose.photoSharedElement
 import dev.leonlatsch.photok.main.ui.navigation.MainMenuFabEffect
 import dev.leonlatsch.photok.model.database.entity.PhotoType
+import dev.leonlatsch.photok.model.database.entity.baseName
 import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.pro.paywall.ui.components.ProGalleryBanner
 import dev.leonlatsch.photok.pro.paywall.ui.components.isProGalleryBannerVisible
@@ -101,6 +103,7 @@ fun PhotoGallery(
     multiSelectionState: MultiSelectionState,
     onOpenPhoto: (PhotoTile) -> Unit,
     onExport: (Uri?) -> Unit,
+    onRename: (String, String) -> Unit,
     onDelete: () -> Unit,
     onImportChoice: (ImportChoice) -> Unit,
     additionalMultiSelectionActions: @Composable (ColumnScope.() -> Unit),
@@ -144,6 +147,10 @@ fun PhotoGallery(
             albumName = albumName,
         )
 
+        var showRenameDialog by remember {
+            mutableStateOf(false)
+        }
+
         var showDeleteConfirmationDialog by remember {
             mutableStateOf(false)
         }
@@ -171,6 +178,23 @@ fun PhotoGallery(
             onConfirm = {
                 onDelete()
                 multiSelectionState.cancelSelection()
+            }
+        )
+
+        val renameTarget = multiSelectionState.selectedItems.value.firstOrNull()
+            ?.let { uuid -> photos.firstOrNull { it.uuid == uuid } }
+
+        RenamePhotoDialog(
+            show = showRenameDialog,
+            currentName = renameTarget?.let { it.type.baseName(it.fileName) }.orEmpty(),
+            onConfirm = { baseName ->
+                multiSelectionState.selectedItems.value.firstOrNull()?.let { photo ->
+                    onRename(photo, baseName)
+                    multiSelectionState.cancelSelection()
+                }
+            },
+            onDismissRequest = {
+                showRenameDialog = false
             }
         )
 
@@ -208,6 +232,21 @@ fun PhotoGallery(
                     multiSelectionState.dismissMore()
                 },
             )
+            if (multiSelectionState.selectedItems.value.size == 1) {
+                DropdownMenuItem(
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_edit),
+                            contentDescription = null,
+                        )
+                    },
+                    text = { Text(stringResource(R.string.common_rename)) },
+                    onClick = {
+                        showRenameDialog = true
+                        multiSelectionState.dismissMore()
+                    },
+                )
+            }
             DropdownMenuItem(
                 leadingIcon = {
                     Icon(
@@ -461,7 +500,7 @@ private fun GalleryPhotoTile(
             visible = multiSelectionActive && selected,
             enter = scaleIn(),
             exit = scaleOut(),
-            ) {
+        ) {
             Icon(
                 painter = painterResource(R.drawable.ic_check_circle),
                 contentDescription = null,
@@ -496,6 +535,9 @@ private fun PhotoGridPreview() {
                     allItems = listOf("1", "2", "3"),
                 ),
                 onOpenPhoto = {},
+                onRename = {
+                    photo, newName -> run {}
+                },
                 onDelete = {},
                 onExport = {},
                 onImportChoice = {},
@@ -528,6 +570,9 @@ private fun PhotoGridPreviewWithSelection() {
                     selectItem("3")
                 },
                 onOpenPhoto = {},
+                onRename = {
+                    photo, newName -> run {}
+                },
                 onDelete = {},
                 onExport = {},
                 onImportChoice = {},

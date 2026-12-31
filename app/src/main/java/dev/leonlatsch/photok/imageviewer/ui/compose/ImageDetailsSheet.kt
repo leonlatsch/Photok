@@ -22,10 +22,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +63,7 @@ fun ImageDetailsSheet(
     visible: Boolean,
     onDismissRequest: () -> Unit,
     photo: Photo,
+    onRename: () -> Unit,
 ) {
 
     val dateFormat = remember {
@@ -151,6 +154,13 @@ fun ImageDetailsSheet(
                 }
 
                 Spacer(Modifier.height(Dimens.spacingLarge))
+
+                Button(
+                    onClick = onRename,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.common_rename))
+                }
             }
         }
     }
@@ -207,6 +217,7 @@ private fun Preview() {
                     size = 512L,
                     lastModified = System.currentTimeMillis() - 23942334234L,
                 ),
+                onRename = {},
             )
         }
     }

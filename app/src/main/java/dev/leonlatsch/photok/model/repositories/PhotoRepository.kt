@@ -26,6 +26,8 @@ import dev.leonlatsch.photok.model.database.dao.AlbumDao
 import dev.leonlatsch.photok.model.database.dao.PhotoDao
 import dev.leonlatsch.photok.model.database.entity.Photo
 import dev.leonlatsch.photok.model.database.entity.PhotoType
+import dev.leonlatsch.photok.model.database.entity.dotFileExtension
+import dev.leonlatsch.photok.model.domain.PhotoNameValidator
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.model.io.ThumbnailFiles
 import dev.leonlatsch.photok.other.extensions.empty
@@ -43,7 +45,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.util.UUID
 import javax.inject.Inject
-
 
 /**
  * Repository for [Photo].
@@ -112,6 +113,17 @@ class PhotoRepository @Inject constructor(
     fun observeCount() = photoDao.observeCount()
 
     suspend fun getAllUuids() = photoDao.getAllUuids()
+
+    suspend fun rename(photo: Photo, baseName: String) {
+        val base = PhotoNameValidator.sanitizeBaseName(baseName)
+
+        // trim the base name so that the length of file name is good
+        val extension = photo.type.dotFileExtension
+        val maxBaseLength = Photo.MAX_FILENAME_LENGTH - extension.length
+        val newFileName = base.take(maxBaseLength) + extension
+
+        photoDao.updateFileName(photo.uuid, newFileName)
+    }
 
     // endregion
 

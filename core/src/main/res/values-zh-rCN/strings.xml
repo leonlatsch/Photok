@@ -121,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">禁用了循环播放</string>
     <string name="view_photo_loop_video_enabled">启用了循环播放</string>
     <string name="view_photo_video_playback_speed">播放速度</string>
+    <string name="view_photo_rename_title">重命名照片</string>
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">设置</string>

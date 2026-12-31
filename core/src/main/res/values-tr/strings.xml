@@ -121,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">Döngü kapalı</string>
     <string name="view_photo_loop_video_enabled">Döngü açık</string>
     <string name="view_photo_video_playback_speed">Oynatma hızı</string>
+    <string name="view_photo_rename_title">Fotoğrafı yeniden adlandır</string> <!-- TODO: machine translated | EN: Rename photo -->
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Ayarlar</string>
 

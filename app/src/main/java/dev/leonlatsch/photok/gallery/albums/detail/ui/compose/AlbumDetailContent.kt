@@ -67,6 +67,11 @@ fun AlbumDetailContent(
                 )
             )
         },
+        onRename = {
+            photo, newName -> run {
+                handleUiEvent(AlbumDetailUiEvent.OnRename(photo, newName))
+            }
+        },
         onDelete = {
             handleUiEvent(
                 AlbumDetailUiEvent.OnDelete(

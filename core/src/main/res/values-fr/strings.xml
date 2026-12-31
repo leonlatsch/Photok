@@ -121,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">Affichage en boucle désactivé</string>
     <string name="view_photo_loop_video_enabled">Affichage en boucle activé</string>
     <string name="view_photo_video_playback_speed">Vitesse de lecture</string>
+    <string name="view_photo_rename_title">Renommer la photo</string> <!-- TODO: machine translated | EN: Rename photo -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Réglages</string>

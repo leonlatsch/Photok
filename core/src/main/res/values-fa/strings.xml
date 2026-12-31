@@ -81,6 +81,8 @@
     <string name="gallery_all_photos_label">فایل‌ها</string> <!-- TODO: machine translated | EN: Files -->
     <string name="gallery_albums_label">آلبوم‌ها</string>
     <string name="gallery_albums_placeholder">اولین آلبوم خود را بسازید</string>
+    <string name="albums_empty_title">به گاوصندوق خود نظم بدهید</string> <!-- TODO: machine translated | EN: Bring order to your safe -->
+    <string name="albums_empty_subtitle">عکس‌ها و ویدیوهای خود را در آلبوم‌ها گروه‌بندی کنید تا سریع‌تر پیدایشان کنید.</string> <!-- TODO: machine translated | EN: Group your photos and videos into albums to find them faster. -->
     <string name="gallery_albums_create_title">ایجاد آلبوم</string>
     <string name="gallery_albums_rename_title">تغییر نام آلبوم</string>
     <string name="gallery_albums_create_placeholder">تکلیف ;)</string>
@@ -119,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">تکرار غیرفعال</string>
     <string name="view_photo_loop_video_enabled">تکرار فعال</string>
     <string name="view_photo_video_playback_speed">سرعت پخش</string>
+    <string name="view_photo_rename_title">تغییر نام عکس</string> <!-- TODO: machine translated | EN: Rename photo -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">تنظیمات</string>

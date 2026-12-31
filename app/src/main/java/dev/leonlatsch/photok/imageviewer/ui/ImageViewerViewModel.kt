@@ -65,6 +65,7 @@ sealed interface ImageViewerUiEvent {
     data object ToggleShowControls : ImageViewerUiEvent
     data object ToggleMuteVideoPlayer : ImageViewerUiEvent
     data class UpdateCurrentDialog(val newValue: ImageViewerUiState.Dialog?) : ImageViewerUiEvent
+    data class ConfirmRename(val item: ImageViewerItem, val baseName: String) : ImageViewerUiEvent
 }
 
 data class ImageViewerUiState(
@@ -86,7 +87,8 @@ data class ImageViewerUiState(
         ConfirmExport,
         MoreMenu,
         AlbumPicker,
-        DetailsSheet
+        DetailsSheet,
+        Rename
     }
 }
 
@@ -171,6 +173,13 @@ class ImageViewerViewModel @AssistedInject constructor(
 
             is ImageViewerUiEvent.UpdateCurrentDialog -> inputs.update {
                 it.copy(currentDialog = event.newValue)
+            }
+
+            is ImageViewerUiEvent.ConfirmRename -> viewModelScope.launch {
+                photoRepository.rename(event.item.photo, event.baseName)
+                inputs.update {
+                    it.copy(currentDialog = null)
+                }
             }
 
             is ImageViewerUiEvent.UpdateVideoPlaybackSpeed -> viewModelScope.launch {

@@ -121,6 +121,7 @@
     <string name="view_photo_loop_video_disabled">Wiederholung deaktiviert</string>
     <string name="view_photo_loop_video_enabled">Wiederholdung aktiviert</string>
     <string name="view_photo_video_playback_speed">Wiedergabegeschwindigkeit</string>
+    <string name="view_photo_rename_title">Foto umbenennen</string> <!-- TODO: machine translated | EN: Rename photo -->
 
     <!-- MAIN MENU -->
     <string name="menu_main_settings">Einstellungen</string>

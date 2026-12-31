@@ -33,6 +33,8 @@ import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.DeletePhotos
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.ExportPhotos
 import dev.leonlatsch.photok.gallery.ui.navigation.PhotoAction.OpenPhoto
+import dev.leonlatsch.photok.model.database.entity.Photo
+import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import dev.leonlatsch.photok.sort.domain.SortConfig
 import dev.leonlatsch.photok.sort.domain.SortRepository
 import kotlinx.coroutines.Dispatchers
@@ -50,6 +52,7 @@ const val ALBUM_DETAIL_UUID = "album_uuid"
 @HiltViewModel(assistedFactory = AlbumDetailViewModel.Factory::class)
 class AlbumDetailViewModel @AssistedInject constructor(
     @Assisted(ALBUM_DETAIL_UUID) private val albumUUID: String,
+    private val photoRepository: PhotoRepository,
     private val albumsRepository: AlbumRepository,
     private val sortRepository: SortRepository,
     private val resources: Resources,
@@ -98,6 +101,11 @@ class AlbumDetailViewModel @AssistedInject constructor(
             is AlbumDetailUiEvent.OnDelete -> {
                 val photos = albumFlow.value.files.filter { event.items.contains(it.uuid) }
                 photoActionsChannel.trySend(DeletePhotos(photos))
+            }
+
+            is AlbumDetailUiEvent.OnRename -> {
+                val photo = albumFlow.value.files.firstOrNull { it.uuid == event.photo } ?: return
+                onRenamePhoto(photo = photo, newName = event.newName)
             }
 
             is AlbumDetailUiEvent.OnExport -> {
@@ -180,6 +188,12 @@ class AlbumDetailViewModel @AssistedInject constructor(
                 albumUUID = albumFlow.value.uuid,
                 newName = newName,
             )
+        }
+    }
+
+    private fun onRenamePhoto(photo: Photo, newName: String) {
+        viewModelScope.launch {
+            photoRepository.rename(photo, newName)
         }
     }
 
