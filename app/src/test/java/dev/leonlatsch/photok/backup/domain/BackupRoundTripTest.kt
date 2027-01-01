@@ -329,6 +329,48 @@ class BackupRoundTripTest {
         }
     }
 
+    @Test
+    fun `a crafted entry can not overwrite a photo that is already in the vault`() = runTest {
+        val victim = "0a1b2c3d-existing"
+        val crafted = photo("crafted.jpg", PhotoType.JPEG).copy(uuid = "a")
+        coEvery { dumpDatabase(BackupMetaData.CURRENT_BACKUP_VERSION) } returns
+            metaData().copy(photos = listOf(crafted.toBackup()))
+        val archive = createMetaOnlyBackup().withEncryptedEntries(
+            listOf(internalFileName(victim), internalVideoPreviewFileName(victim)),
+        )
+
+        val targetStorage = vaultFileStorage(targetSession)
+        targetStorage.openEncryptedOutput(internalFileName(victim))!!
+            .use { it.write("original".toByteArray()) }
+        targetStorage.openEncryptedOutput(internalVideoPreviewFileName(victim))!!
+            .use { it.write("original preview".toByteArray()) }
+
+        val result = restoreBackup(archive, RestoreDuplicates.Skip(emptySet()))
+
+        assertEquals(0, result.filesRestored)
+        assertEquals(listOf(crafted.fileName), result.failedFiles.map { it.fileName })
+        assertEquals(emptyList<Photo>(), insertedPhotos)
+        assertArrayEquals(
+            "original".toByteArray(),
+            targetStorage.openEncryptedInput(internalFileName(victim))!!.use { it.readBytes() },
+        )
+        assertArrayEquals(
+            "original preview".toByteArray(),
+            targetStorage.openEncryptedInput(internalVideoPreviewFileName(victim))!!
+                .use { it.readBytes() },
+        )
+    }
+
+    private suspend fun createMetaOnlyBackup(): ByteArray {
+        val out = ByteArrayOutputStream()
+
+        ZipOutputStream(out).use { zip ->
+            assertEquals(ZipEntryResult.Written, backupStrategy.createMetaFileInBackup(zip))
+        }
+
+        return out.toByteArray()
+    }
+
     private suspend fun createBackup(): ByteArray {
         val out = ByteArrayOutputStream()
 

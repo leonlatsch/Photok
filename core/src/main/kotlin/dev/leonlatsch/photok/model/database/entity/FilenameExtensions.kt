@@ -33,6 +33,3 @@ fun legacyInternalThumbnailFileName(uuid: String) =
 
 fun legacyInternalVideoPreviewFileName(uuid: String) =
     "${uuid}.$LEGACY_PHOTOK_FILE_EXTENSION$VIDEO_PREVIEW_SUFFIX"
-
-fun isMainFileName(fileName: String) =
-    !fileName.endsWith(THUMBNAIL_SUFFIX) && !fileName.endsWith(VIDEO_PREVIEW_SUFFIX)

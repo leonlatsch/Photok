@@ -20,7 +20,6 @@ import dev.leonlatsch.photok.backup.data.BackupMetaData
 import dev.leonlatsch.photok.encryption.domain.crypto.LegacyGcmCryptoEngine
 import dev.leonlatsch.photok.encryption.domain.models.Session
 import dev.leonlatsch.photok.model.database.entity.LEGACY_PHOTOK_FILE_EXTENSION
-import dev.leonlatsch.photok.model.database.entity.PHOTOK_FILE_EXTENSION
 import java.io.InputStream
 import javax.inject.Inject
 
@@ -63,9 +62,5 @@ class RestoreBackupV3 @Inject constructor(
     override fun decrypt(input: InputStream, session: Session): InputStream? =
         legacyGcmCryptoEngine.createDecryptStream(input, session)
 
-    /** The vault stores `.crypt`, this format still carried the old `.photok` name. */
-    override fun internalFileName(entryName: String): String = entryName.replace(
-        oldValue = LEGACY_PHOTOK_FILE_EXTENSION,
-        newValue = PHOTOK_FILE_EXTENSION,
-    )
+    override val fileExtension: String = LEGACY_PHOTOK_FILE_EXTENSION
 }

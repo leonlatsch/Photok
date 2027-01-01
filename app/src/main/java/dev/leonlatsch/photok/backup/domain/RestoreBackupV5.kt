@@ -19,6 +19,7 @@ package dev.leonlatsch.photok.backup.domain
 import dev.leonlatsch.photok.backup.data.BackupMetaData
 import dev.leonlatsch.photok.encryption.domain.crypto.CryptoEngine
 import dev.leonlatsch.photok.encryption.domain.models.Session
+import dev.leonlatsch.photok.model.database.entity.PHOTOK_FILE_EXTENSION
 import java.io.InputStream
 import javax.inject.Inject
 
@@ -64,6 +65,5 @@ class RestoreBackupV5 @Inject constructor(
     override fun decrypt(input: InputStream, session: Session): InputStream? =
         cryptoEngine.createDecryptStream(input, session)
 
-    /** Already `.crypt`, the vault uses the name as it stands in the archive. */
-    override fun internalFileName(entryName: String): String = entryName
+    override val fileExtension: String = PHOTOK_FILE_EXTENSION
 }

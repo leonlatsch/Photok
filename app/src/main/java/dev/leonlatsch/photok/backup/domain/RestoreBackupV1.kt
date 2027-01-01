@@ -24,6 +24,7 @@ import dev.leonlatsch.photok.encryption.domain.crypto.LegacyGcmCryptoEngine
 import dev.leonlatsch.photok.encryption.domain.models.Session
 import dev.leonlatsch.photok.io.IO
 import dev.leonlatsch.photok.io.VaultFileStorage
+import dev.leonlatsch.photok.model.database.entity.legacyInternalFileName
 import dev.leonlatsch.photok.model.io.CreateThumbnailsUseCase
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import kotlinx.coroutines.Dispatchers
@@ -89,12 +90,12 @@ class RestoreBackupV1 @Inject constructor(
 
         send(tracker.snapshot())
 
+        val photosByEntryName = metaData.photos.associateBy { legacyInternalFileName(it.uuid) }
+
         var ze = stream.nextEntry
 
         while (ze != null) {
-            val photoBackup = metaData.photos.find {
-                ze.name.contains(it.uuid)
-            }
+            val photoBackup = photosByEntryName[ze.name]
 
             if (photoBackup == null) {
                 Timber.i("Skipping dead file in backup: ${ze.name}")
