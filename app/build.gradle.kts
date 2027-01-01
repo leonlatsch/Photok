@@ -4,8 +4,8 @@ plugins {
     id("com.android.application")
     id("com.jaredsburrows.license")
     id("com.google.devtools.ksp")
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
 val isReleaseBuildInvocation: Boolean = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
@@ -136,7 +136,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
 
     // Fragment
-    implementation("androidx.fragment:fragment-ktx:1.9.1")
+    implementation("androidx.fragment:fragment-ktx:1.9.2")
     implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
 
     // Room
@@ -173,12 +173,12 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.0.1")
 
     // Dagger Core
-    implementation("com.google.dagger:dagger:2.60.1")
-    ksp("com.google.dagger:dagger-compiler:2.60.1")
+    implementation("com.google.dagger:dagger:2.61")
+    ksp("com.google.dagger:dagger-compiler:2.61")
 
     // Dagger - Hilt
-    implementation("com.google.dagger:hilt-android:2.60.1")
-    ksp("com.google.dagger:hilt-android-compiler:2.60.1")
+    implementation("com.google.dagger:hilt-android:2.61")
+    ksp("com.google.dagger:hilt-android-compiler:2.61")
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
 
     ksp("androidx.hilt:hilt-compiler:1.4.0")
@@ -187,13 +187,13 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.12.4")
 
     // Compose
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose")
 
     // ZXing - QR code generation and scanning
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
 
     // CameraX - camera access for QR scanning
     val cameraXVersion = "1.7.0"
@@ -232,14 +232,14 @@ dependencies {
     implementation(fileTree("libs").matching {
         include("*.jar")
     })
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation("androidx.activity:activity:1.12.4")
 
     // Biometric
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
 
     testImplementation("junit:junit:4.13.2")
     // 4.15.1+ required: it ships ASM 9.8, which can read the Java 25 bytecode of the JBR
@@ -247,8 +247,8 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("io.mockk:mockk:1.14.13")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
-    testImplementation("com.google.dagger:hilt-android-testing:2.60.1")
-    kspTest("com.google.dagger:hilt-android-compiler:2.60.1")
+    testImplementation("com.google.dagger:hilt-android-testing:2.61")
+    kspTest("com.google.dagger:hilt-android-compiler:2.61")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 
