@@ -286,7 +286,7 @@
     <issue
         id="Typos"
         message="&quot;Leon&quot; is a common misspelling; did you mean &quot;León&quot;?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                                                      ~~~~">
         <location
             file="src/main/res/values-es/strings.xml"
@@ -842,7 +842,7 @@
     <issue
         id="TypographyDashes"
         message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nl/strings.xml"
@@ -853,7 +853,7 @@
     <issue
         id="TypographyDashes"
         message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>版权所有 \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>版权所有 \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
@@ -864,7 +864,7 @@
     <issue
         id="TypographyDashes"
         message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-de/strings.xml"
@@ -875,7 +875,7 @@
     <issue
         id="TypographyDashes"
         message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Copyright \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-es/strings.xml"
@@ -886,7 +886,7 @@
     <issue
         id="TypographyDashes"
         message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
-        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Direitos autorais \u00A9 2020-2026 Leon Latsch&lt;/string>"
+        errorLine1="    &lt;string name=&quot;common_copyright_notice&quot;>Direitos autorais \u00A9 2020-2027 Leon Latsch&lt;/string>"
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"

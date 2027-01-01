@@ -129,7 +129,7 @@ The FOSS will stay true to its name and continue to be free open source software
 LICENSE
 =======
 
-    Copyright 2020-2026 Leon Latsch
+    Copyright 2020-2027 Leon Latsch
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
