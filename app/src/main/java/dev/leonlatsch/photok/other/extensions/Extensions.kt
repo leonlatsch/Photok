@@ -37,7 +37,7 @@ fun <I> ActivityResultLauncher<I>.launchAndIgnoreTimer(
 ) {
     try {
         launch(input, options)
-        activity?.getBaseApplication()?.ignoreNextTimeout()
+        activity?.getBaseApplication()?.extendNextTimeout()
     } catch (e: ActivityNotFoundException) {
         Timber.e(e)
         activity ?: return
@@ -48,7 +48,7 @@ fun <I> ActivityResultLauncher<I>.launchAndIgnoreTimer(
 fun Context.startActivityAndIgnoreTimer(intent: Intent, activity: Activity?) {
     try {
         startActivity(intent)
-        activity?.getBaseApplication()?.ignoreNextTimeout()
+        activity?.getBaseApplication()?.extendNextTimeout()
     } catch (e: ActivityNotFoundException) {
         Timber.e(e)
         activity ?: return

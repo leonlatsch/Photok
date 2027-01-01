@@ -18,11 +18,13 @@ package dev.leonlatsch.photok
 
 import android.app.Application
 import android.content.Intent
+import android.os.SystemClock
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import coil.memory.MemoryCache
 import dagger.hilt.android.HiltAndroidApp
+import dev.leonlatsch.photok.encryption.domain.AutoLockTimer
 import dev.leonlatsch.photok.encryption.domain.SessionRepository
 import dev.leonlatsch.photok.main.ui.MainActivity
 import dev.leonlatsch.photok.model.io.ThumbnailMaintainer
@@ -36,7 +38,6 @@ import dev.leonlatsch.photok.settings.domain.models.SystemDesignEnum
 import dev.leonlatsch.photok.telemetry.domain.TelemetryService
 import dev.leonlatsch.photok.transcoding.di.EncryptedImageMemoryCache
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -83,9 +84,8 @@ class BaseApplication : Application(), DefaultLifecycleObserver {
     @Inject
     lateinit var encryptedImageMemoryCache: MemoryCache
 
-
-    private var wentToBackgroundAt = 0L
-    private var ignoreNextTimeout = false
+    @Inject
+    lateinit var autoLockTimer: AutoLockTimer
 
     override fun onCreate() {
         super<Application>.onCreate()
@@ -109,7 +109,6 @@ class BaseApplication : Application(), DefaultLifecycleObserver {
         setAppDesign(SystemDesignEnum.fromValue(config.systemDesign))
         cleanupDeadFilesUseCase()
         thumbnailMaintainer.start()
-        appScope.launch(Dispatchers.IO) { recoveryPhraseExporter.clearShareCache() }
 
         appScope.launch {
             var session = sessionRepository.get()
@@ -123,6 +122,7 @@ class BaseApplication : Application(), DefaultLifecycleObserver {
 
                 if (newSession == null) {
                     encryptedImageMemoryCache.clear()
+                    recoveryPhraseExporter.clearShareCache()
                 }
             }
         }
@@ -137,30 +137,25 @@ class BaseApplication : Application(), DefaultLifecycleObserver {
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
 
-        if (ignoreNextTimeout) {
-            ignoreNextTimeout = false
-            return
-        }
-
-        if (config.securityLockTimeout != -1
-            && wentToBackgroundAt != 0L
-            && System.currentTimeMillis() - wentToBackgroundAt >= config.securityLockTimeout
-        ) {
+        if (autoLockTimer.shouldLockOnForeground(SystemClock.elapsedRealtime())) {
             sessionRepository.reset()
         }
+    }
+
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+
+        autoLockTimer.onResumed()
     }
 
     override fun onStop(owner: LifecycleOwner) {
         super.onStop(owner)
 
-        wentToBackgroundAt = System.currentTimeMillis()
+        autoLockTimer.onBackground(SystemClock.elapsedRealtime())
     }
 
-    /**
-     * Ignore next check for lock timeout.
-     */
-    fun ignoreNextTimeout() {
-        ignoreNextTimeout = true
+    fun extendNextTimeout() {
+        autoLockTimer.onExternalActivityLaunched()
     }
 
     /**
