@@ -17,6 +17,7 @@
 package dev.leonlatsch.photok.recovery.ui
 
 import android.widget.Toast
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.leonlatsch.photok.R
 import dev.leonlatsch.photok.encryption.domain.crypto.Bip39WordCount
 import dev.leonlatsch.photok.other.AndroidFeatures
+import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.ui.ObserveAsEvents
 import dev.leonlatsch.photok.ui.components.ConfirmationDialog
 import dev.leonlatsch.photok.ui.theme.Dimens
@@ -105,6 +107,8 @@ fun RecoveryPhraseSheet(
         onConfirm = { viewModel.handleUiEvent(RecoveryPhraseUiEvent.CreateNewPhrase(Bip39WordCount.TwentyFour)) },
     )
 
+    val activity = LocalActivity.current
+
     val saveImageFileLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/jpeg")) {
             it ?: return@rememberLauncherForActivityResult
@@ -121,7 +125,8 @@ fun RecoveryPhraseSheet(
 
     ObserveAsEvents(viewModel.navigationEvents) { event ->
         when (event) {
-            RecoveryPhraseNavigationEvent.PickImageFileLocation -> saveImageFileLauncher.launch(IMAGE_FILE_NAME)
+            RecoveryPhraseNavigationEvent.PickImageFileLocation ->
+                saveImageFileLauncher.launchAndIgnoreTimer(IMAGE_FILE_NAME, activity)
         }
     }
 
@@ -174,7 +179,7 @@ fun RecoveryPhraseSheet(
                     phrase ?: return@MoreSaveOptionsMenu
                     viewModel.handleUiEvent(RecoveryPhraseUiEvent.ShareImage(context, phrase))
                 },
-                onSaveTextFile = { saveTextFileLauncher.launch("photok-recovery-phrase.txt") },
+                onSaveTextFile = { saveTextFileLauncher.launchAndIgnoreTimer("photok-recovery-phrase.txt", activity) },
                 onCopyToClipboard = {
                     phrase ?: return@MoreSaveOptionsMenu
                     viewModel.handleUiEvent(RecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
@@ -231,7 +236,7 @@ fun RecoveryPhraseSheet(
 
                 else -> {
                     Button(
-                        onClick = { saveImageFileLauncher.launch(IMAGE_FILE_NAME) },
+                        onClick = { saveImageFileLauncher.launchAndIgnoreTimer(IMAGE_FILE_NAME, activity) },
                         enabled = phrase != null && !uiState.inputs.loading,
                         modifier = Modifier
                             .navigationBarsPadding()
