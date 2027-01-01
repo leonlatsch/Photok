@@ -26,10 +26,9 @@ import dev.leonlatsch.photok.gallery.albums.domain.AlbumRepository
 import dev.leonlatsch.photok.io.IO
 import dev.leonlatsch.photok.io.VaultFileStorage
 import dev.leonlatsch.photok.model.database.PhotokDatabase
-import dev.leonlatsch.photok.model.database.entity.THUMBNAIL_SUFFIX
+import dev.leonlatsch.photok.model.database.entity.VIDEO_PREVIEW_SUFFIX
 import dev.leonlatsch.photok.model.database.entity.internalFileName
 import dev.leonlatsch.photok.model.database.entity.internalVideoPreviewFileName
-import dev.leonlatsch.photok.model.database.entity.isMainFileName
 import dev.leonlatsch.photok.model.repositories.PhotoRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -89,27 +88,22 @@ class RestoreBackupRunner @Inject constructor(
             }
         }
 
+        val mainEntries = metaData.photos
+            .associateBy { "${it.uuid}.${strategy.fileExtension}" }
+        val videoPreviewEntries = metaData.photos
+            .associateBy { "${it.uuid}.${strategy.fileExtension}$VIDEO_PREVIEW_SUFFIX" }
+
         var ze = stream.nextEntry
 
         while (ze != null) {
             val entryName = ze.name
 
-            if (entryName == BackupMetaData.FILE_NAME) {
-                ze = stream.nextEntry
-                continue
-            }
+            val mainPhoto = mainEntries[entryName]
+            val isMainFile = mainPhoto != null
+            val photoBackup = mainPhoto ?: videoPreviewEntries[entryName]
 
-            // Files that are not mentioned in the metadata might be dead files from old
-            // versions of photok.
-            val photoBackup = metaData.photos.find { entryName.contains(it.uuid) }
             if (photoBackup == null) {
-                Timber.i("Skipping dead file in backup: $entryName")
-                ze = stream.nextEntry
-                continue
-            }
-
-            // Thumbnails are skipped. They are generated on demand.
-            if (entryName.endsWith(THUMBNAIL_SUFFIX)) {
+                Timber.i("Skipping entry in backup: $entryName")
                 ze = stream.nextEntry
                 continue
             }
@@ -117,7 +111,7 @@ class RestoreBackupRunner @Inject constructor(
             if (duplicates.isSkipped(photoBackup.uuid)) {
                 ze = stream.nextEntry
 
-                if (isMainFileName(entryName)) {
+                if (isMainFile) {
                     // Track skip AFTER actually skipped
                     tracker.skipFile(photoBackup)?.let { trySend(it) }
                 }
@@ -125,14 +119,17 @@ class RestoreBackupRunner @Inject constructor(
                 continue
             }
 
-            val isMainFile = isMainFileName(entryName)
             if (isMainFile) {
                 seenUuids += photoBackup.uuid
                 tracker.startFile(photoBackup)
             }
 
-            val internalFileName = strategy.internalFileName(entryName)
-                .replace(photoBackup.uuid, duplicates.vaultUuid(photoBackup.uuid))
+            val vaultUuid = duplicates.vaultUuid(photoBackup.uuid)
+            val internalFileName = if (isMainFile) {
+                internalFileName(vaultUuid)
+            } else {
+                internalVideoPreviewFileName(vaultUuid)
+            }
 
             val decryptedInput = strategy.decrypt(stream, session)
             if (decryptedInput == null) {

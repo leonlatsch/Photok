@@ -25,6 +25,5 @@ interface RestoreBackupStrategy<T : BackupMetaData> {
     /** Opens the decrypted view of one zip entry. `null` when it can not be read. */
     fun decrypt(input: InputStream, session: Session): InputStream?
 
-    /** The name this entry gets inside the vault. */
-    fun internalFileName(entryName: String): String
+    val fileExtension: String
 }
