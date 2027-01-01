@@ -59,6 +59,7 @@ import dev.leonlatsch.photok.onboarding.ui.recoveryphrase.OnboardingRecoveryPhra
 import dev.leonlatsch.photok.onboarding.ui.recoveryphrase.OnboardingRecoveryPhraseUiState
 import dev.leonlatsch.photok.onboarding.ui.recoveryphrase.OnboardingRecoveryPhraseViewModel
 import dev.leonlatsch.photok.other.AndroidFeatures
+import dev.leonlatsch.photok.other.extensions.launchAndIgnoreTimer
 import dev.leonlatsch.photok.recovery.ui.MoreSaveOptionsMenu
 import dev.leonlatsch.photok.recovery.ui.RecoveryKeyCard
 import dev.leonlatsch.photok.recovery.ui.RecoveryPhraseSavedIndicator
@@ -78,6 +79,8 @@ fun OnboardingRecoveryPhraseSetupScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navigator = LocalNavigator.current
     val context = LocalContext.current
+
+    val activity = LocalActivity.current
 
     val saveImageFileLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/jpeg")) {
@@ -103,8 +106,9 @@ fun OnboardingRecoveryPhraseSetupScreen(
                 )
                 navigator.navigate(OnboardingRoute.AddFirstPhotos)
             }
-            OnboardingRecoveryPhraseNavigationEvent.PickImageFileLocation -> saveImageFileLauncher.launch(
-                IMAGE_FILE_NAME
+            OnboardingRecoveryPhraseNavigationEvent.PickImageFileLocation -> saveImageFileLauncher.launchAndIgnoreTimer(
+                IMAGE_FILE_NAME,
+                activity,
             )
         }
     }
@@ -116,7 +120,6 @@ fun OnboardingRecoveryPhraseSetupScreen(
         onPauseOrDispose { viewModel.handleUiEvent(OnboardingRecoveryPhraseUiEvent.RevokeScreenshots) }
     }
 
-    val activity = LocalActivity.current
     DisposableEffect(activity) {
         if (activity == null || !AndroidFeatures.detectScreenRecording()) {
             return@DisposableEffect onDispose { }
@@ -132,7 +135,7 @@ fun OnboardingRecoveryPhraseSetupScreen(
     OnboardingRecoveryPhraseSetupContent(
         uiState = uiState,
         handleUiEvent = viewModel::handleUiEvent,
-        onSaveImageAsFile = { saveImageFileLauncher.launch(IMAGE_FILE_NAME) },
+        onSaveImageAsFile = { saveImageFileLauncher.launchAndIgnoreTimer(IMAGE_FILE_NAME, activity) },
     )
 }
 
@@ -143,6 +146,7 @@ private fun OnboardingRecoveryPhraseSetupContent(
     onSaveImageAsFile: () -> Unit,
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val clipboard = LocalClipboard.current
     val phrase = uiState.phrase
 
@@ -167,7 +171,7 @@ private fun OnboardingRecoveryPhraseSetupContent(
                             phrase ?: return@MoreSaveOptionsMenu
                             handleUiEvent(OnboardingRecoveryPhraseUiEvent.ShareImage(context, phrase))
                         },
-                        onSaveTextFile = { saveTextFileLauncher.launch("photok-recovery-phrase.txt") },
+                        onSaveTextFile = { saveTextFileLauncher.launchAndIgnoreTimer("photok-recovery-phrase.txt", activity) },
                         onCopyToClipboard = {
                             phrase ?: return@MoreSaveOptionsMenu
                             handleUiEvent(OnboardingRecoveryPhraseUiEvent.CopyToClipboard(clipboard, phrase))
