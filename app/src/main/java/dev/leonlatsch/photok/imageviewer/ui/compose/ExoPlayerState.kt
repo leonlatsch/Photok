@@ -34,4 +34,14 @@ class ExoPlayerState {
     var isPlaying by mutableStateOf(false)
     var isScrubbing by mutableStateOf(false)
     var availableCommands by mutableStateOf(Player.Commands.Builder().build())
+
+    fun onScrubUpdate(newPosition: Long) {
+        isScrubbing = true
+        position = newPosition
+    }
+
+    fun onScrubFinished(player: Player) {
+        player.seekTo(position)
+        isScrubbing = false
+    }
 }
