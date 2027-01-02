@@ -17,7 +17,11 @@ apply(plugin = "com.android.legacy-kapt")
 apply(plugin = "dagger.hilt.android.plugin")
 
 android {
-    compileSdk = VersionCodes.CINNAMON_BUN
+    compileSdk {
+        version = release(VersionCodes.CINNAMON_BUN) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.leonlatsch.photok"
@@ -182,6 +186,8 @@ dependencies {
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
 
     ksp("androidx.hilt:hilt-compiler:1.4.0")
+    // Hilt can't read Kotlin 2.5 metadata yet. Remove once it ships kotlin-metadata-jvm 2.5+.
+    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
 
     // Activity KTX for viewModels()
     implementation("androidx.activity:activity-ktx:1.12.4")

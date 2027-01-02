@@ -129,7 +129,7 @@ class LegacyEncryptionMigrator @Inject constructor(
                 }
             }
 
-            return if (error == null) {
+            if (error == null) {
                 postMigrate()
 
                 state.update {
